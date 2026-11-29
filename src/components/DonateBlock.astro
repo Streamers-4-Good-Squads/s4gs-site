@@ -1,10 +1,12 @@
 ---
 import { SITE } from '../config/site';
 const { d } = Astro.props;
+// Tous les boutons de don mènent à la page Faire un don (Streamlabs, carte bancaire, PayPal) : Streamlabs n'accepte pas les donateurs des États-Unis
+const lang = Astro.url.pathname.split('/').filter(Boolean)[0] || 'en';
 ---
 <div class="box">
   <h2>{d.h2}</h2><p>{d.text}</p>
   <div class="amts" aria-hidden="true"><span>5 €</span><span>10 €</span><span>20 €</span>{d.free && <span>{d.free}</span>}</div>
-  <a class="btn y" href={SITE.donationUrl} target="_blank" rel="noopener">{d.cta}</a>
+  <a class="btn y" href={`/${lang}/donate/`}>{d.cta}</a>
   {d.use && <p class="small">{d.use}</p>}
 </div>

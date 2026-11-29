@@ -6,7 +6,7 @@ const { lang } = Astro.props as { lang: 'fr' | 'en' | string };
 const s = streamathonStrings(lang);
 const k = (lang === 'fr' ? 'fr' : 'en') as 'fr' | 'en';
 const langs = [['fr', 'Français'], ['en', 'English'], ['de', 'Deutsch'], ['es', 'Español'], ['it', 'Italiano'], ['pl', 'Polski'], ['ro', 'Română'], ['cs', 'Čeština'], ['pt', 'Português'], ['tl', 'Filipino']];
-const platforms = [['twitch', 'Twitch'], ['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['kick', 'Kick'], ['other', s.other]];
+const platforms = [['twitch', 'Twitch'], ['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['facebook', 'Facebook'], ['kick', 'Kick'], ['other', s.other]];
 const venues = Object.fromEntries(Object.entries(STREAMATHON.onSite).map(([c, v]) => [c, v[k]]));
 const test = !SITE.streamathonEndpoint;
 ---
@@ -84,7 +84,7 @@ const test = !SITE.streamathonEndpoint;
   <p class="error" id="st-msg" role="alert" hidden></p>
   <button class="btn" type="submit" id="st-go">{s.submit}</button>
 </form>
-<p class="ok" id="st-ok" role="status" hidden>{s.done}</p>
+<p class="ok" id="st-ok" role="status" hidden data-minor={s.doneMinor}>{s.done}</p>
 
 <script is:inline>
 (function () {
@@ -148,7 +148,7 @@ const test = !SITE.streamathonEndpoint;
     if (age === 'under13') return show(E.under13);
     var parent = age !== '18+' ? $('parentEmail').value.trim().toLowerCase() : null;
     if (parent && parent === email) return show(E.parent);
-    var ok = function () { form.hidden = true; var d = document.getElementById('st-ok'); d.hidden = false; d.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+    var ok = function () { form.hidden = true; var d = document.getElementById('st-ok'); if (age !== '18+') d.textContent = d.dataset.minor; d.hidden = false; d.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
     // Anti-robot : champ piège rempli ou envoi en moins de 4 secondes
     if ($('website').value || Date.now() - started < 4000) return ok();
     var q2 = new URLSearchParams(location.search), src = {};

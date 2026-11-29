@@ -18,7 +18,7 @@ export const assocPage = (l: string) => {
       stats: { ...base.home.stats, items: (c.stats ?? []).map((s: any) => ({ v: s.v, l: v(s.l) })) } },
     news: { ...base.news, posts: (c.news ?? []).map((n: any) => ({ date: n.date, img: n.img || '', t: v(n.t), p: v(n.p) })) },
     streamers: { ...base.streamers, items: (c.streamers ?? []).map((s: any) => ({ n: s.n, role: v(s.role), region: v(s.region) })) },
-    partners: { ...base.partners, groups: (c.partners ?? []).map((g: any) => ({ h2: v(g.h2), names: g.names })) },
+    partners: { ...base.partners, groups: (c.partners ?? []).map((g: any) => ({ h2: v(g.h2), names: g.names, event: g.event || '' })) },
     events: { ...base.events, calendar: { ...base.events.calendar, items: (c.events ?? []).map((e: any) => ({ iso: e.iso || undefined, end: e.end || undefined, label: v(e.label) || undefined, t: v(e.t), p: v(e.p), link: e.link || undefined, past: !!e.past })) } },
   } as typeof base & { news: { posts: { img?: string }[] } };
 };

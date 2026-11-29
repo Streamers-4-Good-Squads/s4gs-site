@@ -5,9 +5,10 @@ Dépôt public `Streamers-4-Good-Squads/s4gs-site` : site statique Astro 5 de **
 **Règles de rédaction** : répondre en français, ton professionnel et direct. Jamais de tiret long (« — ») dans les textes ni les documents : utiliser « - », « | » ou une virgule. Pas de point médian (écrire « celles et ceux », « personne mineure »), jamais « charity » ni « caritatif ». Nom affiché **S4Gs** (pas « S4GS ») dans tous les textes visibles. Toute nouvelle chaîne existe en fr et en.
 
 ## 1. Repères essentiels
-- Siège : 69 avenue de la Grotte, 4130 Liège, Belgique. Numéro d'entreprise **BE1036.153.802** (pied de page, conditions d'utilisation).
+- Siège : 69 avenue de la Grotte, **4130 Esneux**, Belgique (4130 = Esneux et Tilff, pas Liège ; à confirmer : Esneux ou Tilff). Numéro d'entreprise **BE1036.153.802** (pied de page, conditions d'utilisation).
 - Mission (message unique, repris partout) : soutenir les enfants des rues et les jeunes mères mineures seules aux Philippines, et les enfants victimes d'abus dans le monde. Dons : 70 % aux partenaires humanitaires, 30 % à la gestion, aucune attestation fiscale.
 - Historique : dire seulement « depuis 2024 », sans détail par édition.
+- **Retours du président (29 nov. 2026)** : tous les boutons « Faire un don » mènent à `/donate/` (Streamlabs bloque les donateurs des États-Unis) ; contact général `contact@s4gs.org` (`SITE.contactEmail`, `tournoi@s4gs.org` = `SITE.tournamentEmail` pour les tournois) ; écriture inclusive par doublets sur toutes les pages françaises ; **aucun chiffre non sourcé** (bloc chiffres masqué, 15 M supprimé) ; formulation « enfants victimes d'abus dans le monde » à faire valider ; calendrier 2027 : Mobile Cup (janvier), Football Cup (mars), Streamathon (avril), tournoi esport PC en présentiel (second semestre).
 - **Interdits absolus sur le site** : toute mention de **Philia Haven** ou de **PlayFest** (anciens noms), de l'**HEAJ** (Haute École Albert Jacquard), des anciens comptes sociaux PlayFest, des noms de partenaires de l'ancienne maquette (dont RTBF iXPé).
 - Documents internes (stratégie Mobile Cup 2027, guide technique, annexes formulaire et dotation) : **ne jamais les ajouter au dépôt, il est public**. Ils ne sont pas dans le dépôt : les redemander à Allan si besoin.
 
@@ -49,15 +50,16 @@ Dépôt public `Streamers-4-Good-Squads/s4gs-site` : site statique Astro 5 de **
 |---|---|---|
 | Accueil | `/fr/` | public, chiffres clés actifs |
 | L'association, Événements, Contact, Participer | `/fr/association/` etc. | public |
-| Faire un don | `/fr/donate/` | public : Streamlabs, puis carte (Stripe), puis PayPal |
+| Faire un don | `/fr/donate/` | public : Streamlabs, puis carte (Stripe), puis PayPal. Case « Tu soutiens une joueuse ou un joueur ? » (pré-remplie par `?joueur=` ou `?player=`) : pseudo transmis à Stripe (`client_reference_id` `MC27-…`) et rappelé pour la note PayPal ; comptage manuel pour la collecte (zone Amériques) : `docs/collecte-hors-streamlabs.md` |
 | Notre mission | `/fr/mission/` | public, présentation des trois partenaires humanitaires |
-| Partenaires | `/fr/partners/` | public : « Partenaires permanents » (haca.studio, Aid for Youth Philippines), puis un groupe par événement « <Événement> : partenaires de l'événement » (Top Gaming, Streamathon 2026 et 2027). ChildHope et ECPAT seulement sur Mission |
+| Partenaires | `/fr/partners/` | public, quatre types : Partenaires stratégiques (Tier One, haca.studio), Partenaires de la saison 2027 (liste à fournir, groupe masqué tant qu'il est vide), Partenaires de l'événement (résumés ici, affichés sur chaque page d'événement via `EventPartners.astro` : groupes de `content.json` avec le champ `event` = slug de la page), Partenaires humanitaires (Aid for Youth Philippines, ChildHope, ECPAT, liens vers Mission). Logos : seulement ceux fournis par les partenaires (SVG ou PNG transparent), sinon le nom en texte |
+| Devenir partenaire | `/fr/become-partner/` | public : trois formules sans prix (Supporter, Matching Partner, Partenaire lots), phrase sur mesure, « Les sponsors financent l'organisation, les dons vont aux enfants. » |
 | Streamers | `/fr/streamers/` | public : pas de fiches, renvoi vers les réseaux et vers `/streamathon/` |
 | Actualités, Transparence | `/fr/news/`, `/fr/transparency/` | masquées (exemples). Transparence : rapports d'activité publiés après chaque assemblée générale annuelle |
 | Mobile Cup | `/fr/mobile-cup/` | public : compte à rebours, formulaire, compétition de collecte, guide de collecte (`#guide-collecte`) |
 | Règlement, FAQ | `/fr/rules/`, `/fr/faq/` | public (règlement : version de travail, code de conduite inclus) |
 | Streamathon 2026 | `/fr/streamathon-2026/` | public, vidéo |
-| Streamathon 2027 (formulaire) | `/fr/streamathon/` | dans le menu, mais noindex (hypothèses à valider) |
+| Streamathon 2027 (formulaire) | `/fr/streamathon/` | dans le menu, mais noindex : « Avril 2027 », plateformes dont Facebook, accord parental de 13 à 17 ans (page `/parents/?t=…&e=streamathon`), partenaires de l'événement |
 | Confidentialité, Conditions d'utilisation, Cookies, Dotation, Football Cup | `/fr/privacy/` etc. | noindex en attente de validation |
 | Confirmation, Accord parental | `/fr/merci/`, `/fr/parents/` | noindex. `/merci/` : fenêtre de don pour les 18+ ; `?a=minor` : aucune demande de don, lien de don envoyé au parent |
 | Espace équipe | `/admin/` | voir § 6 |

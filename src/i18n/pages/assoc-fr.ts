@@ -7,7 +7,7 @@ export const assocFr: AssocStrings = {
     assoc: { kick: 'L’association', h2: 'Une communauté, plusieurs missions', lead: 'Le jeu vidéo et le streaming au service de la solidarité, toute l’année.', more: 'Découvrir l’association' },
     missions: [
       { h3: 'Récolter des fonds', text: 'Organiser des événements de collecte de fonds, en ligne et en présence, pour soutenir des partenaires humanitaires choisis avec soin.' },
-      { h3: 'Fédérer la communauté', text: 'Réunir streamers, joueurs et partenaires autour de projets communs, toute l’année.' },
+      { h3: 'Fédérer la communauté', text: 'Réunir streamers, joueuses, joueurs et partenaires autour de projets communs, toute l’année.' },
       { h3: 'Sensibiliser', text: 'Faire connaître les causes soutenues et le pouvoir positif du jeu vidéo.' },
     ],
     stats: { kick: 'En chiffres', h2: 'Notre impact', items: [{ v: '0', l: 'euros récoltés (exemple)' }, { v: '0', l: 'streamers mobilisés (exemple)' }, { v: '0', l: 'pays représentés (exemple)' }, { v: '0', l: 'éditions organisées (exemple)' }] },
@@ -17,7 +17,7 @@ export const assocFr: AssocStrings = {
   },
   association: {
     head: { title: 'L’association | Streamers 4 Good Squads', description: 'Streamers 4 Good Squads est une ASBL belge qui utilise le streaming et le jeu vidéo pour soutenir l’action humanitaire.', kick: 'Qui sommes-nous', h1: 'Une association portée par une communauté', lead: 'Streamers 4 Good Squads (S4Gs) est une ASBL belge qui utilise le streaming pour soutenir l’action humanitaire.' },
-    story: { h2: 'Ce que nous faisons', paras: ['Depuis 2024, S4Gs utilise le streaming et le jeu vidéo pour réunir une communauté internationale autour de causes humanitaires, avec de grands événements comme le Streamathon et la Mobile Cup, et des actions tout au long de l’année.', 'Streamers, joueurs, artistes et bénévoles de plusieurs pays donnent de leur temps et de leur visibilité. Les dons collectés sont reversés à des partenaires humanitaires.'] },
+    story: { h2: 'Ce que nous faisons', paras: ['Depuis 2024, S4Gs utilise le streaming et le jeu vidéo pour réunir une communauté internationale autour de causes humanitaires, avec de grands événements comme le Streamathon et la Mobile Cup, et des actions tout au long de l’année.', 'Streamers, joueuses, joueurs, artistes et bénévoles de plusieurs pays donnent de leur temps et de leur visibilité. Les dons collectés sont reversés à des partenaires humanitaires.'] },
     missions: { h2: 'Nos missions', intro: 'Trois engagements guident toutes nos actions.' },
     partner: {
       tag: 'Partenaire humanitaire', h3: 'Aid for Youth Philippines',
@@ -30,7 +30,7 @@ export const assocFr: AssocStrings = {
   },
   events: {
     head: { title: 'Événements | Streamers 4 Good Squads', description: 'La S4Gs Mobile Cup 2027, le Streamathon et les rendez-vous de S4Gs : dates, règlement et archives des éditions passées.', kick: 'Agenda', h1: 'Nos événements', lead: 'La Mobile Cup, le Streamathon et les rendez-vous de l’année, avec les archives des éditions passées.' },
-    cup: { tag: 'Du 16 décembre 2026 au 31 janvier 2027', h3: 'S4Gs Mobile Cup 2027', text: 'Un tournoi gratuit et en ligne sur Clash Royale et Brawl Stars, ouvert aux joueurs d’Europe, des Amériques et d’Océanie. Les pré-inscriptions ouvrent le 16 décembre.', cta: 'Voir le tournoi et me pré-inscrire', rules: 'Lire le règlement', faq: 'Questions fréquentes' },
+    cup: { tag: 'Du 16 décembre 2026 au 31 janvier 2027', h3: 'S4Gs Mobile Cup 2027', text: 'Un tournoi gratuit et en ligne sur Clash Royale et Brawl Stars, ouvert aux joueuses et aux joueurs d’Europe, des Amériques et d’Océanie. Les pré-inscriptions ouvrent le 16 décembre.', cta: 'Voir le tournoi et me pré-inscrire', rules: 'Lire le règlement', faq: 'Questions fréquentes' },
     stream: { tag: 'Chaque année', h3: 'Streamathon', text: 'Un week-end de 48 heures de stream en direct, où streamers et communauté se mobilisent pour la cause. La dernière édition a eu lieu du 20 au 22 novembre 2026, à Namur dans les locaux de Pixiels, à Manille au CIIT College et en ligne.' },
     calendar: {
       kick: 'Calendrier', h2: 'À venir et archives', upcoming: 'À venir', past: 'Archives',
@@ -51,7 +51,7 @@ export const assocFr: AssocStrings = {
     ],
   },
   streamers: {
-    head: { title: 'Streamers | Streamers 4 Good Squads', description: 'Les streamers, artistes et créateurs qui font vivre S4Gs.', kick: 'Communauté', h1: 'Nos streamers', lead: 'Plus de 100 streamers, artistes et créateurs de plusieurs continents font vivre nos événements.' },
+    head: { title: 'Streamers | Streamers 4 Good Squads', description: 'Les streamers, artistes, créatrices et créateurs qui font vivre S4Gs.', kick: 'Communauté', h1: 'Nos streamers', lead: 'Des streamers, artistes, créatrices et créateurs de plusieurs continents font vivre nos événements.' },
     sample: 'Exemple',
     follow: { h2: 'Suivez-les sur nos réseaux', text: 'Nos streamers sont présentés et relayés sur nos réseaux sociaux, avec leurs lives pendant chaque événement. Abonne-toi pour ne rien manquer.' },
     join: { h2: 'Devenir streamer', text: 'Streame à tour de rôle pendant nos événements, sur place ou à distance. Pré-inscris-toi pour le Streamathon 2027.', cta: 'Pré-inscription des streamers', subject: 'Je souhaite devenir streamer' },
@@ -66,7 +66,8 @@ export const assocFr: AssocStrings = {
       { h2: 'Partenaires communautaires', names: ['Partenaire exemple 3', 'Partenaire exemple 4', 'Partenaire exemple 5'] },
       { h2: 'Partenaires médias', names: ['Partenaire exemple 6', 'Partenaire exemple 7'] },
     ],
-    join: { h2: 'Devenir partenaire', text: 'Visibilité auprès d’une communauté engagée, présence sur nos supports, association à un projet solidaire.', cta: 'Nous écrire', subject: 'Partenariat avec S4Gs' },
+    events: { h2: 'Partenaires de l’événement', text: 'Sponsors de lots, lieux d’accueil : les partenaires de chaque événement sont présentés sur sa page.' },
+    join: { h2: 'Devenir partenaire', text: 'Trois formules simples pour soutenir la mission, et des partenariats sur mesure pour un événement ou toute la saison.', cta: 'Découvrir les formules', subject: 'Partenariat avec S4Gs' },
   },
   contact: {
     head: { title: 'Contact | Streamers 4 Good Squads', description: 'Contacter Streamers 4 Good Squads : questions, partenariats, presse, participation.', kick: 'Nous écrire', h1: 'Contact', lead: 'Une question, une idée, une envie de participer ? Voici comment nous joindre.' },

@@ -123,3 +123,5 @@ dialog.don .cta{justify-content:center}
 .gsteps li::before{content:counter(g);display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--y);color:#070B1A;font-family:var(--display);font-weight:700;margin-bottom:10px}
 .gsteps h3{font-size:1rem;margin:0 0 6px}.gsteps p{margin:0;font-size:15px}
 .msg{font-style:italic;border-left:4px solid var(--y);padding-left:12px}
+.offer-note{margin:26px auto 0;max-width:720px;text-align:center;font-weight:700;font-size:1.1rem}
+.player{margin-top:22px;max-width:640px}.player label{display:grid;gap:6px;font-weight:700;margin:10px 0}.player input{font:inherit;padding:10px 14px;border-radius:12px;border:1.5px solid var(--edge);background:var(--card);color:var(--ink)}

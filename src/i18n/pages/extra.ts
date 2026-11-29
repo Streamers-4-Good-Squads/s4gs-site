@@ -1,6 +1,6 @@
 const fr = {
   participate: {
-    head: { title: 'Participer | Streamers 4 Good Squads', description: 'Streamer, devenir partenaire, jouer à la Mobile Cup ou soutenir S4Gs : toutes les façons de rejoindre l’aventure.', kick: 'S’engager', h1: 'Rejoignez l’aventure S4Gs', lead: 'Un projet collectif avec des streamers, des bénévoles, des partenaires et des spectateurs.' },
+    head: { title: 'Participer | Streamers 4 Good Squads', description: 'Streamer, devenir partenaire, jouer à la Mobile Cup ou soutenir S4Gs : toutes les façons de rejoindre l’aventure.', kick: 'S’engager', h1: 'Rejoignez l’aventure S4Gs', lead: 'Un projet collectif avec des streamers, des bénévoles, des partenaires, des spectatrices et des spectateurs.' },
     cards: [
       { h3: 'Jouer à la Mobile Cup', text: 'Un tournoi gratuit et en ligne sur Clash Royale et Brawl Stars, du 16 décembre 2026 au 31 janvier 2027.', cta: 'Voir le tournoi', to: 'mobile-cup' },
       { h3: 'Devenir streamer', text: 'Streamez pour la cause, sur place ou à distance, lors de nos événements.', cta: 'Rejoindre le Discord', to: 'discord' },
@@ -22,6 +22,11 @@ const fr = {
         { h3: 'PayPal', text: 'Avec ton compte PayPal ou une carte bancaire. Montant libre.', cta: 'Donner via PayPal' },
       ],
       note: 'Pendant nos événements, chaque joueuse et chaque joueur peut aussi avoir sa propre page de collecte. Aucune attestation fiscale n’est délivrée.',
+    },
+    player: {
+      h3: 'Tu soutiens une joueuse ou un joueur de la Mobile Cup ?', label: 'Son pseudo dans le tournoi',
+      help: 'Ton don par carte ou par PayPal comptera pour sa collecte et pour son continent : il est ajouté à la main au classement par l’équipe, après vérification. Pratique si tu ne peux pas donner sur Streamlabs, par exemple depuis les États-Unis.',
+      paypal: 'Avec PayPal, écris ce pseudo dans la note du don :', ok: 'Le pseudo sera transmis avec ton paiement par carte.',
     },
     more: { h3: 'Transparence et engagement', text: 'Pour qui, comment nous agissons et où va chaque don.', cta: 'Lire notre mission' },
   },
@@ -50,6 +55,11 @@ const en = {
         { h3: 'PayPal', text: 'With your PayPal account or a bank card. Any amount.', cta: 'Give via PayPal' },
       ],
       note: 'During our events, each player can also have their own fundraising page. No tax receipt is issued.',
+    },
+    player: {
+      h3: 'Supporting a Mobile Cup player?', label: 'Their tournament nickname',
+      help: 'Your card or PayPal donation will count for their fundraising and their continent: staff add it to the ranking by hand after checking. Handy if you cannot give on Streamlabs, for example from the United States.',
+      paypal: 'With PayPal, write this nickname in the donation note:', ok: 'The nickname will be sent with your card payment.',
     },
     more: { h3: 'Transparency and commitment', text: 'Who we help, how we act and where each donation goes.', cta: 'Read our mission' },
   },

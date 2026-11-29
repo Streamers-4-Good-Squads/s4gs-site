@@ -3,7 +3,8 @@ const fr = {
   title: 'Streamathon 2027 : pré-inscription des streamers | Streamers 4 Good Squads',
   description: 'Pré-inscris-toi comme streamer au S4Gs Streamathon 2027, sur place ou en ligne.',
   h1: 'Streamathon 2027 : stream avec nous',
-  lead: 'Un week-end de 48 heures de stream pour la mission de S4Gs. Date et lieux à confirmer : ta pré-inscription nous aide à préparer l’édition.',
+  when: 'Avril 2027',
+  lead: 'Un week-end de 48 heures de stream pour la mission de S4Gs, en avril 2027. Dates exactes et lieux à confirmer : ta pré-inscription nous aide à préparer l’édition.',
   intro: [
     'Le Streamathon est ouvert aux streamers de toutes les plateformes. Selon ton pays, tu pourras nous rejoindre sur place ou participer en ligne depuis chez toi.',
     'Cette pré-inscription ne t’engage à rien : nous te recontacterons dès que les dates et les lieux seront confirmés.',
@@ -25,6 +26,7 @@ const fr = {
   newsletter: 'Je veux recevoir la newsletter de S4Gs (facultatif)',
   submit: 'Me pré-inscrire', sending: 'Envoi…',
   done: 'Merci, ta pré-inscription est enregistrée ! Nous te recontactons dès que les dates et les lieux sont confirmés.',
+  doneMinor: 'Merci, ta pré-inscription est enregistrée ! Ton parent ou tuteur légal va recevoir un e-mail pour donner son accord : sans cet accord, tu ne pourras pas participer. Pense à le prévenir.',
   testBanner: 'Mode test : les réponses ne sont envoyées nulle part tant que le CRM n’est pas branché.',
   err: {
     email: 'Les deux adresses e-mail ne correspondent pas.',
@@ -42,7 +44,8 @@ const en: typeof fr = {
   title: 'Streamathon 2027: streamer pre-registration | Streamers 4 Good Squads',
   description: 'Pre-register as a streamer for the S4Gs Streamathon 2027, on site or online.',
   h1: 'Streamathon 2027: stream with us',
-  lead: 'A 48-hour stream weekend for the S4Gs mission. Date and venues to be confirmed: your pre-registration helps us prepare.',
+  when: 'April 2027',
+  lead: 'A 48-hour stream weekend for the S4Gs mission, in April 2027. Exact dates and venues to be confirmed: your pre-registration helps us prepare the edition.',
   intro: [
     'The Streamathon is open to streamers from every platform. Depending on your country, you can join us on site or take part online from home.',
     'This pre-registration does not commit you to anything: we will get back to you as soon as dates and venues are confirmed.',
@@ -64,6 +67,7 @@ const en: typeof fr = {
   newsletter: 'I want to receive the S4Gs newsletter (optional)',
   submit: 'Pre-register', sending: 'Sending…',
   done: 'Thank you, your pre-registration is saved! We will get back to you as soon as dates and venues are confirmed.',
+  doneMinor: 'Thank you, your pre-registration is saved! Your parent or legal guardian will receive an email to give their consent: without it, you cannot take part. Remember to tell them.',
   testBanner: 'Test mode: answers are not sent anywhere until the CRM is connected.',
   err: {
     email: 'The two email addresses do not match.',

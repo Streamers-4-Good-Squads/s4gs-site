@@ -87,7 +87,7 @@
       return '<div class="it">' + F('Pseudo', 'streamers.' + i + '.n') + FB('Profil (Streamer, Cosplayer…)', 'streamers.' + i + '.role') + FB('Région', 'streamers.' + i + '.region') + DEL('streamers', i) + '</div>';
     }).join('');
     if (tab === 'partners') h = '<h2>Partenaires</h2><button class="add" type="button" data-add="partners">+ Ajouter un groupe</button>' + data.partners.map(function (g, i) {
-      return '<div class="it">' + FB('Nom du groupe', 'partners.' + i + '.h2') + '<label class="af"><span>Partenaires <small>(un par ligne)</small></span><textarea rows="5" data-names="' + i + '">' + esc(g.names.join('\n')) + '</textarea></label>' + DEL('partners', i) + '</div>';
+      return '<div class="it">' + FB('Nom du groupe', 'partners.' + i + '.h2') + F('Page de l’événement (vide = page Partenaires ; sinon par ex. streamathon-2026)', 'partners.' + i + '.event') + '<label class="af"><span>Partenaires <small>(un par ligne)</small></span><textarea rows="5" data-names="' + i + '">' + esc(g.names.join('\n')) + '</textarea></label>' + DEL('partners', i) + '</div>';
     }).join('');
     if (tab === 'stats') h = '<h2>Chiffres clés</h2><button class="add" type="button" data-add="stats">+ Ajouter un chiffre</button>' + data.stats.map(function (s, i) {
       return '<div class="it"><div class="r2">' + F('Valeur', 'stats.' + i + '.v') + '<span></span></div>' + FB('Libellé', 'stats.' + i + '.l') + DEL('stats', i) + '</div>';

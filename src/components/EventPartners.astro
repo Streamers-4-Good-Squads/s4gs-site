@@ -1,0 +1,11 @@
+---
+// Partenaires d'un événement (groupes de content.json avec le champ « event » = slug de la page), affichés sur la page de l'événement.
+// Logos : seulement ceux fournis par les partenaires ; en attendant, le nom en texte.
+import { assocPage } from '../i18n/pages';
+const { lang, slug } = Astro.props as { lang: string; slug: string };
+const a = assocPage(lang);
+const groups = a.partners.groups.filter((g) => g.event === slug && g.names.length);
+---
+{groups.map((g) => (
+  <section class="alt"><div class="wrap"><h2>{g.h2}</h2><div class="logos">{g.names.map((n) => <div class="pn">{n}</div>)}</div></div></section>
+))}

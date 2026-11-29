@@ -4,7 +4,7 @@
     "streamers": true,
     "partners": true,
     "transparency": false,
-    "stats": true
+    "stats": false
   },
   "home": {
     "h1": {
@@ -36,13 +36,6 @@
       "l": {
         "fr": "streamers mobilisés",
         "en": "streamers involved"
-      }
-    },
-    {
-      "v": "15 M",
-      "l": {
-        "fr": "de personnes en portée potentielle",
-        "en": "people in potential reach"
       }
     }
   ],
@@ -133,28 +126,50 @@
   "partners": [
     {
       "h2": {
-        "fr": "Partenaires permanents",
-        "en": "Long-term partners"
+        "fr": "Partenaires stratégiques",
+        "en": "Strategic Partners"
       },
       "names": [
-        "haca.studio",
-        "Aid for Youth Philippines"
+        "Tier One",
+        "haca.studio"
       ]
     },
     {
       "h2": {
-        "fr": "Streamathon 2027 : partenaires de l’événement",
-        "en": "Streamathon 2027: event partners"
+        "fr": "Partenaires de la saison 2027",
+        "en": "2027 Season Partners"
+      },
+      "names": []
+    },
+    {
+      "h2": {
+        "fr": "Partenaires humanitaires",
+        "en": "Humanitarian Partners"
       },
       "names": [
+        "Aid for Youth Philippines",
+        "ChildHope Philippines",
+        "ECPAT Philippines"
+      ]
+    },
+    {
+      "h2": {
+        "fr": "Partenaires de l’événement",
+        "en": "Event Partners"
+      },
+      "event": "streamathon-2026",
+      "names": [
+        "Pixiels",
+        "CIIT College",
         "Top Gaming"
       ]
     },
     {
       "h2": {
-        "fr": "Streamathon 2026 : partenaires de l’événement",
-        "en": "Streamathon 2026: event partners"
+        "fr": "Partenaires de l’événement",
+        "en": "Event Partners"
       },
+      "event": "streamathon",
       "names": [
         "Top Gaming"
       ]
@@ -183,6 +198,24 @@
       "iso": "",
       "end": "",
       "label": {
+        "fr": "Mars 2027",
+        "en": "March 2027"
+      },
+      "t": {
+        "fr": "S4Gs Football Cup 2027",
+        "en": "S4Gs Football Cup 2027"
+      },
+      "p": {
+        "fr": "Tournoi de football mobile gratuit en ligne.",
+        "en": "Free online mobile football tournament."
+      },
+      "link": "",
+      "past": false
+    },
+    {
+      "iso": "",
+      "end": "",
+      "label": {
         "fr": "Avril 2027",
         "en": "April 2027"
       },
@@ -195,6 +228,24 @@
         "en": "Exact weekend and venue to be confirmed."
       },
       "link": "streamathon",
+      "past": false
+    },
+    {
+      "iso": "",
+      "end": "",
+      "label": {
+        "fr": "Second semestre 2027",
+        "en": "Second half of 2027"
+      },
+      "t": {
+        "fr": "Tournoi esport PC en présentiel",
+        "en": "In-person PC esports tournament"
+      },
+      "p": {
+        "fr": "Date, lieu et jeux à venir.",
+        "en": "Date, venue and games to be announced."
+      },
+      "link": "",
       "past": false
     },
     {
