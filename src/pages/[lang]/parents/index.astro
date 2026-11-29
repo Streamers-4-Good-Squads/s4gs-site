@@ -9,14 +9,15 @@ const p = lang === 'fr' ? parentsFr : parentsEn;
 const test = !SITE.consentEndpoint;
 ---
 <Base lang={lang} slug="parents" title={p.title} description={p.lead} noindex>
-  <section class="hero" style="padding-block:clamp(40px,7vw,80px)"><div class="wrap"><h1>{p.h1}</h1><p class="lead">{p.lead}</p></div></section>
+  <section class="hero" style="padding-block:clamp(40px,7vw,80px)"><div class="wrap"><h1>{p.h1}</h1><p class="lead" data-cup>{p.lead}</p><p class="lead" data-st hidden>{p.st.lead}</p></div></section>
   <section class="alt"><div class="wrap prose">
-    {p.intro.map((x) => <p>{x}</p>)}
-    <p><a href={`/${lang}/rules/`} target="_blank" rel="noopener">{p.rules}</a> | <a href={`/${lang}/privacy/`} target="_blank" rel="noopener">{p.privacy}</a></p>
+    <div data-cup>{p.intro.map((x) => <p>{x}</p>)}</div>
+    <div data-st hidden>{p.st.intro.map((x) => <p>{x}</p>)}</div>
+    <p><span data-cup><a href={`/${lang}/rules/`} target="_blank" rel="noopener">{p.rules}</a> | </span><a href={`/${lang}/privacy/`} target="_blank" rel="noopener">{p.privacy}</a></p>
   </div></section>
   <section><div class="wrap prose">
     <form id="pc" class="form" novalidate data-endpoint={SITE.consentEndpoint} data-lang={lang} data-err={p.err} data-sending={p.sending}
-      data-done-accepted={p.done.accepted} data-done-refused={p.done.refused} data-done-withdrawn={p.done.withdrawn}>
+      data-done-accepted={p.done.accepted} data-done-refused={p.done.refused} data-done-refused-st={p.st.refused} data-done-withdrawn={p.done.withdrawn}>
       {test && <p class="banner">{p.testBanner}</p>}
       <p class="error" id="pcmsg" role="alert" hidden>{p.noToken}</p>
       <p class="ok" id="pcok" role="status" hidden></p>
@@ -28,16 +29,16 @@ const test = !SITE.consentEndpoint;
             <label class="chk"><input type="radio" name="relation" value="guardian" /> {p.guardian}</label>
           </div>
           <label>{p.email}<input type="email" name="contactEmail" required autocomplete="email" /><small>{p.emailHelp}</small></label>
-          <label class="chk"><input type="checkbox" name="take" required /> <span>{p.c.take}</span></label>
-          <label class="chk"><input type="checkbox" name="data" required /> <span>{p.c.data}</span></label>
-          <label class="chk"><input type="checkbox" name="image" required /> <span>{p.c.image}</span></label>
-          <label class="chk"><input type="checkbox" name="prizes" required /> <span>{p.c.prizes}</span></label>
-          <label class="chk"><input type="checkbox" name="fundraising" required /> <span>{p.c.fundraising}</span></label>
+          <label class="chk"><input type="checkbox" name="take" required /> <span data-cup>{p.c.take}</span><span data-st hidden>{p.st.c.take}</span></label>
+          <label class="chk"><input type="checkbox" name="data" required /> <span data-cup>{p.c.data}</span><span data-st hidden>{p.st.c.data}</span></label>
+          <label class="chk"><input type="checkbox" name="image" required /> <span data-cup>{p.c.image}</span><span data-st hidden>{p.st.c.image}</span></label>
+          <label class="chk" data-cup><input type="checkbox" name="prizes" required /> <span>{p.c.prizes}</span></label>
+          <label class="chk"><input type="checkbox" name="fundraising" required /> <span data-cup>{p.c.fundraising}</span><span data-st hidden>{p.st.c.fundraising}</span></label>
         </fieldset>
         <div class="cta" style="margin-top:20px"><button class="btn" type="submit" id="accept">{p.accept}</button><button class="btn ghost" type="button" id="refuse">{p.refuse}</button></div>
       </div>
       <div id="withdraw-box" hidden>
-        <h2>{p.withdrawH}</h2><p>{p.withdrawText}</p>
+        <h2>{p.withdrawH}</h2><p data-cup>{p.withdrawText}</p><p data-st hidden>{p.st.withdrawText}</p>
         <div class="cta"><button class="btn ghost" type="button" id="withdraw">{p.withdraw}</button></div>
       </div>
     </form>
@@ -48,18 +49,25 @@ const test = !SITE.consentEndpoint;
     var test = !form.dataset.endpoint, withdraw = q.get('withdraw') === '1';
     var msg = document.getElementById('pcmsg'), ok = document.getElementById('pcok');
     var tokenOk = /^[A-Za-z0-9_-]{16,128}$/.test(token);
+    // Variante Streamathon : &e=streamathon dans le lien envoyé au parent
+    var st = q.get('e') === 'streamathon', event = st ? 'streamathon-2027' : 'mobile-cup-2027';
+    if (st) {
+      document.querySelectorAll('[data-cup]').forEach(function (n) { n.hidden = true; var i = n.querySelector('input'); if (i) i.required = false; });
+      document.querySelectorAll('[data-st]').forEach(function (n) { n.hidden = false; });
+      document.title = document.title.replace('S4Gs Mobile Cup 2027', 'S4Gs Streamathon 2027');
+    }
     if (!tokenOk && !test) { msg.hidden = false; document.getElementById('main-form').hidden = true; return; }
     if (withdraw) { document.getElementById('main-form').hidden = true; document.getElementById('withdraw-box').hidden = false; }
     function send(decision) {
       msg.hidden = true;
-      var data = { version: 1, type: 'parental-consent', decision: decision, token: token, pageLang: form.dataset.lang, submittedAt: new Date().toISOString() };
+      var data = { version: 1, type: 'parental-consent', event: event, decision: decision, token: token, pageLang: form.dataset.lang, submittedAt: new Date().toISOString() };
       if (decision === 'accepted') {
         if (!form.reportValidity()) return;
         data.parentName = form.elements.parentName.value.trim(); data.relation = form.querySelector('input[name=relation]:checked').value;
         data.contactEmail = form.elements.contactEmail.value.trim().toLowerCase();
-        data.consents = { participation: true, data: true, image: true, prizes: true, fundraising: true };
+        data.consents = st ? { participation: true, data: true, image: true, fundraising: true } : { participation: true, data: true, image: true, prizes: true, fundraising: true };
       }
-      var done = function () { ok.textContent = form.dataset['done' + decision.charAt(0).toUpperCase() + decision.slice(1)]; ok.hidden = false;
+      var done = function () { ok.textContent = (st && decision === 'refused') ? form.dataset.doneRefusedSt : form.dataset['done' + decision.charAt(0).toUpperCase() + decision.slice(1)]; ok.hidden = false;
         document.getElementById('main-form').hidden = true; document.getElementById('withdraw-box').hidden = true; ok.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
       if (test) return done();
       fetch(form.dataset.endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(data) })

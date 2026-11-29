@@ -29,7 +29,7 @@ const orgId = (n: string) => missions(lang).orgs.find((o) => o.name === n)?.id;
       <p class="lead">{ah.lead}</p>
       <div class="cta">
         <a class="pill pri" href={path(lang, 'mobile-cup')}>{ah.cupBtn}</a>
-        <a class="pill don" href={SITE.donationUrl} target="_blank" rel="noopener">{ah.give}</a>
+        <a class="pill don" href={path(lang, 'donate')}>{ah.give}</a>
         <a class="pill sec2" href={SITE.discordUrl} target="_blank" rel="noopener">{ah.join}</a>
       </div>
     </div>
@@ -62,7 +62,7 @@ const orgId = (n: string) => missions(lang).orgs.find((o) => o.name === n)?.id;
   </section>}
   {on.partners && <section class="alt sec wrap">
     <div class="head"><div><h2>{ah.partners.h2}</h2></div><a class="pill sec2" href={path(lang, 'partners')}>{ah.partners.all}</a></div>
-    <div class="logos">{[...new Set(a.partners.groups.flatMap((g) => g.names))].slice(0, 6).map((n) => (orgId(n) ? <a href={path(lang, 'mission') + '#' + orgId(n)}>{n}</a> : <div class="pn">{n}</div>))}</div>
+    <div class="logos">{[...new Set(a.partners.groups.filter((g) => !g.event).flatMap((g) => g.names))].slice(0, 6).map((n) => (orgId(n) ? <a href={path(lang, 'mission') + '#' + orgId(n)}>{n}</a> : <div class="pn">{n}</div>))}</div>
   </section>}
   <section class="sec wrap">
     <div class="head"><div><h2>{h.help.h2}</h2></div></div>

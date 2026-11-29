@@ -51,7 +51,7 @@ export const assocEn: AssocStrings = {
     ],
   },
   streamers: {
-    head: { title: 'Streamers | Streamers 4 Good Squads', description: 'The streamers, artists and creators who make S4Gs happen.', kick: 'Community', h1: 'Our streamers', lead: 'More than 100 streamers, artists and creators from several continents bring our events to life.' },
+    head: { title: 'Streamers | Streamers 4 Good Squads', description: 'The streamers, artists and creators who make S4Gs happen.', kick: 'Community', h1: 'Our streamers', lead: 'Streamers, artists and creators from several continents bring our events to life.' },
     sample: 'Example',
     follow: { h2: 'Follow them on our social media', text: 'Our streamers are featured and shared on our social media, with their live streams during each event. Follow us so you never miss a thing.' },
     join: { h2: 'Become a streamer', text: 'Take turns streaming during our events, on site or remotely. Pre-register for the Streamathon 2027.', cta: 'Streamer pre-registration', subject: 'I would like to become a streamer' },
@@ -66,7 +66,8 @@ export const assocEn: AssocStrings = {
       { h2: 'Community partners', names: ['Example partner 3', 'Example partner 4', 'Example partner 5'] },
       { h2: 'Media partners', names: ['Example partner 6', 'Example partner 7'] },
     ],
-    join: { h2: 'Become a partner', text: 'Visibility with an engaged community, presence on our materials, a link to humanitarian activities.', cta: 'Write to us', subject: 'Partnership with S4Gs' },
+    events: { h2: 'Event Partners', text: 'Prize sponsors and host venues: each event’s partners are featured on its page.' },
+    join: { h2: 'Become a partner', text: 'Three simple packages to support the mission, and tailored partnerships for one event or the whole season.', cta: 'See the packages', subject: 'Partnership with S4Gs' },
   },
   contact: {
     head: { title: 'Contact | Streamers 4 Good Squads', description: 'Contact Streamers 4 Good Squads: questions, partnerships, press, taking part.', kick: 'Get in touch', h1: 'Contact', lead: 'A question, an idea, a wish to take part? Here is how to reach us.' },

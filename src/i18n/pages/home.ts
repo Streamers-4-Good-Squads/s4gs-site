@@ -1,9 +1,9 @@
 import type { HomePage } from './types';
 export const homeFr: HomePage = {
-  title: 'Streamers 4 Good Squads | Des joueurs unis pour les enfants', description: 'Association belge de streameuses et streameurs qui organisent des événements en ligne pour soutenir les enfants des rues et les jeunes mères mineures aux Philippines.',
+  title: 'Streamers 4 Good Squads | Des joueuses et des joueurs unis pour les enfants', description: 'Association belge de streameuses et streameurs qui organisent des événements en ligne pour soutenir les enfants des rues et les jeunes mères mineures aux Philippines.',
   h1: 'Jouer ensemble, agir pour les enfants', lead: 'Streamers 4 Good Squads est une association belge. Nous transformons des heures de jeu en soutien concret pour les enfants.',
   mission: { h2: 'Notre mission', text: 'Soutenir les enfants des rues et les jeunes mères mineures seules aux Philippines, ainsi que les enfants victimes d’abus dans le monde.', more: 'En savoir plus' },
-  events: { h2: 'Nos événements', cup: { h3: 'S4Gs Mobile Cup 2027', text: 'Un tournoi gratuit sur Clash Royale et Brawl Stars, en janvier 2027, pour les joueurs d’Europe, des Amériques et d’Océanie.', cta: 'Voir le tournoi' }, stream: { h3: 'Streamathon', text: 'Un week-end de 48 heures de stream en direct, chaque année, où streamers et communauté se mobilisent pour la cause.' } },
+  events: { h2: 'Nos événements', cup: { h3: 'S4Gs Mobile Cup 2027', text: 'Un tournoi gratuit sur Clash Royale et Brawl Stars, en janvier 2027, pour les joueuses et les joueurs d’Europe, des Amériques et d’Océanie.', cta: 'Voir le tournoi' }, stream: { h3: 'Streamathon', text: 'Un week-end de 48 heures de stream en direct, chaque année, où streamers et communauté se mobilisent pour la cause.' } },
   help: { h2: 'Comment aider', items: [{ h3: 'Jouer', text: 'Pré-inscris-toi à la Mobile Cup, c’est gratuit.' }, { h3: 'Donner', text: 'Chaque don, même petit, soutient directement la mission.' }, { h3: 'Partager', text: 'Parle de nous à ta communauté et à ta famille.' }] },
 };
 export const homeEn: HomePage = {

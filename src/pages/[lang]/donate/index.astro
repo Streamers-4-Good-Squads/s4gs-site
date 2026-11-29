@@ -28,8 +28,31 @@ const t = ui(lang); const p = extraPage(lang).donate;
       <article class="card"><div class="ic" style="background:var(--g)">3</div><h3>{p.ways.list[2].h3}</h3><p>{p.ways.list[2].text}</p><a class="pill pri" href={SITE.paypalUrl} target="_blank" rel="noopener">{p.ways.list[2].cta}</a></article>
     </div>
     <p class="small" style="margin-top:18px">{p.ways.note}</p>
+    <div class="card player" id="player-box">
+      <h3>{p.player.h3}</h3>
+      <label>{p.player.label}<input id="player" maxlength="40" autocomplete="off" /></label>
+      <p class="small">{p.player.help}</p>
+      <p class="small" id="player-ok" hidden>{p.player.ok} <br />{p.player.paypal} <strong id="player-name"></strong></p>
+    </div>
   </div></section>
   <section class="sec wrap"><div class="card"><h3>{p.more.h3}</h3><p>{p.more.text}</p><a class="pill sec2" href={path(lang, 'mission')}>{p.more.cta}</a></div></section>
+  <script is:inline>
+    // Collecte de la Mobile Cup hors Streamlabs (zone Amériques, États-Unis) : le pseudo saisi ou reçu dans l'adresse (?joueur= ou ?player=)
+    // est transmis à Stripe (client_reference_id, visible dans l'export des paiements) et rappelé pour la note PayPal.
+    // Comptage manuel par l'équipe : docs/collecte-hors-streamlabs.md
+    (function () {
+      var i = document.getElementById('player'); if (!i) return;
+      var q = new URLSearchParams(location.search); i.value = (q.get('joueur') || q.get('player') || '').slice(0, 40);
+      var links = [].slice.call(document.querySelectorAll('a[href*="buy.stripe.com"]'));
+      links.forEach(function (a) { a.dataset.base = a.href; });
+      function upd() {
+        var v = i.value.trim(), ref = v ? ('MC27-' + v).replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 200) : '';
+        links.forEach(function (a) { a.href = ref ? a.dataset.base + (a.dataset.base.indexOf('?') > -1 ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(ref) : a.dataset.base; });
+        document.getElementById('player-ok').hidden = !v; document.getElementById('player-name').textContent = v;
+      }
+      i.addEventListener('input', upd); upd();
+    })();
+  </script>
   {!SITE.stripe.paymentLink && (
     <script is:inline define:vars={{ id: SITE.stripe.buyButtonId, key: SITE.stripe.publishableKey }}>
       // Le script de Stripe n'est chargé qu'à la demande : aucun appel à Stripe tant que le bouton n'est pas utilisé.
