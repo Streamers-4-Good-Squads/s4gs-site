@@ -8,12 +8,15 @@
 //   "size": { "3": { "w": "narrow", "sp": "wide" } },   largeur (narrow, full) et espacement (tight, wide)
 //   "photos": { "k3x9a": { "layout": "right", "size": "m", "imgs": [ { "src": "/img/uploads/x.webp", "srcS": "",
 //     "w": 1600, "h": 1067, "fx": 50, "fy": 30, "alt": { "fr": "", "en": "" } } ],
-//     "title": { "fr": "", "en": "" }, "text": { "fr": "", "en": "" }, "cap": { "fr": "", "en": "" } } }
+//     "title": { "fr": "", "en": "" }, "text": { "fr": "", "en": "" }, "cap": { "fr": "", "en": "" } } },
+//   "inside": { "3": { "pos": "right", "size": "m", "imgs": [ { ...une image... } ], "cap": { "fr": "", "en": "" } } }
 // }
+// « inside » = photo placée dans un bloc existant (à gauche, à droite, au-dessus ou en dessous de son contenu).
+// Elle est ajoutée en dernier enfant du conteneur .wrap du bloc : les chemins des couleurs ne bougent pas.
 // Les mêmes règles de contrôle sont recopiées dans le service (worker/src/index.js, checkLayout).
 var S4Photo = (function () {
   var LAYOUTS = ['full', 'banner', 'left', 'right', 'gallery'], SIZES = ['s', 'm', 'l'];
-  var W = ['narrow', 'full'], SP = ['tight', 'wide'];
+  var W = ['narrow', 'full'], SP = ['tight', 'wide'], POS = ['left', 'right', 'top', 'bottom'];
   var ID = /^[a-z0-9]{3,12}$/, SRC = /^\/img\/uploads\/[a-z0-9-]+\.(webp|jpg)$/;
   var MAXW = { s: 640, m: 960, l: 1360 };
 
@@ -48,10 +51,17 @@ var S4Photo = (function () {
     return { layout: p.layout, size: size, imgs: imgs, title: title, text: text, cap: cap };
   }
 
+  function inside(p) {
+    if (!isObj(p) || POS.indexOf(p.pos) < 0) return null;
+    var ph = photo({ layout: 'full', size: p.size, imgs: p.imgs, cap: p.cap });
+    return ph ? { pos: p.pos, size: ph.size, imgs: ph.imgs, cap: ph.cap } : null;
+  }
+
   // Garde seulement ce qui est valide ; renvoie null si la page n'a aucune modification
   function clean(e) {
     if (!isObj(e)) return null;
-    var out = { order: [], hide: [], size: {}, photos: {} }, ph = isObj(e.photos) ? e.photos : {};
+    var out = { order: [], hide: [], size: {}, photos: {}, inside: {} }, ph = isObj(e.photos) ? e.photos : {};
+    if (isObj(e.inside)) Object.keys(e.inside).slice(0, 100).forEach(function (k) { if (/^[1-9]\d{0,2}$/.test(k)) { var p = inside(e.inside[k]); if (p) out.inside[k] = p; } });
     Object.keys(ph).slice(0, 40).forEach(function (id) { if (ID.test(id)) { var p = photo(ph[id]); if (p) out.photos[id] = p; } });
     (Array.isArray(e.order) ? e.order : []).slice(0, 200).forEach(function (x) {
       if ((isInt(x, 1, 999) || (typeof x === 'string' && out.photos[x])) && out.order.indexOf(x) < 0) out.order.push(x);
@@ -63,7 +73,7 @@ var S4Photo = (function () {
       var s = {}; if (W.indexOf(d.w) >= 0) s.w = d.w; if (SP.indexOf(d.sp) >= 0) s.sp = d.sp;
       if (s.w || s.sp) out.size[k] = s;
     });
-    if (!out.order.length && !out.hide.length && !Object.keys(out.size).length) return null;
+    if (!out.order.length && !out.hide.length && !Object.keys(out.size).length && !Object.keys(out.inside).length) return null;
     return out;
   }
   function cleanAll(all) {
@@ -72,16 +82,25 @@ var S4Photo = (function () {
     return out;
   }
 
+  function imgTag(m, s, sizes, lang) {
+    var small = Math.min(800, m.w);
+    var set = s.srcS && small < m.w ? ' srcset="' + esc(s.srcS) + ' ' + small + 'w, ' + esc(s.src) + ' ' + m.w + 'w" sizes="' + sizes + '"' : '';
+    return '<img src="' + esc(s.src) + '"' + set + ' width="' + m.w + '" height="' + m.h + '" alt="' + esc(pick(m.alt, lang)) + '" loading="lazy" decoding="async" style="object-position:' + m.fx + '% ' + m.fy + '%" />';
+  }
+  // Photo dans un bloc : <figure class="s4i"> ajoutée au conteneur du bloc (voir global.css, [data-s4in])
+  function insideHtml(p, lang, srcOf) {
+    srcOf = srcOf || function (m) { return { src: m.src, srcS: m.srcS }; };
+    var m = p.imgs[0], side = p.pos === 'left' || p.pos === 'right', cap = pick(p.cap, lang);
+    var sizes = side ? '(max-width: 700px) 100vw, ' + { s: 360, m: 480, l: 640 }[p.size] + 'px' : '(max-width: 700px) 100vw, 1200px';
+    return '<figure class="s4i" data-s4e-skip>' + imgTag(m, srcOf(m), sizes, lang) + (cap ? '<figcaption>' + esc(cap) + '</figcaption>' : '') + '</figure>';
+  }
+
   // HTML d'un bloc photo. srcOf(img) renvoie { src, srcS } (adresses réelles, ou aperçus dans le mode édition).
   function html(id, p, lang, srcOf) {
     srcOf = srcOf || function (m) { return { src: m.src, srcS: m.srcS }; };
     var big = MAXW[p.size] || 960, side = p.layout === 'left' || p.layout === 'right';
     var sizes = p.layout === 'banner' ? '100vw' : p.layout === 'gallery' ? '(max-width: 700px) 50vw, ' + Math.round(big / 2) + 'px' : side ? '(max-width: 700px) 100vw, ' + Math.round(big / 2) + 'px' : '(max-width: 700px) 100vw, ' + big + 'px';
-    var img = function (m) {
-      var s = srcOf(m), small = Math.min(800, m.w);
-      var set = s.srcS && small < m.w ? ' srcset="' + esc(s.srcS) + ' ' + small + 'w, ' + esc(s.src) + ' ' + m.w + 'w" sizes="' + sizes + '"' : '';
-      return '<img src="' + esc(s.src) + '"' + set + ' width="' + m.w + '" height="' + m.h + '" alt="' + esc(pick(m.alt, lang)) + '" loading="lazy" decoding="async" style="object-position:' + m.fx + '% ' + m.fy + '%" />';
-    };
+    var img = function (m) { return imgTag(m, srcOf(m), sizes, lang); };
     var cap = pick(p.cap, lang), title = pick(p.title, lang), text = pick(p.text, lang);
     var capH = cap ? '<figcaption>' + esc(cap) + '</figcaption>' : '';
     var body;
@@ -92,6 +111,8 @@ var S4Photo = (function () {
     return '<section class="s4p s4p-' + p.layout + ' s4p-' + p.size + (side && !(title || text) ? ' s4p-solo' : '') + '" data-s4b="p-' + id + '" data-s4e-skip>' + inner + '</section>';
   }
 
-  return { clean: clean, cleanAll: cleanAll, html: html, photo: photo, LAYOUTS: LAYOUTS, SIZES: SIZES };
+  // Bloc qui peut recevoir une photo : il a un conteneur .wrap, et ce n'est ni l'en-tête animé, ni un formulaire
+  var NO_INSIDE = /\bclass="[^"]*\b(hero|stk|hm2)\b/;
+  return { clean: clean, cleanAll: cleanAll, html: html, insideHtml: insideHtml, photo: photo, LAYOUTS: LAYOUTS, SIZES: SIZES, POS: POS, NO_INSIDE: NO_INSIDE };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = S4Photo;
