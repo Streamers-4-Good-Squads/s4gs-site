@@ -4,6 +4,7 @@
 const CONTENT_PATH = 'src/data/content.json';
 const TEXTS_PATH = 'src/data/text-overrides.json';
 const STYLES_PATH = 'src/data/style-overrides.json';
+const LAYOUT_PATH = 'src/data/layout-overrides.json';
 const MAX_JSON = 300 * 1024, MAX_IMG = 1500 * 1024;
 
 const b64url = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(s.length / 4) * 4, '=')), (c) => c.charCodeAt(0));
@@ -52,7 +53,7 @@ function check(c) {
   const isStr = (x) => typeof x === 'string' && x.length < 5000;
   const bi = (o) => o && isStr(o.fr) && isStr(o.en);
   const arr = (a, f) => Array.isArray(a) && a.length < 300 && a.every(f);
-  const img = (x) => x === '' || /^\/img\/uploads\/[a-z0-9-]+\.webp$/.test(x);
+  const img = (x) => x === '' || /^\/img\/uploads\/[a-z0-9-]+\.(webp|jpg)$/.test(x);
   const link = (x) => x === '' || /^[a-z0-9-]+$/.test(x);
   const date = (x) => x === '' || /^\d{4}-\d{2}-\d{2}$/.test(x);
   const ok = c && typeof c === 'object'
@@ -103,6 +104,56 @@ function checkStyles(c) {
       if (Object.keys(keep).length) out[page][sel] = keep;
     }
     if (!Object.keys(out[page]).length) delete out[page];
+  }
+  return out;
+}
+
+// Mise en page modifiée depuis le site (ordre des blocs, blocs masqués, tailles, blocs photo).
+// Mêmes règles que public/edit/photo-block.js : seules les valeurs prévues sont gardées.
+function checkLayout(c) {
+  if (!c || typeof c !== 'object' || Array.isArray(c)) throw new Error('Mise en page invalide');
+  const isObj = (o) => !!o && typeof o === 'object' && !Array.isArray(o);
+  const isInt = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
+  const SRC = /^\/img\/uploads\/[a-z0-9-]+\.(webp|jpg)$/;
+  const bi = (o, max, req) => {
+    if (o === undefined || o === null) return req ? null : { fr: '', en: '' };
+    if (!isObj(o)) return null;
+    const fr = typeof o.fr === 'string' ? o.fr.trim() : '', en = typeof o.en === 'string' ? o.en.trim() : '';
+    if (fr.length > max || en.length > max || (req && (!fr || !en))) return null;
+    return { fr, en };
+  };
+  const photo = (p) => {
+    if (!isObj(p) || !['full', 'banner', 'left', 'right', 'gallery'].includes(p.layout) || !Array.isArray(p.imgs) || !p.imgs.length || p.imgs.length > 4) return null;
+    const imgs = [];
+    for (const m of p.imgs) {
+      const alt = isObj(m) && bi(m.alt, 300, true);
+      if (!alt || !SRC.test(m.src || '') || !(m.srcS === undefined || m.srcS === '' || SRC.test(m.srcS)) || !isInt(m.w, 1, 10000) || !isInt(m.h, 1, 10000)) return null;
+      imgs.push({ src: m.src, srcS: m.srcS || '', w: m.w, h: m.h, fx: isInt(m.fx, 0, 100) ? m.fx : 50, fy: isInt(m.fy, 0, 100) ? m.fy : 50, alt });
+    }
+    if (p.layout === 'gallery' ? imgs.length < 2 : imgs.length !== 1) return null;
+    const title = bi(p.title, 300), text = bi(p.text, 1500), cap = bi(p.cap, 300);
+    if (!title || !text || !cap) return null;
+    return { layout: p.layout, size: ['s', 'm', 'l'].includes(p.size) ? p.size : 'm', imgs, title, text, cap };
+  };
+  const out = {};
+  for (const [page, e] of Object.entries(c)) {
+    if (!/^[a-z0-9-]{1,80}$/.test(page) || !isObj(e)) throw new Error('Mise en page invalide');
+    const r = { order: [], hide: [], size: {}, photos: {} };
+    for (const [id, p] of Object.entries(isObj(e.photos) ? e.photos : {})) {
+      const ok = /^[a-z0-9]{3,12}$/.test(id) && photo(p);
+      if (!ok) throw new Error('Bloc photo incomplet : vérifie les images et les descriptions (fr et en)');
+      r.photos[id] = ok;
+    }
+    for (const x of Array.isArray(e.order) ? e.order : []) if ((isInt(x, 1, 999) || (typeof x === 'string' && r.photos[x])) && !r.order.includes(x)) r.order.push(x);
+    for (const id of Object.keys(r.photos)) if (!r.order.includes(id)) delete r.photos[id];
+    for (const x of Array.isArray(e.hide) ? e.hide : []) if (isInt(x, 1, 999) && !r.hide.includes(x)) r.hide.push(x);
+    for (const [k, d] of Object.entries(isObj(e.size) ? e.size : {})) {
+      if (!/^[1-9]\d{0,2}$/.test(k) || !isObj(d)) continue;
+      const s = {}; if (['narrow', 'full'].includes(d.w)) s.w = d.w; if (['tight', 'wide'].includes(d.sp)) s.sp = d.sp;
+      if (s.w || s.sp) r.size[k] = s;
+    }
+    if (r.order.length > 200 || Object.keys(r.photos).length > 40) throw new Error('Mise en page trop grande');
+    if (r.order.length || r.hide.length || Object.keys(r.size).length) out[page] = r;
   }
   return out;
 }
@@ -172,13 +223,34 @@ export default {
         if (!r.ok) return json({ error: 'Publication impossible (' + r.status + ')' }, 502);
         return json({ sha: (await r.json()).content.sha });
       }
+      if (url.pathname === '/layout' && req.method === 'GET') {
+        const r = await gh(env, `contents/${LAYOUT_PATH}?ref=${env.GH_BRANCH}`);
+        if (r.status === 404) return json({ content: {}, sha: null });
+        if (!r.ok) return json({ error: 'Lecture impossible (' + r.status + ')' }, 502);
+        const f = await r.json();
+        return json({ content: JSON.parse(fromB64(f.content)), sha: f.sha });
+      }
+      if (url.pathname === '/layout' && req.method === 'PUT') {
+        const raw = await req.text();
+        if (raw.length > MAX_JSON) return json({ error: 'Contenu trop volumineux' }, 413);
+        const { content, sha } = JSON.parse(raw);
+        const clean = checkLayout(content);
+        const body = { message: `Mise en page modifiée depuis le site (${email})`, content: toB64(JSON.stringify(clean, null, 2) + '\n'), branch: env.GH_BRANCH };
+        if (sha) body.sha = sha;
+        const r = await gh(env, `contents/${LAYOUT_PATH}`, { method: 'PUT', body: JSON.stringify(body) });
+        if (r.status === 409 || r.status === 422) return json({ error: 'Quelqu’un a publié entre-temps : recommencez.' }, 409);
+        if (!r.ok) return json({ error: 'Publication impossible (' + r.status + ')' }, 502);
+        return json({ sha: (await r.json()).content.sha });
+      }
       if (url.pathname === '/upload' && req.method === 'POST') {
         const { name, data } = await req.json();
         if (!/^[a-z0-9-]{1,40}$/.test(name) || typeof data !== 'string' || data.length > MAX_IMG * 1.4) return json({ error: 'Image invalide' }, 400);
         const bytes = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
-        // Contrôle de la signature WebP (RIFF....WEBP)
-        if (txt.decode(bytes.slice(0, 4)) !== 'RIFF' || txt.decode(bytes.slice(8, 12)) !== 'WEBP') return json({ error: 'Seules les images WebP sont acceptées' }, 400);
-        const file = `${name}-${Date.now().toString(36)}.webp`;
+        // Contrôle de la signature : WebP (RIFF....WEBP) ou JPEG (FF D8 FF, navigateurs qui ne savent pas produire du WebP)
+        const webp = txt.decode(bytes.slice(0, 4)) === 'RIFF' && txt.decode(bytes.slice(8, 12)) === 'WEBP';
+        const jpg = bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+        if (!webp && !jpg) return json({ error: 'Seules les images WebP ou JPEG sont acceptées' }, 400);
+        const file = `${name}-${Date.now().toString(36)}.${webp ? 'webp' : 'jpg'}`;
         const r = await gh(env, `contents/public/img/uploads/${file}`, { method: 'PUT', body: JSON.stringify({ message: `Image ajoutée depuis l'espace équipe (${email})`, content: data, branch: env.GH_BRANCH }) });
         if (!r.ok) return json({ error: 'Envoi impossible (' + r.status + ')' }, 502);
         return json({ path: '/img/uploads/' + file });

@@ -13,7 +13,7 @@ const fr = {
     head: { title: 'Faire un don | Streamers 4 Good Squads', description: 'Chaque don soutient la mission de S4Gs auprès des enfants des rues et des jeunes mères mineures seules aux Philippines, et des enfants victimes d’abus dans le monde.', kick: 'Soutenir', h1: 'Chaque don peut changer une vie', lead: 'Nos événements mobilisent les communautés de streaming et de gaming pour soutenir les enfants des rues et les jeunes mères mineures seules aux Philippines, ainsi que les enfants victimes d’abus dans le monde.' },
     impact: { tag: 'Impact', h3: 'Vos dons améliorent directement les conditions de vie des enfants soutenus', text: 'Chaque contribution compte, quel que soit son montant.' },
     points: [{ h3: 'Alimentation', text: 'Des repas réguliers pour les enfants accueillis.' }, { h3: 'Éducation', text: 'Un accès à l’école.' }, { h3: 'Soins médicaux', text: 'Un suivi de santé.' }, { h3: 'Foyer sûr', text: 'Un cadre stable.' }],
-    donate: { h2: 'Faire un don', text: 'Choisis le moyen qui te convient, sur des plateformes de paiement sécurisées. Même modeste, chaque don compte. 70 % vont aux partenaires humanitaires, 30 % à la gestion de l’association.', cta: 'Donner maintenant' },
+    donate: { h2: 'Faire un don', text: 'Choisis le moyen qui te convient, sur des plateformes de paiement sécurisées. Même modeste, chaque don compte. Tous les dons vont aux missions humanitaires ; la gestion de l’association est financée par les sponsors.', cta: 'Donner maintenant' },
     ways: {
       h2: 'Trois façons de donner', jump: 'Voir les moyens de don',
       list: [
@@ -46,7 +46,7 @@ const en = {
     head: { title: 'Donate | Streamers 4 Good Squads', description: 'Every donation supports the S4Gs mission for street children and young single mothers who are minors in the Philippines, and children who survived abuse worldwide.', kick: 'Support', h1: 'Every donation can change a life', lead: 'Our events mobilise streaming and gaming communities to support street children and young single mothers who are minors in the Philippines, and children who survived abuse worldwide.' },
     impact: { tag: 'Impact', h3: 'Your donations directly improve the living conditions of the children supported', text: 'Every contribution counts, whatever its amount.' },
     points: [{ h3: 'Meals', text: 'Regular food for the children in care.' }, { h3: 'Education', text: 'Access to school.' }, { h3: 'Medical care', text: 'Health follow-up.' }, { h3: 'Safe home', text: 'A stable setting.' }],
-    donate: { h2: 'Donate', text: 'Pick the option that suits you, on secure payment platforms. Even a small gift counts. 70% goes to humanitarian partners, 30% to running the association.', cta: 'Donate now' },
+    donate: { h2: 'Donate', text: 'Pick the option that suits you, on secure payment platforms. Even a small gift counts. All donations go to the humanitarian missions; the running of the association is funded by sponsors.', cta: 'Donate now' },
     ways: {
       h2: 'Three ways to give', jump: 'See the ways to give',
       list: [
