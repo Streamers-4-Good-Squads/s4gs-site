@@ -3,6 +3,10 @@
     "Carte bancaire": "Stripe"
   },
   "en": {
-    "The association": "The Association"
+    "The association": "The Association",
+    "Get involved": "Get Involved",
+    "Mobile Cup rules": "Mobile Cup Rules",
+    "Terms of use": "Terms of Use",
+    "Manage cookies": "Manage Cookies"
   }
 }
