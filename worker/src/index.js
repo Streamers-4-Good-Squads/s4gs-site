@@ -138,7 +138,13 @@ function checkLayout(c) {
   const out = {};
   for (const [page, e] of Object.entries(c)) {
     if (!/^[a-z0-9-]{1,80}$/.test(page) || !isObj(e)) throw new Error('Mise en page invalide');
-    const r = { order: [], hide: [], size: {}, photos: {} };
+    const r = { order: [], hide: [], size: {}, photos: {}, inside: {} };
+    // Photo dans un bloc existant : une image, position gauche, droite, au-dessus ou en dessous
+    for (const [k, p] of Object.entries(isObj(e.inside) ? e.inside : {})) {
+      const ok = /^[1-9]\d{0,2}$/.test(k) && isObj(p) && ['left', 'right', 'top', 'bottom'].includes(p.pos) && photo({ layout: 'full', size: p.size, imgs: p.imgs, cap: p.cap });
+      if (!ok) throw new Error('Bloc photo incomplet : vérifie les images et les descriptions (fr et en)');
+      r.inside[k] = { pos: p.pos, size: ok.size, imgs: ok.imgs, cap: ok.cap };
+    }
     for (const [id, p] of Object.entries(isObj(e.photos) ? e.photos : {})) {
       const ok = /^[a-z0-9]{3,12}$/.test(id) && photo(p);
       if (!ok) throw new Error('Bloc photo incomplet : vérifie les images et les descriptions (fr et en)');
@@ -152,8 +158,8 @@ function checkLayout(c) {
       const s = {}; if (['narrow', 'full'].includes(d.w)) s.w = d.w; if (['tight', 'wide'].includes(d.sp)) s.sp = d.sp;
       if (s.w || s.sp) r.size[k] = s;
     }
-    if (r.order.length > 200 || Object.keys(r.photos).length > 40) throw new Error('Mise en page trop grande');
-    if (r.order.length || r.hide.length || Object.keys(r.size).length) out[page] = r;
+    if (r.order.length > 200 || Object.keys(r.photos).length > 40 || Object.keys(r.inside).length > 100) throw new Error('Mise en page trop grande');
+    if (r.order.length || r.hide.length || Object.keys(r.size).length || Object.keys(r.inside).length) out[page] = r;
   }
   return out;
 }

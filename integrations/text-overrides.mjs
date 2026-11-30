@@ -100,6 +100,18 @@ export function mainChildren(h) {
     j = end;
   }
 }
+// Photo dans un bloc : ajoutée en dernier enfant du premier conteneur .wrap (le bloc lui-même ou un descendant)
+export function addInside(el, p, lang) {
+  const head = el.slice(0, tagEnd(el, 0) + 1);
+  if (S4Photo.NO_INSIDE.test(head) || /<form\b/i.test(el)) return el;
+  const m = /<[a-zA-Z][\w-]*\b[^>]*\bclass="(?:[^"]*\s)?wrap(?:\s[^"]*)?"/.exec(el);
+  if (!m) return el;
+  const end = skipEl(el, m.index), close = el.lastIndexOf('</', end - 1);
+  const fig = S4Photo.insideHtml(p, lang === 'fr' ? 'fr' : 'en');
+  const name = /^<([a-zA-Z][\w-]*)/.exec(el.slice(m.index))[1].length + 1;
+  const at = m.index + name;
+  return el.slice(0, at) + ` data-s4in="${p.pos}" data-s4w="${p.size}"` + el.slice(at, close) + fig + el.slice(close);
+}
 // Numérote les blocs (data-s4b), applique ordre, tailles, blocs masqués et blocs photo
 export function applyLayout(h, entry, lang) {
   const mc = mainChildren(h);
@@ -115,6 +127,8 @@ export function applyLayout(h, entry, lang) {
     const locked = /<h1\b|<form\b/i.test(el);
     if (L && L.hide.includes(c.n) && !locked && c.tag !== 'script') extra.push(' hidden');
     el = el.slice(0, at) + extra.join('') + el.slice(at);
+    const ins = L && L.inside[c.n];
+    if (ins) el = addInside(el, ins, lang);
     return { ...c, el, h1: /<h1\b/i.test(el), script: ['script', 'style', 'template'].includes(c.tag) };
   });
   if (!L || !L.order.length) return h.slice(0, mc.start) + blocks.map((b) => b.el).join('') + h.slice(mc.end);
