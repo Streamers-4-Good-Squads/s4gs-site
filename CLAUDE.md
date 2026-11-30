@@ -48,7 +48,7 @@ Dépôt public `Streamers-4-Good-Squads/s4gs-site` : site statique Astro 5 de **
 ## 4. Pages
 | Page | Adresse | État |
 |---|---|---|
-| Accueil | `/fr/` | public, chiffres clés actifs |
+| Accueil | `/fr/` | public, chiffres clés actifs. Section missions (demande de Dorian, 1er déc.) : cartes empilées jaune, bleue, verte à gauche, à droite trois liens « À découvrir » (événements, association, missions) ; image facultative `public/img/home/{events,association,mission}.webp` (paysage), sinon un numéro |
 | L'association, Événements, Contact, Participer | `/fr/association/` etc. | public |
 | Faire un don | `/fr/donate/` | public : Streamlabs, puis carte (Stripe), puis PayPal. Case « Tu soutiens une joueuse ou un joueur ? » (pré-remplie par `?joueur=` ou `?player=`) : pseudo transmis à Stripe (`client_reference_id` `MC27-…`) et rappelé pour la note PayPal ; comptage manuel pour la collecte (zone Amériques) : `docs/collecte-hors-streamlabs.md` |
 | Notre mission | `/fr/mission/` | public, présentation des trois partenaires humanitaires |
@@ -69,6 +69,7 @@ Pages non reprises de l'ancienne maquette : article d'actualité, Live, galerie 
 ## 5. Design (fidèle à l'ancien simulateur)
 - `src/styles/global.css` (base, formulaires, tableaux, FAQ, lecteur vidéo, compte à rebours, guide de collecte, partenaires de Mission) puis `src/styles/design.css` (design de l'ancien site porté tel quel : conteneur `.site` avec requêtes de conteneur `cqi`, `.spot`, en-tête `.stick`, bascule `.tgl`, `.hero`, `.band`, `.big`, `.card`, `.logos`, `.ft`, menus déroulants `.dd`).
 - Pages en `<Base>` + `<PageHead>`, sections `.sec`, `.wrap`, `.head`, `.kick`, `.pill`.
+- Effet au survol **seulement sur ce qui est cliquable** (liens, boutons) : pas de survol sur les cartes, chiffres, lignes d'événements ou logos qui ne sont pas des liens (retour de Dorian).
 - Respecter `prefers-reduced-motion`, lisibilité avant tout, pas de photos de remplissage en public. En français, espaces insécables avant `:` `?` `!` et dans les guillemets dans les titres et textes longs.
 - Si Allan ne retrouve pas « le rendu de la première version », comparer avec l'artefact claude.ai « Simulateur Site S4GS ». Allan veut un aperçu (captures) avant intégration.
 

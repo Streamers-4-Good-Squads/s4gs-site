@@ -19,5 +19,6 @@ export interface HomePage {
   title: string; description: string; h1: string; lead: string;
   mission: { h2: string; text: string; more: string };
   events: { h2: string; cup: { h3: string; text: string; cta: string }; stream: { h3: string; text: string } };
+  tiles: { kick: string; items: { h3: string; text: string }[] };
   help: { h2: string; items: { h3: string; text: string }[] };
 }

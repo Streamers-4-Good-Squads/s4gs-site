@@ -19,6 +19,10 @@ const ICONS = [
   '<path d="M3 10v4h3l7 4V6L6 10H3z"/><path d="M16.500 8.500a5 5 0 0 1 0 7"/><path d="M19 6a8.500 8.500 0 0 1 0 12"/>',
 ];
 import { missions } from '../../data/missions';
+import { existsSync } from 'node:fs';
+// Accueil, colonne de droite : trois liens (événements, association, missions). Image facultative :
+// déposer public/img/home/<page>.webp (format paysage) ; sans image, un numéro est affiché.
+const TILES = ['events', 'association', 'mission'].map((slug, i) => ({ slug, ...h.tiles.items[i], img: existsSync(`public/img/home/${slug}.webp`) ? `/img/home/${slug}.webp` : '' }));
 const orgId = (n: string) => missions(lang).orgs.find((o) => o.name === n)?.id;
 ---
 <Base lang={lang} title={h.title} description={h.description}>
@@ -41,10 +45,16 @@ const orgId = (n: string) => missions(lang).orgs.find((o) => o.name === n)?.id;
   </div></div></section>
   <div class="mq" aria-hidden="true"><div>{[0, 1].map(() => [0, 1, 2, 3].map(() => ['Gaming', 'Streaming', fr ? 'Solidarité' : 'Solidarity'].map((x) => <span>{x} ●</span>)))}</div></div>
   <section class="sec wrap"><div class="head"><div><div class="kick">{ah.assoc.kick}</div><h2>{ah.assoc.h2}</h2><p>{ah.assoc.lead}</p></div><a class="pill sec2" href={path(lang, 'association')}>{ah.assoc.more}</a></div></section>
-  <section class="stk">{ah.missions.map((m, i) => <article class="sc" style={`--i:${i};--c:var(--${hues[i]})`}>
+  <section class="hm2 wrap">
+  <div class="stk">{ah.missions.map((m, i) => <article class="sc" style={`--i:${i};--c:var(--${hues[i]})`}>
     <div class="sct"><span class="stag">{fr ? 'Mission' : 'Mission'} {i + 1}</span><div class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS[i]} /></div><h3>{m.h3}</h3><p>{m.text}</p></div>
     <div class="scv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS[i]} /></div>
-  </article>)}</section>
+  </article>)}</div>
+    <nav class="hm2r" aria-label={h.tiles.kick}><div class="kick">{h.tiles.kick}</div>{TILES.map((x, i) => <a class="hm2t" href={path(lang, x.slug)}>
+      {x.img ? <img src={x.img} alt="" width="160" height="110" loading="lazy" decoding="async" /> : <span class="hm2n" aria-hidden="true">{i + 1}</span>}
+      <span><b>{x.h3}</b><small>{x.text}</small></span>
+    </a>)}</nav>
+  </section>
   {on.stats && <section class="sec wrap">
     <div class="head"><div><div class="kick">{ah.stats.kick}</div><h2>{ah.stats.h2}</h2></div></div>
     <div class="stats">{ah.stats.items.map((s) => <div class="stat"><b>{s.v}</b><span>{s.l}</span></div>)}</div>
