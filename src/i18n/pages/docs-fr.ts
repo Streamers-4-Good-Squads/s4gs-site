@@ -6,7 +6,7 @@ mission: {
   blocks: [
     { h2: 'Pour qui', paras: ['Chaque don soutient la mission de S4Gs auprès des enfants des rues et des jeunes mères mineures seules aux Philippines, ainsi que des enfants victimes d’abus dans le monde.'] },
     { h2: 'Comment nous agissons', paras: ['S4Gs est une association belge (ASBL). Nous organisons des événements en ligne et en présence, comme le Streamathon et la Mobile Cup, et reversons les dons collectés à des partenaires humanitaires.'] },
-    { h2: 'Où va votre don', items: ['70 % aux partenaires humanitaires.', '30 % à la gestion de l’association.', 'Aucune attestation fiscale n’est délivrée pour les dons.'] },
+    { h2: 'Où va votre don', items: ['Tous les dons vont aux missions humanitaires, auprès de nos partenaires sur le terrain.', 'La gestion de l’association est financée par les sponsors, pas par les dons.', 'Aucune attestation fiscale n’est délivrée pour les dons.'] },
     { h2: 'Nos engagements', items: ['Des chiffres d’impact réels, fournis par notre équipe aux Philippines : nous ne publions aucun chiffre que nous ne pouvons pas justifier.', 'Aucune photo ni vidéo permettant d’identifier un enfant, une jeune mère ou une victime, ni sur ce site ni pendant nos diffusions.', 'Un don ne donne jamais d’avantage dans nos tournois, et les prix ne sont jamais financés par les dons.', 'Après chaque assemblée générale annuelle, nos rapports d’activité sont publiés sur ce site.'] },
   ] },
 privacy: {
@@ -93,7 +93,7 @@ faq: {
     { q: 'Dois-je jouer les deux week-ends de qualifications ?', a: 'Non. Choisis le week-end qui te convient, ou joue les deux : tes meilleurs résultats comptent pour le top 16.' },
     { q: 'Est-ce un tournoi officiel Supercell ?', a: 'Non. La S4Gs Mobile Cup est organisée par Streamers 4 Good Squads, sans lien avec Supercell.' },
   ] }, { h2: 'Les dons', qa: [
-    { q: 'À quoi servent les dons ?', a: 'Ils soutiennent les enfants des rues et les jeunes mères mineures aux Philippines, ainsi que les enfants victimes d’abus dans le monde. 70 % vont aux partenaires humanitaires, 30 % à la gestion de l’association.' },
+    { q: 'À quoi servent les dons ?', a: 'Ils soutiennent les enfants des rues et les jeunes mères mineures aux Philippines, ainsi que les enfants victimes d’abus dans le monde. Tous les dons vont aux missions humanitaires ; la gestion de l’association est financée par les sponsors.' },
     { q: 'Puis-je recevoir une attestation fiscale ?', a: 'Non, aucune attestation fiscale n’est délivrée.' },
     { q: 'J’ai moins de 18 ans, dois-je donner moi-même ?', a: 'Non. Avec la demande d’accord, ton parent reçoit par e-mail un lien facultatif pour soutenir la mission.' },
     { q: 'Un don donne-t-il un avantage dans le tournoi ?', a: 'Non, jamais. Les dons financent la mission, et les prix sont fournis par des sponsors ou en nature.' },

@@ -6,7 +6,7 @@ mission: {
   blocks: [
     { h2: 'Who we help', paras: ['Every donation supports the S4Gs mission for street children and underage single young mothers in the Philippines, as well as children who are victims of abuse worldwide.'] },
     { h2: 'How we work', paras: ['S4Gs is a Belgian non-profit (ASBL). We organise online and in-person events, such as the Streamathon and the Mobile Cup, and pass the funds raised to humanitarian partners.'] },
-    { h2: 'Where your donation goes', items: ['70% to humanitarian partners.', '30% to running the association.', 'No tax certificate is issued for donations.'] },
+    { h2: 'Where your donation goes', items: ['All donations go to the humanitarian missions, through our partners on the ground.', 'The running of the association is funded by sponsors, not by donations.', 'No tax certificate is issued for donations.'] },
     { h2: 'Our commitments', items: ['Real impact figures, provided by our team in the Philippines: we publish no figure we cannot back up.', 'No photo or video that could identify a child, a young mother or a victim, on this website or during our broadcasts.', 'A donation never gives an advantage in our tournaments, and prizes are never funded by donations.', 'After each annual general meeting, our activity reports are published on this website.'] },
   ] },
 privacy: {
@@ -93,7 +93,7 @@ faq: {
     { q: 'Do I have to play both qualifier weekends?', a: 'No. Pick the weekend that suits you, or play both: your best results count for the top 16.' },
     { q: 'Is this an official Supercell tournament?', a: 'No. The S4Gs Mobile Cup is run by Streamers 4 Good Squads, with no link to Supercell.' },
   ] }, { h2: 'Donations', qa: [
-    { q: 'What are donations used for?', a: 'They support street children and underage young mothers in the Philippines, as well as child victims of abuse worldwide. 70% goes to humanitarian partners, 30% to running the association.' },
+    { q: 'What are donations used for?', a: 'They support street children and underage young mothers in the Philippines, as well as child victims of abuse worldwide. All donations go to the humanitarian missions; the running of the association is funded by sponsors.' },
     { q: 'Can I get a tax certificate?', a: 'No, no tax certificate is issued.' },
     { q: 'I am under 18, do I have to donate myself?', a: 'No. Along with the consent request, your parent gets an email link to support the mission, if they wish.' },
     { q: 'Does a donation give an advantage in the tournament?', a: 'No, never. Donations fund the mission, and prizes are provided by sponsors or in kind.' },
