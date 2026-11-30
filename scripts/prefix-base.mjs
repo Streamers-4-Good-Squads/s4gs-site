@@ -8,6 +8,8 @@ if (!base) { console.log('Pas de prefixe, rien a faire.'); process.exit(0); }
 
 const attr = /(\b(?:href|src|action|poster)=)(["'])\/(?!\/)/g;
 const cssUrl = /url\((["']?)\/(?!\/)/g;
+// srcset="/a.webp 800w, /b.webp 1600w" : chaque adresse est préfixée
+const srcset = /(\bsrcset=)(["'])([^"']*)\2/g;
 let n = 0;
 
 function walk(dir) {
@@ -18,7 +20,8 @@ function walk(dir) {
     const src = readFileSync(p, 'utf8');
     const out = src
       .replace(attr, (_, a, q) => `${a}${q}${base}/`)
-      .replace(cssUrl, (_, q) => `url(${q}${base}/`);
+      .replace(cssUrl, (_, q) => `url(${q}${base}/`)
+      .replace(srcset, (_, a, q, v) => a + q + v.replace(/(^|,\s*)\/(?!\/)/g, `$1${base}/`) + q);
     if (out !== src) { writeFileSync(p, out); n++; }
   }
 }
