@@ -2,5 +2,7 @@
   "fr": {
     "Carte bancaire": "Stripe"
   },
-  "en": {}
+  "en": {
+    "The association": "The Association"
+  }
 }
