@@ -331,3 +331,10 @@ footer.ft{background:var(--tint);margin-top:0}
 .site .logos a,.site .logos .pn{min-height:72px;padding:10px 14px;border-radius:14px;border:2px solid var(--edge);display:grid;place-items:center;text-align:center;background:var(--card);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .site .logos a:hover{transform:translateY(-5px) rotate(-1deg);background:var(--tint)}
 .site .logos{grid-template-columns:repeat(auto-fill,minmax(min(calc(50% - 7px),220px),1fr))}
+/* Cartes empilées de l'accueil.
+   1. Marge sous chaque carte réduite de son décalage d'empilement (24 px par carte) : les trois cartes se décrochent ensemble.
+   2. Petit espace réservé après la dernière carte (la marge d'un dernier enfant déborde du bloc) : elle finit de recouvrir la précédente.
+   3. La section suivante remonte d'autant que la marge de la dernière carte : pas de grand vide après le bloc. */
+.site .stk .sc{margin-bottom:calc(28vh - var(--i) * 24px)}
+.site .stk::after{content:"";display:block;height:6vh}
+.site .stk + *{margin-top:calc(48px - 28vh)}
