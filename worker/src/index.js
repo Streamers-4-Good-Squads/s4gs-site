@@ -338,7 +338,8 @@ async function sendMail(env, to, mail) {
   if (!r.ok) throw new Error('Envoi refusé par Microsoft (' + r.status + ')');
 }
 async function mailSafe(env, id, to, mail) {
-  try { await sendMail(env, to, mail); return true; }
+  // Un envoi réussi efface l'erreur précédente : l'onglet Inscriptions ne montre que les échecs en cours
+  try { await sendMail(env, to, mail); await env.DB.prepare('UPDATE registrations SET mail_error = NULL WHERE id = ?').bind(id).run(); return true; }
   catch (e) { await env.DB.prepare('UPDATE registrations SET mail_error = ? WHERE id = ?').bind(nowIso() + ' ' + String(e.message).slice(0, 300), id).run(); return false; }
 }
 const h = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
