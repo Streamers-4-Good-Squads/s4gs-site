@@ -17,12 +17,11 @@ export const SITE = {
     tiktok: 'https://www.tiktok.com/@s4gsquads_',
   },
   discordUrl: 'https://discord.gg/ry5AaASSy4',
-  // Contact général (pied de page, contact, partenariats, confidentialité) ; tournoi@s4gs.org reste l'adresse des tournois
+  // Adresse unique de l'association (contact, tournois, e-mails envoyés par le relais d'inscriptions)
   contactEmail: 'contact@s4gs.org',
-  tournamentEmail: 'tournoi@s4gs.org',
   // Siège de l'ASBL : 4130 = commune d'Esneux (Tilff en fait partie)
   address: '69 avenue de la Grotte, 4130 Esneux, Belgique',
-  // Adresse qui reçoit les inscriptions (flux Power Automate ou API du CRM). Vide = mode test, rien n'est envoyé.
+  // Adresses du relais d'inscriptions (Worker Cloudflare, routes /register, /consent, /streamathon). Vide = mode test, rien n'est envoyé.
   formEndpoint: '',
   // Adresse qui reçoit les accords parentaux (même principe). Vide = mode test.
   consentEndpoint: '',

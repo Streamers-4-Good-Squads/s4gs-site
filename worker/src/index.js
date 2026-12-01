@@ -164,6 +164,319 @@ function checkLayout(c) {
   return out;
 }
 
+// =====================================================================
+// RELAIS D'INSCRIPTIONS (formulaires du site -> base D1 -> e-mails)
+// Routes publiques (origine du site obligatoire, sans connexion) :
+//   POST /register     pré-inscription Mobile Cup (docs/specification-crm-inscriptions.md, sections 2 et 3)
+//   POST /streamathon  pré-inscription Streamathon (section 6)
+//   POST /consent      accord parental (section 5)
+//   GET  /count        nombre d'inscriptions Mobile Cup { count }
+// Route réservée à l'équipe (connexion Microsoft @s4gs.org) :
+//   GET  /registrations  liste complète, pour l'espace équipe et l'import dans le CRM
+// Réglages : liaison D1 « DB » ; e-mails par Microsoft Graph depuis MAIL_FROM (contact@s4gs.org) avec
+// MAIL_CLIENT_ID et le secret MAIL_CLIENT_SECRET (application Entra limitée à cette boîte) ; SITE_URL = adresse du site.
+// Sans réglage e-mail, les inscriptions sont quand même enregistrées et l'échec est noté (mail_error).
+// =====================================================================
+const MC = 'mobile-cup-2027', ST = 'streamathon-2027';
+const ZONES = {
+  europe: 'AD AL AT BA BE BG CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM UA'.split(' '),
+  americas: 'US CA MX AR BB BO BR BS BZ CL CO CR DO EC GT GY HN JM NI PA PE PR PY SR SV TT UY VE'.split(' '),
+  oceania: 'AU NZ FJ PG NC PF'.split(' '),
+};
+const ALL_COUNTRIES = [].concat(ZONES.europe, ZONES.americas, ZONES.oceania);
+const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,180}\.[a-z]{2,24}$/i;
+const TAG = /^#[0-9A-Z]{3,15}$/;
+const MAX_BODY = 8 * 1024;
+const FIRST_CHECKIN = { [MC]: '2027-01-16', [ST]: '2027-04-01' };
+const STATUS_CRM = { validated: 'Confirmée', 'pending-consent': 'En attente d’accord parental', 'consent-received': 'Accord parental reçu', refused: 'Non autorisée', withdrawn: 'Annulée' };
+
+const str = (x, min, max) => typeof x === 'string' && x.trim().length >= min && x.trim().length <= max;
+const clean = (x) => String(x).trim().replace(/[\u0000-\u001f<>]/g, '');
+const bad = (m) => { const e = new Error(m); e.code = 400; throw e; };
+const randomId = (n) => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', b = crypto.getRandomValues(new Uint8Array(n)); return [...b].map((x) => A[x % A.length]).join(''); };
+const randomToken = () => { const b = crypto.getRandomValues(new Uint8Array(24)); return btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const nowIso = () => new Date().toISOString();
+const langOf = (x) => (x === 'fr' ? 'fr' : 'en');
+function source(s) {
+  const out = {};
+  if (s && typeof s === 'object') for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'ref']) if (str(s[k], 1, 100)) out[k] = clean(s[k]);
+  return out;
+}
+function age(d) {
+  if (!['13-15', '16-17', '18+'].includes(d.ageBracket)) bad('Tranche d’âge invalide');
+  const minor = d.ageBracket !== '18+';
+  if (minor && (!EMAIL.test(d.parentEmail || '') || d.parentEmail.toLowerCase() === d.email)) bad('E-mail du parent invalide');
+  return minor;
+}
+
+// Contrôles de la section 3 : on ne se fie jamais au site
+function checkCup(d) {
+  if (!d || d.version !== 1) bad('Version inconnue');
+  const email = String(d.email || '').trim().toLowerCase();
+  if (!EMAIL.test(email)) bad('E-mail invalide');
+  if (!str(d.nickname, 1, 40) || !str(d.discord, 2, 40)) bad('Pseudo ou Discord invalide');
+  const tag = String(d.tag || '').trim().toUpperCase();
+  if (!TAG.test(tag)) bad('Identifiant de joueur invalide');
+  if (!ALL_COUNTRIES.includes(d.country)) bad('Pays non accepté');
+  if (!ZONES[d.zone]) bad('Zone invalide');
+  const games = Array.isArray(d.games) ? [...new Set(d.games)] : [];
+  if (!games.length || games.some((g) => !['clash-royale', 'brawl-stars'].includes(g))) bad('Jeu invalide');
+  const divisions = { 'clash-royale': null, 'brawl-stars': null };
+  for (const g of games) { const v = d.divisions && d.divisions[g]; if (!['open', 'discovery'].includes(v)) bad('Division manquante'); divisions[g] = v; }
+  let brawlStars = null;
+  if (games.includes('brawl-stars')) {
+    const b = d.brawlStars || {};
+    if (b.mode === 'solo') brawlStars = { mode: 'solo', teamName: null, teammates: null };
+    else if (b.mode === 'team') {
+      const mates = Array.isArray(b.teammates) ? b.teammates.map((t) => String(t).trim().toUpperCase()) : [];
+      if (!str(b.teamName, 3, 25) || mates.length !== 2 || mates.some((t) => !TAG.test(t))) bad('Équipe Brawl Stars invalide');
+      brawlStars = { mode: 'team', teamName: clean(b.teamName), teammates: mates };
+    } else bad('Mode Brawl Stars invalide');
+  }
+  if (!['q1', 'q2', 'either'].includes(d.weekend)) bad('Week-end invalide');
+  const c = d.consents || {};
+  if (c.rules !== true || c.privacy !== true || c.image !== true) bad('Consentements manquants');
+  const out = {
+    version: 1, type: 'player-registration', event: MC, submittedAt: str(d.submittedAt, 10, 40) ? d.submittedAt : nowIso(), receivedAt: nowIso(),
+    pageLang: str(d.pageLang, 2, 5) ? d.pageLang : 'en', emailLang: str(d.emailLang, 2, 5) ? d.emailLang : 'en', source: source(d.source),
+    nickname: clean(d.nickname), tag, discord: clean(d.discord), email, country: d.country, zone: d.zone, games, divisions, brawlStars,
+    mixedCup: d.mixedCup === true, weekend: d.weekend, ageBracket: d.ageBracket, parentEmail: null,
+    consents: { rules: true, privacy: true, image: true, newsletter: c.newsletter === true },
+  };
+  out.minor = age({ ...d, email });
+  if (out.minor) out.parentEmail = d.parentEmail.trim().toLowerCase();
+  return out;
+}
+function checkStreamathon(d) {
+  if (!d || d.version !== 1 || d.type !== 'streamer-registration') bad('Version inconnue');
+  const email = String(d.email || '').trim().toLowerCase();
+  if (!EMAIL.test(email)) bad('E-mail invalide');
+  if (!str(d.nickname, 1, 40) || !/^[A-Z]{2}$/.test(d.country || '')) bad('Pseudo ou pays invalide');
+  const platforms = Array.isArray(d.platforms) ? d.platforms.filter((p) => /^[a-z-]{2,20}$/.test(p)).slice(0, 8) : [];
+  if (!platforms.length) bad('Plateforme manquante');
+  if (!/^https:\/\/\S{4,300}$/.test(String(d.channel || '').trim())) bad('Lien de chaîne invalide');
+  if (!['onsite', 'online'].includes(d.participation)) bad('Participation invalide');
+  const slots = Array.isArray(d.slots) ? d.slots.filter((s) => str(s, 1, 60)).map(clean).slice(0, 12) : [];
+  if (!slots.length) bad('Créneau manquant');
+  const answers = {};
+  if (d.answers && typeof d.answers === 'object') for (const [k, v] of Object.entries(d.answers).slice(0, 30)) {
+    if (!/^[a-z0-9_-]{1,40}$/i.test(k)) continue;
+    if (typeof v === 'string' && v.length <= 1000) answers[k] = clean(v);
+    else if (Array.isArray(v)) answers[k] = v.filter((x) => str(x, 1, 200)).map(clean).slice(0, 20);
+  }
+  const c = d.consents || {};
+  if (c.privacy !== true || c.image !== true) bad('Consentements manquants');
+  const out = {
+    version: 1, type: 'streamer-registration', event: ST, submittedAt: str(d.submittedAt, 10, 40) ? d.submittedAt : nowIso(), receivedAt: nowIso(),
+    pageLang: str(d.pageLang, 2, 5) ? d.pageLang : 'en', emailLang: str(d.emailLang, 2, 5) ? d.emailLang : 'en', source: source(d.source),
+    nickname: clean(d.nickname), email, country: d.country, platforms, channel: String(d.channel).trim(), participation: d.participation, slots,
+    ageBracket: d.ageBracket, parentEmail: null, answers, idea: str(d.idea, 0, 1500) ? clean(d.idea) : '',
+    consents: { privacy: true, image: true, newsletter: c.newsletter === true },
+  };
+  out.minor = age({ ...d, email });
+  if (out.minor) out.parentEmail = d.parentEmail.trim().toLowerCase();
+  return out;
+}
+
+// Limite de débit : 8 envois par tranche de 10 minutes et par adresse IP (seule une empreinte est gardée)
+async function rateLimit(req, env) {
+  const ip = req.headers.get('CF-Connecting-IP') || 'inconnue';
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip + '|' + (env.IP_SALT || env.CLIENT_ID)));
+  const key = btoa(String.fromCharCode(...new Uint8Array(h))).slice(0, 22), t = Date.now();
+  const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM hits WHERE ip = ? AND at > ?').bind(key, t - 600e3).first();
+  if (r && r.n >= 8) { const e = new Error('Trop d’envois, réessayez dans quelques minutes'); e.code = 429; throw e; }
+  await env.DB.batch([env.DB.prepare('INSERT INTO hits (ip, at) VALUES (?, ?)').bind(key, t), env.DB.prepare('DELETE FROM hits WHERE at < ?').bind(t - 3600e3)]);
+}
+async function readBody(req) {
+  const raw = await req.text();
+  if (raw.length > MAX_BODY) bad('Envoi trop volumineux');
+  try { return JSON.parse(raw); } catch (e) { bad('Contenu illisible'); }
+}
+
+// Enregistre (ou met à jour : un même e-mail ne crée qu'une inscription par événement)
+async function saveRegistration(env, d) {
+  const ex = await env.DB.prepare('SELECT id, status, token, parent_email FROM registrations WHERE event = ? AND email = ?').bind(d.event, d.email).first();
+  const t = nowIso();
+  let status = d.minor ? 'pending-consent' : 'validated', token = null, newParent = false;
+  if (d.minor) {
+    // Accord déjà reçu du même parent : il reste valable
+    if (ex && ex.status === 'consent-received' && ex.parent_email === d.parentEmail) status = 'consent-received';
+    token = ex && ex.token && ex.parent_email === d.parentEmail ? ex.token : randomToken();
+    newParent = !ex || ex.parent_email !== d.parentEmail || ['refused', 'withdrawn'].includes(ex.status);
+  }
+  const id = ex ? ex.id : (d.event === MC ? 'MC27-' : 'ST27-') + randomId(8);
+  if (ex) await env.DB.prepare('UPDATE registrations SET status = ?, minor = ?, parent_email = ?, token = ?, data = ?, email_lang = ?, reminders = CASE WHEN ? THEN 0 ELSE reminders END, consent = CASE WHEN ? THEN NULL ELSE consent END, updated_at = ? WHERE id = ?')
+    .bind(status, d.minor ? 1 : 0, d.parentEmail, token, JSON.stringify(d), d.emailLang, newParent ? 1 : 0, newParent ? 1 : 0, t, id).run();
+  else await env.DB.prepare('INSERT INTO registrations (id, event, email, status, minor, parent_email, token, data, email_lang, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    .bind(id, d.event, d.email, status, d.minor ? 1 : 0, d.parentEmail, token, JSON.stringify(d), d.emailLang, t, t).run();
+  return { id, status, token, askParent: d.minor && status === 'pending-consent' };
+}
+
+// ---------- E-mails (Microsoft Graph, depuis contact@s4gs.org) ----------
+let graphToken = { v: '', exp: 0 };
+async function graph(env) {
+  if (!env.MAIL_CLIENT_ID || !env.MAIL_CLIENT_SECRET || !env.MAIL_FROM) throw new Error('Réglage e-mail manquant (MAIL_CLIENT_ID, MAIL_CLIENT_SECRET, MAIL_FROM)');
+  if (graphToken.v && Date.now() < graphToken.exp) return graphToken.v;
+  const r = await fetch(`https://login.microsoftonline.com/${env.TENANT_ID}/oauth2/v2.0/token`, {
+    method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ client_id: env.MAIL_CLIENT_ID, client_secret: env.MAIL_CLIENT_SECRET, scope: 'https://graph.microsoft.com/.default', grant_type: 'client_credentials' }),
+  });
+  const j = await r.json();
+  if (!r.ok) throw new Error('Connexion Microsoft refusée : ' + (j.error || r.status));
+  graphToken = { v: j.access_token, exp: Date.now() + (j.expires_in - 120) * 1000 };
+  return graphToken.v;
+}
+async function sendMail(env, to, mail) {
+  const tok = await graph(env);
+  const r = await fetch(`https://graph.microsoft.com/v1.0/users/${encodeURIComponent(env.MAIL_FROM)}/sendMail`, {
+    method: 'POST', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: { subject: mail.subject, body: { contentType: 'HTML', content: mail.html }, toRecipients: [{ emailAddress: { address: to } }] }, saveToSentItems: true }),
+  });
+  if (!r.ok) throw new Error('Envoi refusé par Microsoft (' + r.status + ')');
+}
+async function mailSafe(env, id, to, mail) {
+  try { await sendMail(env, to, mail); return true; }
+  catch (e) { await env.DB.prepare('UPDATE registrations SET mail_error = ? WHERE id = ?').bind(nowIso() + ' ' + String(e.message).slice(0, 300), id).run(); return false; }
+}
+const h = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+function layout(lang, title, parts, env) {
+  const fr = lang === 'fr', site = (env.SITE_URL || 'https://s4gs.org').replace(/\/$/, '');
+  const p = parts.filter(Boolean).map((x) => '<p style="margin:0 0 14px">' + x + '</p>').join('');
+  return `<div style="font:15px/1.55 Arial,sans-serif;color:#1B1038;max-width:600px;margin:auto"><h1 style="font-size:20px;color:#5C2D91">${h(title)}</h1>${p}` +
+    `<p style="margin:24px 0 0;color:#555">${fr ? 'L’équipe S4Gs' : 'The S4Gs team'} | <a href="mailto:${h(env.MAIL_FROM)}">${h(env.MAIL_FROM)}</a> | <a href="${site}/${lang}/">s4gs.org</a></p>` +
+    `<p style="font-size:12px;color:#777">Streamers 4 Good Squads ASBL, ${fr ? 'association belge' : 'Belgian non-profit'}, BE1036.153.802.</p></div>`;
+}
+const link = (u, t) => `<a href="${h(u)}" style="color:#5C2D91;font-weight:bold">${h(t || u)}</a>`;
+const MISSION = {
+  fr: 'S4Gs soutient les enfants des rues et les jeunes mères mineures seules aux Philippines, ainsi que les enfants victimes d’abus dans le monde. Tous les dons vont aux missions humanitaires.',
+  en: 'S4Gs supports street children and underage single young mothers in the Philippines, as well as children who are victims of abuse worldwide. All donations go to humanitarian missions.',
+};
+const SUPERCELL = { fr: 'La S4Gs Mobile Cup n’est ni organisée, ni soutenue, ni sponsorisée par Supercell.', en: 'The S4Gs Mobile Cup is not organised, endorsed or sponsored by Supercell.' };
+function evName(ev, lang) { return ev === MC ? 'S4Gs Mobile Cup 2027' : (lang === 'fr' ? 'Streamathon 2027' : 'Streamathon 2027'); }
+function summary(d, lang) {
+  const fr = lang === 'fr';
+  if (d.event === ST) return (fr ? 'Participation : ' : 'Participation: ') + (d.participation === 'onsite' ? (fr ? 'sur place' : 'on site') : (fr ? 'en ligne' : 'online')) + '<br>' + (fr ? 'Chaîne : ' : 'Channel: ') + h(d.channel);
+  const G = { 'clash-royale': 'Clash Royale', 'brawl-stars': 'Brawl Stars' }, D = { open: 'Open', discovery: fr ? 'Découverte' : 'Discovery' };
+  const Z = { europe: fr ? 'Europe (15 h-18 h, heure de Bruxelles)' : 'Europe (3-6 pm Brussels time)', americas: fr ? 'Amériques (18 h-21 h, heure de Bruxelles)' : 'Americas (6-9 pm Brussels time)', oceania: fr ? 'Océanie (9 h-12 h, heure de Bruxelles)' : 'Oceania (9 am-12 pm Brussels time)' };
+  const W = { q1: fr ? '16-17 janvier' : 'January 16-17', q2: fr ? '23-24 janvier' : 'January 23-24', either: fr ? 'les deux week-ends possibles' : 'either weekend' };
+  return d.games.map((g) => G[g] + ' : ' + D[d.divisions[g]]).join('<br>') + '<br>' + (fr ? 'Zone : ' : 'Zone: ') + Z[d.zone] + '<br>' + (fr ? 'Qualifications : ' : 'Qualifiers: ') + W[d.weekend] +
+    (d.brawlStars && d.brawlStars.mode === 'team' ? '<br>' + (fr ? 'Équipe Brawl Stars : ' : 'Brawl Stars team: ') + h(d.brawlStars.teamName) : '');
+}
+function mailPlayer(env, d, kind) {
+  const lang = langOf(d.emailLang), fr = lang === 'fr', site = (env.SITE_URL || 'https://s4gs.org').replace(/\/$/, ''), ev = evName(d.event, lang);
+  const discord = env.DISCORD_URL || 'https://discord.gg/ry5AaASSy4';
+  if (kind === 'refused') return { subject: fr ? `${ev} : accord parental refusé` : `${ev}: parental consent refused`, html: layout(lang, ev, [
+    fr ? `Bonjour ${h(d.nickname)},` : `Hi ${h(d.nickname)},`,
+    fr ? 'La personne responsable de toi n’a pas donné son accord : ta participation n’est pas validée. Si c’est une erreur, demande-lui d’écrire à l’équipe.' : 'Your parent or guardian did not give consent: your participation is not confirmed. If this is a mistake, ask them to contact the team.',
+  ], env) };
+  if (kind === 'accepted') return { subject: fr ? `${ev} : accord parental reçu` : `${ev}: parental consent received`, html: layout(lang, ev, [
+    fr ? `Bonjour ${h(d.nickname)},` : `Hi ${h(d.nickname)},`,
+    fr ? 'Bonne nouvelle : l’accord de la personne responsable de toi est bien reçu. Ta participation est validée.' : 'Good news: your parent or guardian’s consent has been received. Your participation is confirmed.',
+    d.event === MC ? (fr ? 'Rejoins le Discord S4Gs pour les informations des matchs : ' : 'Join the S4Gs Discord for match information: ') + link(discord) : '',
+  ], env) };
+  const parts = [fr ? `Bonjour ${h(d.nickname)},` : `Hi ${h(d.nickname)},`,
+    fr ? `Ta pré-inscription à la ${ev} est bien enregistrée.` : `Your pre-registration for the ${ev} is confirmed.`, summary(d, lang)];
+  if (d.event === MC) parts.push((fr ? 'Rejoins le Discord S4Gs pour recevoir les informations des matchs : ' : 'Join the S4Gs Discord to receive match information: ') + link(discord),
+    fr ? 'Le lien vers la plateforme du tournoi t’est envoyé avant les qualifications.' : 'The link to the tournament platform will be sent to you before the qualifiers.');
+  else parts.push(fr ? 'Date et lieu à confirmer : l’équipe te recontacte avec les détails.' : 'Date and venue to be confirmed: the team will contact you with the details.');
+  if (d.minor) parts.push(fr ? 'Tu as moins de 18 ans : nous avons envoyé une demande d’accord à la personne responsable de toi. Sans son accord avant le check-in, tu ne pourras pas participer.' : 'You are under 18: we have sent a consent request to your parent or guardian. Without their consent before check-in, you cannot take part.');
+  else parts.push(MISSION[lang] + ' ' + (fr ? 'Si tu le souhaites, tu peux soutenir la mission : ' : 'If you wish, you can support the mission: ') + link(`${site}/${lang}/donate/`) + (fr ? '. Un don ne donne aucun avantage dans la compétition.' : '. A donation gives no advantage in the competition.'));
+  if (d.event === MC) parts.push('<small style="color:#777">' + SUPERCELL[lang] + '</small>');
+  return { subject: fr ? `Pré-inscription enregistrée : ${ev}` : `Pre-registration confirmed: ${ev}`, html: layout(lang, ev, parts, env) };
+}
+function mailParent(env, d, token, reminder) {
+  const lang = langOf(d.emailLang), fr = lang === 'fr', site = (env.SITE_URL || 'https://s4gs.org').replace(/\/$/, ''), ev = evName(d.event, lang);
+  const u = `${site}/${lang}/parents/?t=${encodeURIComponent(token)}` + (d.event === ST ? '&e=streamathon' : '');
+  const what = d.event === MC ? (fr ? 'un tournoi mobile gratuit et en ligne (Clash Royale, Brawl Stars)' : 'a free online mobile tournament (Clash Royale, Brawl Stars)') : (fr ? 'un événement de stream solidaire' : 'a fundraising streaming event');
+  return { subject: (reminder ? (fr ? 'Rappel : ' : 'Reminder: ') : '') + (fr ? `Accord parental demandé : ${ev}` : `Parental consent requested: ${ev}`), html: layout(lang, ev, [
+    fr ? 'Bonjour,' : 'Hello,',
+    fr ? `${h(d.nickname)} demande à participer à la ${ev}, ${what}, organisé par Streamers 4 Good Squads ASBL, association belge. Votre adresse a été indiquée comme celle d’un parent ou de la personne responsable légale.` : `${h(d.nickname)} has asked to take part in the ${ev}, ${what}, run by Streamers 4 Good Squads ASBL, a Belgian non-profit. Your address was given as that of a parent or legal guardian.`,
+    fr ? 'Pour une personne de 13 à 17 ans, votre accord est nécessaire avant le check-in. Donner ou refuser votre accord : ' : 'For a person aged 13 to 17, your consent is required before check-in. Give or refuse consent: ',
+    link(u, fr ? 'Répondre à la demande' : 'Answer the request'),
+    fr ? 'Vous pourrez retirer votre accord à tout moment : ' + link(u + '&withdraw=1', 'retirer l’accord') + '. Si vous ne connaissez pas cette personne, ignorez cet e-mail : aucune participation n’est validée sans accord.' : 'You can withdraw your consent at any time: ' + link(u + '&withdraw=1', 'withdraw consent') + '. If you do not know this person, ignore this email: no participation is confirmed without consent.',
+    MISSION[lang] + ' ' + (fr ? 'Soutenir la mission (facultatif, sans aucun avantage dans la compétition) : ' : 'Support the mission (optional, no advantage in the competition): ') + link(`${site}/${lang}/donate/`),
+    d.event === MC ? '<small style="color:#777">' + SUPERCELL[lang] + '</small>' : '',
+  ], env) };
+}
+function mailParentConfirm(env, d) {
+  const lang = langOf(d.emailLang), fr = lang === 'fr', ev = evName(d.event, lang);
+  return { subject: fr ? `Accord enregistré : ${ev}` : `Consent recorded: ${ev}`, html: layout(lang, ev, [
+    fr ? 'Bonjour,' : 'Hello,',
+    fr ? `Votre accord pour la participation de ${h(d.nickname)} à la ${ev} est enregistré. Merci.` : `Your consent for ${h(d.nickname)} to take part in the ${ev} has been recorded. Thank you.`,
+    fr ? 'Vous pouvez le retirer à tout moment depuis le lien reçu dans le premier e-mail, ou en écrivant à l’équipe.' : 'You can withdraw it at any time from the link in the first email, or by writing to the team.',
+  ], env) };
+}
+
+// ---------- Routes publiques ----------
+async function relay(req, env, url, json) {
+  if (!env.DB) return json({ error: 'Base D1 non reliée (liaison DB)' }, 500);
+  const path = url.pathname;
+  if (path === '/count' && req.method === 'GET') {
+    const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM registrations WHERE event = ? AND status IN ('validated','pending-consent','consent-received')").bind(MC).first();
+    return json({ count: r ? r.n : 0 });
+  }
+  if (req.method !== 'POST') return null;
+  if (path === '/register' || path === '/streamathon') {
+    await rateLimit(req, env);
+    const d = path === '/register' ? checkCup(await readBody(req)) : checkStreamathon(await readBody(req));
+    const r = await saveRegistration(env, d);
+    await mailSafe(env, r.id, d.email, mailPlayer(env, d));
+    if (r.askParent) await mailSafe(env, r.id, d.parentEmail, mailParent(env, d, r.token, false));
+    return json({ ok: true });
+  }
+  if (path === '/consent') {
+    await rateLimit(req, env);
+    const c = await readBody(req);
+    if (!c || c.type !== 'parental-consent' || !/^[A-Za-z0-9_-]{16,128}$/.test(c.token || '') || !['accepted', 'refused', 'withdrawn'].includes(c.decision)) bad('Accord invalide');
+    const row = await env.DB.prepare('SELECT id, status, data FROM registrations WHERE token = ?').bind(c.token).first();
+    if (!row) bad('Lien inconnu ou expiré');
+    const d = JSON.parse(row.data), t = nowIso();
+    if (c.decision === 'accepted') {
+      const k = c.consents || {};
+      if (!['participation', 'data', 'image', 'prizes', 'fundraising'].every((x) => k[x] === true) || !str(c.parentName, 2, 100) || !['parent', 'guardian'].includes(c.relation) || !EMAIL.test(c.contactEmail || '')) bad('Accord incomplet');
+      if (row.status === 'withdrawn') bad('Inscription retirée');
+      const proof = { decision: 'accepted', parentName: clean(c.parentName), relation: c.relation, contactEmail: c.contactEmail.trim().toLowerCase(), consents: k, pageLang: c.pageLang, submittedAt: c.submittedAt, receivedAt: t };
+      await env.DB.prepare("UPDATE registrations SET status = 'consent-received', consent = ?, updated_at = ? WHERE id = ?").bind(JSON.stringify(proof), t, row.id).run();
+      await mailSafe(env, row.id, proof.contactEmail, mailParentConfirm(env, d));
+      await mailSafe(env, row.id, d.email, mailPlayer(env, d, 'accepted'));
+    } else if (c.decision === 'refused') {
+      await env.DB.prepare("UPDATE registrations SET status = 'refused', consent = ?, updated_at = ? WHERE id = ?").bind(JSON.stringify({ decision: 'refused', receivedAt: t }), t, row.id).run();
+      await mailSafe(env, row.id, d.email, mailPlayer(env, d, 'refused'));
+    } else {
+      // Retrait : la personne est retirée et ses données sont effacées (seuls l'identifiant et le statut restent, pour le CRM)
+      await env.DB.prepare("UPDATE registrations SET status = 'withdrawn', email = id, parent_email = NULL, token = NULL, data = ?, consent = ?, updated_at = ? WHERE id = ?")
+        .bind(JSON.stringify({ event: d.event, withdrawn: true }), JSON.stringify({ decision: 'withdrawn', receivedAt: t }), t, row.id).run();
+    }
+    return json({ ok: true });
+  }
+  return null;
+}
+
+// ---------- Liste pour l'équipe (espace équipe et import dans le CRM) ----------
+async function listRegistrations(env, url, json) {
+  if (!env.DB) return json({ error: 'Base D1 non reliée (liaison DB)' }, 500);
+  const since = /^\d{4}-\d{2}-\d{2}/.test(url.searchParams.get('since') || '') ? url.searchParams.get('since') : '0000';
+  const r = await env.DB.prepare('SELECT id, event, status, minor, data, consent, reminders, mail_error, created_at, updated_at FROM registrations WHERE updated_at >= ? ORDER BY created_at').bind(since).all();
+  const items = (r.results || []).map((x) => ({ id: x.id, event: x.event, status: x.status, statusCrm: STATUS_CRM[x.status], minor: !!x.minor, createdAt: x.created_at, updatedAt: x.updated_at,
+    reminders: x.reminders, mailError: x.mail_error || null, data: JSON.parse(x.data), consent: x.consent ? JSON.parse(x.consent) : null }));
+  return json({ version: 1, exportedAt: nowIso(), count: items.length, items });
+}
+
+// ---------- Relances (déclencheur planifié, une fois par jour) ----------
+// Parent sans réponse : relance à J+3 et J+7, puis 48 heures avant le premier check-in de l'événement
+async function reminders(env) {
+  if (!env.DB) return;
+  const r = await env.DB.prepare("SELECT id, event, token, parent_email, data, reminders, created_at FROM registrations WHERE status = 'pending-consent' AND token IS NOT NULL").all();
+  const now = Date.now();
+  for (const x of r.results || []) {
+    const days = (now - Date.parse(x.created_at)) / 864e5, before = (Date.parse(FIRST_CHECKIN[x.event] || '2100-01-01') - now) / 36e5;
+    const due = (x.reminders === 0 && days >= 3) || (x.reminders === 1 && days >= 7) || (x.reminders < 3 && before <= 48 && before > 0 && days >= 1);
+    if (!due) continue;
+    const ok = await mailSafe(env, x.id, x.parent_email, mailParent(env, JSON.parse(x.data), x.token, true));
+    if (ok) await env.DB.prepare('UPDATE registrations SET reminders = ? WHERE id = ?').bind(before <= 48 ? 3 : x.reminders + 1, x.id).run();
+  }
+}
+
 export default {
   async fetch(req, env) {
     // Réglage manquant : message clair plutôt qu'une erreur technique
@@ -175,9 +488,15 @@ export default {
     const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json', ...cors } });
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     if (!okOrigin) return json({ error: 'Origine non autorisée' }, 403);
+    const url = new URL(req.url);
+    // Relais d'inscriptions : routes publiques, sans connexion (origine du site obligatoire)
+    if (['/register', '/streamathon', '/consent', '/count'].includes(url.pathname)) {
+      try { const r = await relay(req, env, url, json); if (r) return r; return json({ error: 'Introuvable' }, 404); }
+      catch (e) { return json({ error: e.message || 'Erreur' }, e.code || 500); }
+    }
     try {
       const email = await verify(req, env);
-      const url = new URL(req.url);
+      if (url.pathname === '/registrations' && req.method === 'GET') return await listRegistrations(env, url, json);
       if (url.pathname === '/content' && req.method === 'GET') {
         const r = await gh(env, `contents/${CONTENT_PATH}?ref=${env.GH_BRANCH}`);
         if (!r.ok) return json({ error: 'Lecture impossible (' + r.status + ')' }, 502);
@@ -266,4 +585,6 @@ export default {
       return json({ error: e.message || 'Erreur' }, /refus|requise|Jeton/.test(e.message || '') ? 401 : 400);
     }
   },
+  // Déclencheur planifié (Cloudflare > Worker > Settings > Triggers > Cron) : relances des parents
+  async scheduled(event, env, ctx) { ctx.waitUntil(reminders(env)); },
 };

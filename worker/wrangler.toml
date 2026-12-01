@@ -14,5 +14,20 @@ ALLOWED_EMAILS = ""
 ALLOWED_ORIGINS = "https://streamers-4-good-squads.github.io,https://s4gs.org,https://www.s4gs.org"
 GH_REPO = "Streamers-4-Good-Squads/s4gs-site"
 GH_BRANCH = "main"
+# Relais d'inscriptions : adresse du site (liens des e-mails) et boîte d'envoi
+SITE_URL = "https://s4gs.org"
+MAIL_FROM = "contact@s4gs.org"
+# Application Entra « S4Gs relais e-mails » (identifiant d'application, à renseigner après sa création)
+MAIL_CLIENT_ID = ""
 
-# Secret (jamais dans ce fichier) : npx wrangler secret put GH_TOKEN
+# Base D1 des inscriptions (schéma : worker/schema.sql)
+[[d1_databases]]
+binding = "DB"
+database_name = "s4gs-inscriptions"
+database_id = "a-renseigner"
+
+# Relances des parents, une fois par jour (8 h 17 UTC)
+[triggers]
+crons = ["17 8 * * *"]
+
+# Secrets (jamais dans ce fichier) : GH_TOKEN, MAIL_CLIENT_SECRET, IP_SALT (npx wrangler secret put <NOM>)
