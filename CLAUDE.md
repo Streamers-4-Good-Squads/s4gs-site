@@ -30,7 +30,8 @@ Dépôt public `Streamers-4-Good-Squads/s4gs-site` : site statique Astro 5 de **
 - Dons : `donationUrl` (Streamlabs Charity), `stripe.paymentLink` (lien direct, montant libre, euros), `paypalUrl`, `fundraisingUrl` (page d'équipe « S4Gs Mobile Cup 2027 » sur Streamlabs, **vide pour l'instant**).
 - `socials` (Facebook `streamersforgood`, Instagram `s4gsquads_`, YouTube `@S4GSquads`, TikTok `@s4gsquads_`), `discordUrl` (`discord.gg/ry5AaASSy4`). Uniquement les nouveaux comptes.
 - `contactEmail` (`contact@s4gs.org`, seule adresse affichée, aussi pour les tournois ; alias de la boîte de Sandrine), `address`.
-- `formEndpoint`, `consentEndpoint`, `streamathonEndpoint` : vides = mode test (rien n'est envoyé). À renseigner quand le CRM est prêt.
+- `formEndpoint` et `consentEndpoint` : branchés sur le relais (`https://s4gs-admin.s4gsquads.workers.dev/register` et `/consent`) depuis le 1er déc. 2026, après test réel (e-mail reçu). `streamathonEndpoint` : vide = mode test, à brancher quand les questions du formulaire Streamathon sont validées (§ 11).
+- `registrationsOpen` : avant cette date (minuit, heure de Bruxelles), le formulaire Mobile Cup est remplacé par l'annonce de l'ouverture (`RegisterForm.astro`) ; l'équipe le teste avec `?test=1` (inscription et e-mails réels).
 - `registrationsOpen`, `registrations` (compteur, mis à jour à la main), `sections` (vient de `content.json`).
 
 ### Données (`src/data/`)
