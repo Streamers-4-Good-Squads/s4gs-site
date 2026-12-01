@@ -1,9 +1,9 @@
 # Relais d'inscriptions : mise en route
 
-Les formulaires du site (pré-inscription Mobile Cup, pré-inscription Streamathon, accord parental) envoient leurs données au Worker Cloudflare `s4gs-admin`. Le Worker les contrôle, les enregistre dans une base Cloudflare D1 et envoie les e-mails depuis `contact@s4gs.org`. L'équipe consulte les inscriptions dans l'espace équipe (onglet « Inscriptions ») et les importe dans le CRM S4Gs.
+Les formulaires du site (pré-inscription Mobile Cup, pré-inscription Streamathon, accord parental) envoient leurs données au Worker Cloudflare `s4gs-admin`. Le Worker les contrôle, les enregistre dans une base Cloudflare D1 et envoie les e-mails depuis la boîte partagée `inscriptions@s4gs.org`, avec « Répondre à » `contact@s4gs.org`. L'équipe consulte les inscriptions dans l'espace équipe (onglet « Inscriptions ») et les importe dans le CRM S4Gs.
 
 ```
-Formulaire du site -> Worker (contrôles) -> base D1 -> e-mails (Microsoft, contact@s4gs.org)
+Formulaire du site -> Worker (contrôles) -> base D1 -> e-mails (Microsoft, inscriptions@ -> réponses vers contact@)
                                                |
                          espace équipe (onglet Inscriptions) -> fichier -> CRM S4Gs (import)
 ```
@@ -19,7 +19,8 @@ Format des données reçues : `docs/specification-crm-inscriptions.md`. Code : `
 1. `s4gs-admin` > **Edit code** > remplacer tout le contenu par celui de `worker/src/index.js` > **Deploy**.
 2. **Settings** > **Variables and Secrets**, ajouter :
    - `SITE_URL` (texte) : `https://streamers-4-good-squads.github.io/s4gs-site` jusqu'à la bascule du domaine, puis `https://s4gs.org`. Sert aux liens des e-mails (page d'accord parental, page de don).
-   - `MAIL_FROM` (texte) : `contact@s4gs.org`.
+   - `MAIL_FROM` (texte) : `inscriptions@s4gs.org` (boîte d'envoi).
+   - `MAIL_REPLY_TO` (texte) : `contact@s4gs.org` (les réponses des parents et des joueurs y arrivent).
    - `MAIL_CLIENT_ID` (texte) : identifiant de l'application créée par Éric (section 3).
    - `MAIL_CLIENT_SECRET` (**secret**) : valeur du secret créé par Éric. À coller directement dans Cloudflare, jamais dans un message ni dans le dépôt.
    - `IP_SALT` (**secret**) : une suite de 30 caractères au hasard (sert à brouiller les adresses IP de la limite d'envois).
@@ -27,8 +28,10 @@ Format des données reçues : `docs/specification-crm-inscriptions.md`. Code : `
 
 Sans les réglages e-mail, le relais fonctionne déjà : les inscriptions sont enregistrées et l'onglet « Inscriptions » signale les e-mails non envoyés.
 
-## 3. Envoi des e-mails depuis contact@s4gs.org (Éric, administrateur Microsoft 365)
-But : une application qui peut envoyer des e-mails **uniquement** depuis la boîte `contact@s4gs.org`, et rien d'autre.
+## 3. Envoi des e-mails (administrateur Microsoft 365) | fait par Allan le 1er déc. 2026
+But : une application qui peut envoyer des e-mails **uniquement** depuis une boîte dédiée, et rien d'autre.
+
+`contact@s4gs.org` n'est **pas** une boîte : c'est un alias de la boîte de Sandrine (vérifié le 1er déc. 2026). On n'autorise donc jamais l'application sur `contact@` (elle pourrait écrire au nom de Sandrine). L'envoi se fait depuis une **boîte partagée** `inscriptions@s4gs.org` (gratuite, sans licence, créée dans le centre d'administration Exchange > Boîtes aux lettres > Ajouter une boîte aux lettres partagée), et les réponses vont vers `contact@s4gs.org` grâce à `MAIL_REPLY_TO`.
 
 1. **Entra** (entra.microsoft.com) > **Applications** > **App registrations** > **New registration**. Nom : `S4Gs relais e-mails`. Comptes : « Accounts in this organizational directory only ». Pas d'adresse de redirection. **Register**.
 2. Noter l'**Application (client) ID** : c'est `MAIL_CLIENT_ID`. Dans **Enterprise applications**, ouvrir la même application et noter son **Object ID** (celui de l'application d'entreprise, pas celui de l'inscription).
@@ -39,12 +42,15 @@ But : une application qui peut envoyer des e-mails **uniquement** depuis la boî
 Install-Module ExchangeOnlineManagement   # une seule fois
 Connect-ExchangeOnline
 New-ServicePrincipal -AppId <MAIL_CLIENT_ID> -ObjectId <Object ID de l'application d'entreprise> -DisplayName "S4Gs relais e-mails"
-New-ManagementScope -Name "S4Gs boite contact" -RecipientRestrictionFilter "PrimarySmtpAddress -eq 'contact@s4gs.org'"
+Enable-OrganizationCustomization   # une seule fois, si New-ManagementScope le demande
+New-ManagementScope -Name "S4Gs boite contact" -RecipientRestrictionFilter "PrimarySmtpAddress -eq 'inscriptions@s4gs.org'"
 New-ManagementRoleAssignment -App <MAIL_CLIENT_ID> -Role "Application Mail.Send" -CustomResourceScope "S4Gs boite contact"
-Test-ServicePrincipalAuthorization -Identity <MAIL_CLIENT_ID> -Resource contact@s4gs.org
+Test-ServicePrincipalAuthorization -Identity <MAIL_CLIENT_ID> -Resource inscriptions@s4gs.org
 ```
 
-La dernière commande doit répondre `InScope : True` pour `contact@s4gs.org` (et `False` pour une autre boîte). La prise en compte peut demander jusqu'à une heure.
+La dernière commande doit répondre `InScope : True` pour `inscriptions@s4gs.org` (et `False` pour une autre boîte). Délais constatés : après `Enable-OrganizationCustomization`, `New-ManagementRoleAssignment` peut être refusé (« Vous ne disposez pas de l'accès… ») pendant environ une heure ; se reconnecter (`Disconnect-ExchangeOnline`, `Connect-ExchangeOnline`) et réessayer. Le périmètre peut aussi mettre jusqu'à une heure à s'appliquer.
+
+Valeurs en place : application `S4Gs relais e-mails`, ID d'application `375915b0-cb63-4aba-9702-52cafea02b3a` (= `MAIL_CLIENT_ID`), ID d'objet de l'application d'entreprise `e7c2c61e-8ad7-490f-9670-ecad3ad3f9a7`, périmètre « S4Gs boite contact » (nom historique, il vise `inscriptions@`). Secret client : 24 mois, à renouveler avant expiration puis à remplacer dans Cloudflare.
 
 ## 4. Vérification, puis branchement des formulaires
 1. Claude envoie une inscription de test au Worker (route `/register`) et vérifie : enregistrement, e-mail reçu, onglet « Inscriptions » de l'espace équipe.

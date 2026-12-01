@@ -16,7 +16,9 @@ GH_REPO = "Streamers-4-Good-Squads/s4gs-site"
 GH_BRANCH = "main"
 # Relais d'inscriptions : adresse du site (liens des e-mails) et boîte d'envoi
 SITE_URL = "https://s4gs.org"
-MAIL_FROM = "contact@s4gs.org"
+# contact@s4gs.org est un alias de la boîte de Sandrine : envoi depuis une boîte partagée dédiée, réponses vers contact@
+MAIL_FROM = "inscriptions@s4gs.org"
+MAIL_REPLY_TO = "contact@s4gs.org"
 # Application Entra « S4Gs relais e-mails » (identifiant d'application, à renseigner après sa création)
 MAIL_CLIENT_ID = ""
 
@@ -24,7 +26,7 @@ MAIL_CLIENT_ID = ""
 [[d1_databases]]
 binding = "DB"
 database_name = "s4gs-inscriptions"
-database_id = "a-renseigner"
+database_id = "7147cfe7-2342-4a29-bde1-accbd6671852"
 
 # Relances des parents, une fois par jour (8 h 17 UTC)
 [triggers]
