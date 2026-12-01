@@ -1,11 +1,25 @@
 ---
 import { formStrings } from '../i18n/pages';
 import { SITE } from '../config/site';
+import { fmtDate } from '../i18n/utils';
 const { lang, zones } = Astro.props as { lang: string; zones: Record<string, string> };
 const f = formStrings(lang);
 const langs = [['fr', 'Français'], ['en', 'English'], ['de', 'Deutsch'], ['es', 'Español'], ['it', 'Italiano'], ['pl', 'Polski'], ['ro', 'Română'], ['cs', 'Čeština'], ['pt', 'Português']];
 const test = !SITE.formEndpoint;
+// Avant l'ouverture (minuit, heure de Bruxelles), le formulaire est remplacé par l'annonce de la date.
+// L'équipe peut le tester avec ?test=1 dans l'adresse.
+const opensAt = `${SITE.registrationsOpen}T00:00:00+01:00`;
+const soon = f.soon.replace('{date}', fmtDate(SITE.registrationsOpen, lang, { day: 'numeric', month: 'long', year: 'numeric' }));
 ---
+<p id="reg-soon" class="banner" hidden data-opens={opensAt}>{soon}</p>
+<p id="reg-preview" class="banner" hidden>{f.preview}</p>
+<script is:inline>
+  (function () {
+    var s = document.getElementById('reg-soon'), early = Date.now() < Date.parse(s.dataset.opens), team = /[?&]test=1\b/.test(location.search);
+    if (early && !team) { s.hidden = false; document.write('<style>#reg{display:none}</style>'); }
+    else if (early) document.getElementById('reg-preview').hidden = false;
+  })();
+</script>
 <form id="reg" class="form" novalidate data-endpoint={SITE.formEndpoint} data-lang={lang}
   data-err-email={f.err.email} data-err-tag={f.err.tag} data-err-under13={f.err.under13} data-err-game={f.err.game} data-err-parent={f.err.parent} data-err-network={f.err.network} data-err-team={f.err.team} data-err-mates={f.err.mates} data-sending={f.sending}>
   {test && <p class="banner">{f.testBanner}</p>}

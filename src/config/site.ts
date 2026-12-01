@@ -22,9 +22,9 @@ export const SITE = {
   // Siège de l'ASBL : 4130 = commune d'Esneux (Tilff en fait partie)
   address: '69 avenue de la Grotte, 4130 Esneux, Belgique',
   // Adresses du relais d'inscriptions (Worker Cloudflare, routes /register, /consent, /streamathon). Vide = mode test, rien n'est envoyé.
-  formEndpoint: '',
+  formEndpoint: 'https://s4gs-admin.s4gsquads.workers.dev/register',
   // Adresse qui reçoit les accords parentaux (même principe). Vide = mode test.
-  consentEndpoint: '',
+  consentEndpoint: 'https://s4gs-admin.s4gsquads.workers.dev/consent',
   // Adresse qui reçoit les pré-inscriptions des streamers au Streamathon 2027. Vide = mode test.
   // Questions selon le pays : src/data/streamathon.ts
   streamathonEndpoint: '',
