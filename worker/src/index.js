@@ -174,7 +174,8 @@ function checkLayout(c) {
 // Route réservée à l'équipe (connexion Microsoft @s4gs.org) :
 //   GET  /registrations  liste complète, pour l'espace équipe et l'import dans le CRM
 // Réglages : liaison D1 « DB » ; e-mails par Microsoft Graph depuis MAIL_FROM (contact@s4gs.org) avec
-// MAIL_CLIENT_ID et le secret MAIL_CLIENT_SECRET (application Entra limitée à cette boîte) ; SITE_URL = adresse du site.
+// MAIL_CLIENT_ID et le secret MAIL_CLIENT_SECRET (application Entra limitée à cette boîte) ; MAIL_REPLY_TO = adresse de réponse
+// (contact@s4gs.org) ; SITE_URL = adresse du site.
 // Sans réglage e-mail, les inscriptions sont quand même enregistrées et l'échec est noté (mail_error).
 // =====================================================================
 const MC = 'mobile-cup-2027', ST = 'streamathon-2027';
@@ -330,7 +331,9 @@ async function sendMail(env, to, mail) {
   const tok = await graph(env);
   const r = await fetch(`https://graph.microsoft.com/v1.0/users/${encodeURIComponent(env.MAIL_FROM)}/sendMail`, {
     method: 'POST', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message: { subject: mail.subject, body: { contentType: 'HTML', content: mail.html }, toRecipients: [{ emailAddress: { address: to } }] }, saveToSentItems: true }),
+    body: JSON.stringify({ message: { subject: mail.subject, body: { contentType: 'HTML', content: mail.html }, toRecipients: [{ emailAddress: { address: to } }],
+      // Les réponses arrivent sur l'adresse de contact (MAIL_REPLY_TO), même si l'envoi part d'une autre boîte
+      ...(env.MAIL_REPLY_TO ? { replyTo: [{ emailAddress: { address: env.MAIL_REPLY_TO } }] } : {}) }, saveToSentItems: true }),
   });
   if (!r.ok) throw new Error('Envoi refusé par Microsoft (' + r.status + ')');
 }
@@ -343,7 +346,7 @@ function layout(lang, title, parts, env) {
   const fr = lang === 'fr', site = (env.SITE_URL || 'https://s4gs.org').replace(/\/$/, '');
   const p = parts.filter(Boolean).map((x) => '<p style="margin:0 0 14px">' + x + '</p>').join('');
   return `<div style="font:15px/1.55 Arial,sans-serif;color:#1B1038;max-width:600px;margin:auto"><h1 style="font-size:20px;color:#5C2D91">${h(title)}</h1>${p}` +
-    `<p style="margin:24px 0 0;color:#555">${fr ? 'L’équipe S4Gs' : 'The S4Gs team'} | <a href="mailto:${h(env.MAIL_FROM)}">${h(env.MAIL_FROM)}</a> | <a href="${site}/${lang}/">s4gs.org</a></p>` +
+    `<p style="margin:24px 0 0;color:#555">${fr ? 'L’équipe S4Gs' : 'The S4Gs team'} | <a href="mailto:${h(env.MAIL_REPLY_TO || env.MAIL_FROM)}">${h(env.MAIL_REPLY_TO || env.MAIL_FROM)}</a> | <a href="${site}/${lang}/">s4gs.org</a></p>` +
     `<p style="font-size:12px;color:#777">Streamers 4 Good Squads ASBL, ${fr ? 'association belge' : 'Belgian non-profit'}, BE1036.153.802.</p></div>`;
 }
 const link = (u, t) => `<a href="${h(u)}" style="color:#5C2D91;font-weight:bold">${h(t || u)}</a>`;
