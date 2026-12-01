@@ -8,7 +8,7 @@
   var esc = function (x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); };
   var bi = function (o) { return { fr: (o && o.fr) || '', en: (o && o.en) || '' }; };
 
-  var TABS = [['home', 'Accueil'], ['sections', 'Rubriques'], ['news', 'Actualités'], ['events', 'Événements'], ['partners', 'Partenaires'], ['stats', 'Chiffres']];
+  var TABS = [['home', 'Accueil'], ['sections', 'Rubriques'], ['news', 'Actualités'], ['events', 'Événements'], ['partners', 'Partenaires'], ['stats', 'Chiffres'], ['regs', 'Inscriptions']];
   var SECTIONS = [['news', 'Actualités', 'Contenu réel : retire la mention Exemple, page indexée'], ['partners', 'Partenaires', 'Page et lien dans le menu'], ['transparency', 'Transparence', 'Page et lien dans le pied de page'], ['stats', 'Chiffres clés', 'Bloc sur la page d’accueil']];
 
   function show(html) { app.innerHTML = html; }
@@ -92,7 +92,37 @@
     if (tab === 'stats') h = '<h2>Chiffres clés</h2><button class="add" type="button" data-add="stats">+ Ajouter un chiffre</button>' + data.stats.map(function (s, i) {
       return '<div class="it"><div class="r2">' + F('Valeur', 'stats.' + i + '.v') + '<span></span></div>' + FB('Libellé', 'stats.' + i + '.l') + DEL('stats', i) + '</div>';
     }).join('');
+    if (tab === 'regs') h = '<h2>Inscriptions reçues par le site</h2><p class="small">Mobile Cup et Streamathon, enregistrées par le relais (base Cloudflare). Lecture seule : les statuts changent avec les accords parentaux. « Fichier pour le CRM » se charge ensuite dans le CRM S4Gs avec « Importer les inscriptions du site ».</p><div id="regs"><p class="small">Chargement…</p></div>';
     return h;
+  }
+
+  /* ---------- inscriptions (relais du Worker, route /registrations) ---------- */
+  var regs = null;
+  var ST_FR = { validated: 'Confirmée', 'pending-consent': 'En attente d’accord parental', 'consent-received': 'Accord parental reçu', refused: 'Non autorisée', withdrawn: 'Retirée' };
+  function loadRegs() {
+    var box = $('#regs'); if (!box) return;
+    if (demo) { box.innerHTML = '<p class="small">Mode démonstration : aucune inscription chargée.</p>'; return; }
+    api('/registrations').then(function (j) {
+      regs = j; var by = {};
+      j.items.forEach(function (x) { var k = x.event + '|' + x.status; by[k] = (by[k] || 0) + 1; });
+      var ev = { 'mobile-cup-2027': 'Mobile Cup 2027', 'streamathon-2027': 'Streamathon 2027' };
+      var counts = Object.keys(by).sort().map(function (k) { var p = k.split('|'); return '<li>' + esc(ev[p[0]] || p[0]) + ' : ' + esc(ST_FR[p[1]] || p[1]) + ' <strong>' + by[k] + '</strong></li>'; }).join('');
+      var errs = j.items.filter(function (x) { return x.mailError; }).length;
+      var rows = j.items.slice().reverse().slice(0, 200).map(function (x) {
+        var d = x.data || {};
+        return '<tr><td>' + esc(x.id) + '</td><td>' + esc(d.nickname || '-') + '</td><td>' + esc(ev[x.event] || x.event) + '</td><td>' + esc(ST_FR[x.status] || x.status) + '</td><td>' + esc(d.zone || d.country || '') + '</td><td>' + esc((x.createdAt || '').slice(0, 10)) + '</td><td>' + (x.mailError ? '<span class="msg err">' + esc(x.mailError) + '</span>' : '') + '</td></tr>';
+      }).join('');
+      box.innerHTML = '<ul>' + (counts || '<li>Aucune inscription pour l’instant.</li>') + '</ul>' + (errs ? '<p class="msg err">' + errs + ' inscription(s) avec un e-mail non envoyé : voir la dernière colonne.</p>' : '') +
+        '<p><button class="pill don" type="button" id="regs-dl"' + (j.items.length ? '' : ' disabled') + '>Fichier pour le CRM</button></p>' +
+        '<div style="overflow:auto"><table><thead><tr><th>N°</th><th>Pseudo</th><th>Événement</th><th>Statut</th><th>Zone ou pays</th><th>Reçue le</th><th>E-mail</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '<p class="small">Données personnelles, dont celles de personnes mineures : ne pas transférer le fichier en dehors de l’équipe, le supprimer après l’import.</p>';
+    }).catch(function (e) { box.innerHTML = '<p class="msg err">' + esc(e.message) + '</p><p class="small">Si le message parle de la base D1, le relais n’est pas encore installé (docs/relais-inscriptions.md).</p>'; });
+  }
+  function downloadRegs() {
+    if (!regs) return;
+    var a = document.createElement('a'), blob = new Blob([JSON.stringify(regs, null, 2)], { type: 'application/json' });
+    a.href = URL.createObjectURL(blob); a.download = 'inscriptions-s4gs-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
 
   function render() {
@@ -100,6 +130,7 @@
     show('<h1>Espace équipe</h1><p class="small">Les modifications sont publiées sur le site quelques minutes après avoir cliqué sur « Publier ».' + (demo ? ' <strong>Mode démonstration : rien n’est publié.</strong>' : '') + '</p><div class="tabs" role="tablist">' + TABS.map(function (t) { return '<button type="button" data-tab="' + t[0] + '" aria-pressed="' + (tab === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>' + body() +
       '<div class="bar"><span id="msg" class="msg"></span><button class="pill don" id="pub"' + (demo ? ' disabled' : '') + '>Publier</button></div>');
     scrollTo(0, y);
+    if (tab === 'regs') loadRegs();
   }
 
   var BLANK = {
@@ -128,6 +159,7 @@
     else if (b.dataset.del) { if (confirm('Supprimer cet élément ?')) { data[b.dataset.del].splice(+b.dataset.i, 1); dirty = true; render(); } }
     else if (b.dataset.noimg !== undefined) { data.news[+b.dataset.noimg].img = ''; dirty = true; render(); }
     else if (b.id === 'pub') save();
+    else if (b.id === 'regs-dl') downloadRegs();
   });
   window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 

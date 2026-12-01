@@ -34,7 +34,7 @@ Une requête POST, corps JSON (type `text/plain`, pour éviter la pré-requête 
 1. make.powerautomate.com, Créer, Flux cloud instantané, déclencheur « Quand une requête HTTP est reçue ».
 2. Ajouter « Analyser JSON » sur `triggerBody()` : le contenu arrive en texte, utiliser `json(triggerBody())` si besoin, avec l'exemple ci-dessus comme schéma.
 3. Ajouter une ligne dans la liste SharePoint des inscrits.
-4. Envoyer l'e-mail de confirmation depuis tournoi@s4gs.org, dans la langue `emailLang`.
+4. Envoyer l'e-mail de confirmation depuis contact@s4gs.org, dans la langue `emailLang`.
 5. Si `ageBracket` vaut `13-17` : envoyer la demande d'accord à `parentEmail`.
 6. Enregistrer le flux : l'adresse HTTP POST apparaît dans le déclencheur. La copier dans `formEndpoint`.
 
