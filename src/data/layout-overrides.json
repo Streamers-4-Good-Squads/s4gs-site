@@ -12,6 +12,7 @@
       5,
       "jg0hfs",
       6,
+      "mibd17",
       7,
       "6w34ve",
       8
@@ -259,6 +260,60 @@
             "alt": {
               "fr": "Cool",
               "en": "Cool"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "mibd17": {
+        "layout": "gallery",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-index-mx62wh1h.webp",
+            "srcS": "/img/uploads/photo-index-s-mx62win5.webp",
+            "w": 1920,
+            "h": 1280,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "1",
+              "en": "1"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-index-mx62wkfh.webp",
+            "srcS": "/img/uploads/photo-index-s-mx62wmkr.webp",
+            "w": 1920,
+            "h": 2560,
+            "fx": 56,
+            "fy": 92,
+            "alt": {
+              "fr": "2",
+              "en": "2"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-index-mx62woj8.webp",
+            "srcS": "/img/uploads/photo-index-s-mx62wqiy.webp",
+            "w": 1600,
+            "h": 2400,
+            "fx": 45,
+            "fy": 33,
+            "alt": {
+              "fr": "3",
+              "en": "3"
             }
           }
         ],
