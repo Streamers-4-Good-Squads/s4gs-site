@@ -5,6 +5,7 @@
       "fok3qy",
       "ikx3xy",
       2,
+      "ge6xuj",
       3,
       4,
       5,
@@ -138,6 +139,36 @@
             "alt": {
               "fr": "3",
               "en": "3"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "ge6xuj": {
+        "layout": "banner",
+        "size": "m",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-index-mx62853u.webp",
+            "srcS": "/img/uploads/photo-index-s-mx6287vb.webp",
+            "w": 1920,
+            "h": 1440,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Cool",
+              "en": "Cool"
             }
           }
         ],
