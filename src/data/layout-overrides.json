@@ -3,6 +3,7 @@
     "order": [
       1,
       "fok3qy",
+      "ikx3xy",
       2,
       3,
       4,
@@ -78,6 +79,60 @@
             "srcS": "/img/uploads/photo-index-s-mx61nuse.webp",
             "w": 1920,
             "h": 2560,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "3",
+              "en": "3"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "ikx3xy": {
+        "layout": "gallery",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-index-mx6253i7.webp",
+            "srcS": "/img/uploads/photo-index-s-mx6255ml.webp",
+            "w": 1920,
+            "h": 1280,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "1",
+              "en": "1"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-index-mx6257mn.webp",
+            "srcS": "/img/uploads/photo-index-s-mx6259zj.webp",
+            "w": 1920,
+            "h": 1280,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "2",
+              "en": "2"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-index-mx625bv1.webp",
+            "srcS": "/img/uploads/photo-index-s-mx625e6p.webp",
+            "w": 1920,
+            "h": 1280,
             "fx": 50,
             "fy": 50,
             "alt": {
