@@ -17,11 +17,15 @@
       8
     ],
     "hide": [],
-    "size": {},
+    "size": {
+      "6": {
+        "w": "full"
+      }
+    },
     "photos": {
       "6w34ve": {
         "layout": "full",
-        "size": "m",
+        "size": "l",
         "imgs": [
           {
             "src": "/img/uploads/photo-index-mx61fuy0.webp",
