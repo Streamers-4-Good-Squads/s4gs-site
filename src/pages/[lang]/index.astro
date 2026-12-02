@@ -22,6 +22,8 @@ import { missions } from '../../data/missions';
 import { existsSync } from 'node:fs';
 // Accueil, colonne de droite : trois liens (événements, association, missions). Image facultative :
 // déposer public/img/home/<page>.webp (format paysage) ; sans image, un numéro est affiché.
+// Cartes des missions : image facultative public/img/home/mission-1.webp, -2, -3 (streamers, actions sur le terrain)
+const MIMG = [1, 2, 3].map((n) => (existsSync(`public/img/home/mission-${n}.webp`) ? `/img/home/mission-${n}.webp` : ''));
 const TILES = ['events', 'association', 'mission'].map((slug, i) => ({ slug, ...h.tiles.items[i], img: existsSync(`public/img/home/${slug}.webp`) ? `/img/home/${slug}.webp` : '' }));
 const orgId = (n: string) => missions(lang).orgs.find((o) => o.name === n)?.id;
 ---
@@ -46,8 +48,9 @@ const orgId = (n: string) => missions(lang).orgs.find((o) => o.name === n)?.id;
   <div class="mq" aria-hidden="true"><div>{[0, 1].map(() => [0, 1, 2, 3].map(() => ['Gaming', 'Streaming', fr ? 'Solidarité' : 'Solidarity'].map((x) => <span>{x} ●</span>)))}</div></div>
   <section class="sec wrap"><div class="head"><div><div class="kick">{ah.assoc.kick}</div><h2>{ah.assoc.h2}</h2><p>{ah.assoc.lead}</p></div><a class="pill sec2" href={path(lang, 'association')}>{ah.assoc.more}</a></div></section>
   <section class="hm2 wrap">
-  <div class="stk">{ah.missions.map((m, i) => <article class="sc" style={`--i:${i};--c:var(--${hues[i]})`}>
+  <div class="stk">{ah.missions.map((m, i) => <article class={MIMG[i] ? 'sc has-img' : 'sc'} style={`--i:${i};--c:var(--${hues[i]})`}>
     <div class="sct"><span class="stag">{fr ? 'Mission' : 'Mission'} {i + 1}</span><div class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS[i]} /></div><h3>{m.h3}</h3><p>{m.text}</p></div>
+    {MIMG[i] && <div class="scimg"><img src={MIMG[i]} alt="" width="640" height="480" loading="lazy" decoding="async" /></div>}
     <div class="scv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS[i]} /></div>
   </article>)}</div>
     <nav class="hm2r" aria-label={h.tiles.kick}><div class="kick">{h.tiles.kick}</div>{TILES.map((x, i) => <a class="hm2t" href={path(lang, x.slug)}>
@@ -76,7 +79,7 @@ const orgId = (n: string) => missions(lang).orgs.find((o) => o.name === n)?.id;
   </section>}
   <section class="sec wrap">
     <div class="head"><div><h2>{h.help.h2}</h2></div></div>
-    <div class="grid3">{h.help.items.map((x, i) => <div class="card"><div class="ic" style={`background:var(--${hues[i]})`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS[i]} /></div><h3>{x.h3}</h3><p>{x.text}</p></div>)}</div>
+    <div class="grid3">{/* Ordre demandé : Jouer (jaune), Partager (bleu), Donner (vert) ; chaque icône suit son texte */}{[0, 2, 1].map((k, i) => ({ x: h.help.items[k], k, i })).map(({ x, k, i }) => <div class="card"><div class="ic" style={`background:var(--${hues[i]})`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS[k]} /></div><h3>{x.h3}</h3><p>{x.text}</p></div>)}</div>
   </section>
   <section class="alt"><div class="wrap sec"><DonateBlock d={{ ...c.donate, text: lang === 'fr' ? 'Un don, même modeste, soutient les enfants des rues et les jeunes mères mineures aux Philippines, ainsi que les enfants victimes d’abus dans le monde.' : 'A donation, however small, supports street children and underage young mothers in the Philippines, as well as child victims of abuse worldwide.' }} /></div></section>
 </Base>

@@ -13,7 +13,8 @@ export function getStaticPaths() { return READY_CODES.map((lang) => ({ params: {
 const { lang } = Astro.params as { lang: string };
 const t = ui(lang); const c = cupPage(lang);
 const zoneLabels = Object.fromEntries(EVENT.zones.map((z) => [z.id, `${c.zones.names[z.id]} (${z.from.replace(':00', ' h')} - ${z.to.replace(':00', ' h')})`]));
-const hues = ['y', 'b', 'g', 'lav', 'y'];
+// Une couleur par type d'étape : ouverture (jaune), entraînement (bleu), qualifications (vert, les deux week-ends), finales (violet)
+const DATE_HUE: Record<string, string> = { open: 'y', mini: 'b', q1: 'g', q2: 'g', finals: 'acc' };
 ---
 <Base lang={lang} slug="mobile-cup" title={c.title} description={c.description}>
   <section class="hero"><div class="wrap">
@@ -33,7 +34,7 @@ const hues = ['y', 'b', 'g', 'lav', 'y'];
     <h2>{c.dates.h2}</h2>
     <ul class="tl">
       {EVENT.dates.map((d, i) => (
-        <li style={`--c:var(--${hues[i]})`}><b>{fmtRange(d.date, (d as any).end, lang)}</b><span>{c.dates.items[d.id]}</span></li>
+        <li style={`--c:var(--${DATE_HUE[d.id] || 'lav'})`}><b>{fmtRange(d.date, (d as any).end, lang)}</b><span>{c.dates.items[d.id]}</span></li>
       ))}
     </ul>
   </div></section>

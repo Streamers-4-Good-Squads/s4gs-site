@@ -187,3 +187,27 @@ dialog.don .cta{justify-content:center}
   [data-s4in="left"]>*,[data-s4in="right"]>*{grid-column:1!important}
   [data-s4in="right"]>.s4i,[data-s4in="left"]>.s4i{grid-row:auto;position:static;margin-top:20px}
 }
+/* Page Mission : un onglet par partenaire humanitaire */
+.orgtabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.orgtabs button{font:inherit;font-weight:700;padding:10px 18px;border-radius:999px;border:2px solid var(--edge);background:var(--card);color:var(--ink);cursor:pointer}
+.orgtabs button:hover{border-color:var(--acc)}
+.orgtabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.orgtabs button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.orgs .orgtabs + .org{margin-top:16px}
+/* Pied de page moins haut : les liens « Le site » sur deux colonnes */
+.site .ft .cols{grid-template-columns:1.2fr 1.7fr 1fr 1fr}
+.site .ft ul.two{display:block;columns:2;column-gap:24px}
+.site .ft ul.two li{break-inside:avoid;margin-bottom:6px}
+.site .ft .cols{padding-block:32px 18px}
+@container (max-width:760px){.site .ft .cols{grid-template-columns:1fr 1fr}.site .ft .ft-site{grid-column:1/-1}}
+/* Cartes alignées : le bouton reste en bas de chaque carte */
+.site .grid4>.card{display:flex;flex-direction:column}
+.site .grid4>.card>.pill{margin-top:auto}
+/* Titre puis paragraphe en dessous quand ils se suivent dans un en-tête de section (page Faire un don, Mission...) */
+.head>h2+p{flex-basis:100%;margin-top:0}
+.site .ways>.card{display:flex;flex-direction:column}
+.site .ways>.card>:last-child{margin-top:auto}
+/* Accueil : carte de mission avec image (public/img/home/mission-N.webp) */
+.site .hm2 .sc.has-img{grid-template-columns:1fr 1fr;align-items:stretch}
+.site .hm2 .sc .scimg img{width:100%;height:100%;min-height:200px;object-fit:cover;border-radius:24px;display:block}
+@container (max-width:560px){.site .hm2 .sc.has-img{grid-template-columns:1fr}.site .hm2 .sc .scimg img{min-height:160px;max-height:240px}}

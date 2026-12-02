@@ -25,8 +25,12 @@ const m = doc === 'mission' ? missions(lang) : null;
   {m && (
     <section class="band orgs"><div class="sec wrap">
       <div class="head"><h2>{m.h2}</h2><p>{m.intro}</p></div>
+      {/* Un onglet par partenaire, le premier ouvert par défaut (ou celui de l'ancre #id) ; sans JavaScript, tout reste affiché */}
+      <div class="orgtabs" role="tablist" aria-label={m.h2} hidden>
+        {m.orgs.map((o, i) => <button type="button" role="tab" id={`tab-${o.id}`} aria-controls={o.id} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{o.name}</button>)}
+      </div>
       {m.orgs.map((o) => (
-        <article class="org prose" id={o.id}>
+        <article class="org prose" id={o.id} role="tabpanel" aria-labelledby={`tab-${o.id}`}>
           <h3>{o.name}</h3><p class="tagl">{o.tagline}</p>
           {o.paras.map((x) => <p>{x}</p>)}
           {o.secs?.map((s) => <>
@@ -53,6 +57,28 @@ const m = doc === 'mission' ? missions(lang) : null;
     </div></section>
   )}
   {m && <script is:inline>
+    (function () {
+      var bar = document.querySelector('.orgtabs'); if (!bar) return;
+      var tabs = [].slice.call(bar.querySelectorAll('[role=tab]'));
+      function show(id, focus) {
+        tabs.forEach(function (t) {
+          var on = t.getAttribute('aria-controls') === id;
+          t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+          if (on && focus) t.focus();
+        });
+      }
+      bar.hidden = false;
+      var start = tabs.filter(function (t) { return '#' + t.getAttribute('aria-controls') === location.hash; })[0] || tabs[0];
+      show(start.getAttribute('aria-controls'));
+      bar.addEventListener('click', function (e) { var t = e.target.closest('[role=tab]'); if (t) show(t.getAttribute('aria-controls')); });
+      bar.addEventListener('keydown', function (e) {
+        var i = tabs.indexOf(document.activeElement); if (i < 0) return;
+        var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+        if (n === null) return; e.preventDefault(); n = (n + tabs.length) % tabs.length; show(tabs[n].getAttribute('aria-controls'), true);
+      });
+      addEventListener('hashchange', function () { var t = tabs.filter(function (x) { return '#' + x.getAttribute('aria-controls') === location.hash; })[0]; if (t) show(t.getAttribute('aria-controls')); });
+    })();
     document.querySelectorAll('[data-org-open]').forEach(function (b) {
       var d = document.getElementById('dlg-' + b.dataset.orgOpen);
       b.addEventListener('click', function () { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); });

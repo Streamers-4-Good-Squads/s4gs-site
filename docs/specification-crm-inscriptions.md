@@ -21,7 +21,7 @@ Document destiné à l'équipe qui développe le CRM de S4GS. Le site (statique,
 | discord | texte | Pseudo Discord, 40 caractères maximum. |
 | email | texte | Adresse e-mail en minuscules. |
 | country | texte | Code pays à deux lettres (ISO 3166-1). |
-| zone | texte | europe, americas ou oceania. |
+| zone | texte | europe, americas ou oceania (oceania = zone Asie-Pacifique : Océanie et Philippines). |
 | games | liste | clash-royale et/ou brawl-stars, au moins un. |
 | divisions | objet | { "clash-royale": open, discovery ou null, "brawl-stars": open, discovery ou null }. Une division par jeu choisi, null pour un jeu non choisi. |
 | brawlStars | objet ou null | { mode: solo ou team, teamName: texte (3 à 25 caractères) ou null, teammates: liste de 2 identifiants de joueur ou null }. teamName et teammates sont remplis seulement si mode vaut team. null si Brawl Stars n'est pas choisi. |
