@@ -168,7 +168,6 @@ footer.ft{background:var(--tint);margin-top:0}
 /* marquee */
 .mq{overflow:hidden;background:var(--g);color:#070B1A;transform:rotate(-1.4deg);margin:-6px -20px 0;padding:14px 0;border-block:3px solid var(--edge);position:relative;z-index:2}
 .mq>div{display:flex;width:max-content;animation:mq 34s linear infinite}
-.mq:hover>div{animation-play-state:paused}
 .mq span{font-family:var(--display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(16px,3cqi,26px);padding-inline:24px;white-space:nowrap}
 @keyframes mq{to{transform:translateX(-50%)}}
 /* sections */
