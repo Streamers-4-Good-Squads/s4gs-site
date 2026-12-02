@@ -23,7 +23,7 @@ const site = [
       <p>{t.footer.tagline}</p>
       <p>{SITE.address}</p>
     </div>
-    <div><h3>{t.footer.site}</h3><ul>
+    <div class="ft-site"><h3>{t.footer.site}</h3><ul class="two">
       <li><a href={path(lang)}>{t.nav.home}</a></li>
       {site.map((i) => <li><a href={path(lang, i.slug)}>{i.label}</a></li>)}
       <li><a href={path(lang, 'rules')}>{t.footer.rules}</a></li>
