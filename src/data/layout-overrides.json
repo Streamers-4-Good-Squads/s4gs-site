@@ -10,6 +10,7 @@
       4,
       "khxgtr",
       5,
+      "jg0hfs",
       6,
       7,
       "6w34ve",
@@ -224,6 +225,36 @@
             "alt": {
               "fr": "3",
               "en": "3"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "jg0hfs": {
+        "layout": "banner",
+        "size": "m",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-index-mx62o4wh.webp",
+            "srcS": "/img/uploads/photo-index-s-mx62o73j.webp",
+            "w": 1920,
+            "h": 1280,
+            "fx": 45,
+            "fy": 61,
+            "alt": {
+              "fr": "Cool",
+              "en": "Cool"
             }
           }
         ],
