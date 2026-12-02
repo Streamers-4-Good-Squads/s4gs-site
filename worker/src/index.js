@@ -182,7 +182,8 @@ const MC = 'mobile-cup-2027', ST = 'streamathon-2027';
 const ZONES = {
   europe: 'AD AL AT BA BE BG CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM UA'.split(' '),
   americas: 'US CA MX AR BB BO BR BS BZ CL CO CR DO EC GT GY HN JM NI PA PE PR PY SR SV TT UY VE'.split(' '),
-  oceania: 'AU NZ FJ PG NC PF'.split(' '),
+  // Zone Asie-Pacifique (identifiant historique « oceania ») : Océanie et Philippines
+  oceania: 'AU NZ FJ PG NC PF PH'.split(' '),
 };
 const ALL_COUNTRIES = [].concat(ZONES.europe, ZONES.americas, ZONES.oceania);
 const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,180}\.[a-z]{2,24}$/i;
@@ -361,7 +362,7 @@ function summary(d, lang) {
   const fr = lang === 'fr';
   if (d.event === ST) return (fr ? 'Participation : ' : 'Participation: ') + (d.participation === 'onsite' ? (fr ? 'sur place' : 'on site') : (fr ? 'en ligne' : 'online')) + '<br>' + (fr ? 'Chaîne : ' : 'Channel: ') + h(d.channel);
   const G = { 'clash-royale': 'Clash Royale', 'brawl-stars': 'Brawl Stars' }, D = { open: 'Open', discovery: fr ? 'Découverte' : 'Discovery' };
-  const Z = { europe: fr ? 'Europe (15 h-18 h, heure de Bruxelles)' : 'Europe (3-6 pm Brussels time)', americas: fr ? 'Amériques (18 h-21 h, heure de Bruxelles)' : 'Americas (6-9 pm Brussels time)', oceania: fr ? 'Océanie (9 h-12 h, heure de Bruxelles)' : 'Oceania (9 am-12 pm Brussels time)' };
+  const Z = { europe: fr ? 'Europe (15 h-18 h, heure de Bruxelles)' : 'Europe (3-6 pm Brussels time)', americas: fr ? 'Amériques (18 h-21 h, heure de Bruxelles)' : 'Americas (6-9 pm Brussels time)', oceania: fr ? 'Asie-Pacifique (9 h-12 h, heure de Bruxelles)' : 'Asia-Pacific (9 am-12 pm Brussels time)' };
   const W = { q1: fr ? '16-17 janvier' : 'January 16-17', q2: fr ? '23-24 janvier' : 'January 23-24', either: fr ? 'les deux week-ends possibles' : 'either weekend' };
   return d.games.map((g) => G[g] + ' : ' + D[d.divisions[g]]).join('<br>') + '<br>' + (fr ? 'Zone : ' : 'Zone: ') + Z[d.zone] + '<br>' + (fr ? 'Qualifications : ' : 'Qualifiers: ') + W[d.weekend] +
     (d.brawlStars && d.brawlStars.mode === 'team' ? '<br>' + (fr ? 'Équipe Brawl Stars : ' : 'Brawl Stars team: ') + h(d.brawlStars.teamName) : '');
