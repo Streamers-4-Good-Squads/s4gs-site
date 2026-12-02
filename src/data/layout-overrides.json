@@ -2,6 +2,7 @@
   "index": {
     "order": [
       1,
+      "fok3qy",
       2,
       3,
       4,
@@ -28,6 +29,60 @@
             "alt": {
               "fr": "2026",
               "en": "2026"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "fok3qy": {
+        "layout": "gallery",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-index-mx61nki5.webp",
+            "srcS": "/img/uploads/photo-index-s-mx61nmki.webp",
+            "w": 1920,
+            "h": 1280,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "1",
+              "en": "1"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-index-mx61nnyi.webp",
+            "srcS": "/img/uploads/photo-index-s-mx61nqkk.webp",
+            "w": 1920,
+            "h": 1280,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "2",
+              "en": "2"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-index-mx61nsi2.webp",
+            "srcS": "/img/uploads/photo-index-s-mx61nuse.webp",
+            "w": 1920,
+            "h": 2560,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "3",
+              "en": "3"
             }
           }
         ],
