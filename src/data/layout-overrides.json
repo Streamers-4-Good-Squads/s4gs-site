@@ -619,5 +619,76 @@
       }
     },
     "inside": {}
+  },
+  "mission": {
+    "order": [
+      1,
+      "032jqg",
+      2,
+      3,
+      4,
+      5,
+      6,
+      8
+    ],
+    "hide": [],
+    "size": {},
+    "photos": {
+      "032jqg": {
+        "layout": "gallery",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-mission-mx7fejge.webp",
+            "srcS": "/img/uploads/photo-mission-s-mx7felj8.webp",
+            "w": 1112,
+            "h": 792,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "1",
+              "en": "1"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-mission-mx7fen0s.webp",
+            "srcS": "/img/uploads/photo-mission-s-mx7feowx.webp",
+            "w": 1600,
+            "h": 1200,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "2",
+              "en": "2"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-mission-mx7feqw3.webp",
+            "srcS": "/img/uploads/photo-mission-s-mx7feskv.webp",
+            "w": 1171,
+            "h": 1463,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "3",
+              "en": "3"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      }
+    },
+    "inside": {}
   }
 }
