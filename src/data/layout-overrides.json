@@ -390,5 +390,117 @@
       }
     },
     "inside": {}
+  },
+  "association": {
+    "order": [
+      1,
+      "1zqvv3",
+      2,
+      "wuuwop",
+      3,
+      4,
+      5
+    ],
+    "hide": [],
+    "size": {},
+    "photos": {
+      "1zqvv3": {
+        "layout": "gallery",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-association-mx7eek3n.webp",
+            "srcS": "/img/uploads/photo-association-s-mx7eemcr.webp",
+            "w": 1920,
+            "h": 1080,
+            "fx": 50,
+            "fy": 42,
+            "alt": {
+              "fr": "1",
+              "en": "1"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-association-mx7eeo0x.webp",
+            "srcS": "/img/uploads/photo-association-s-mx7eeq3h.webp",
+            "w": 1920,
+            "h": 1440,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "2",
+              "en": "2"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "wuuwop": {
+        "layout": "gallery",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-association-mx7ees3j.webp",
+            "srcS": "/img/uploads/photo-association-s-mx7eeuh1.webp",
+            "w": 1536,
+            "h": 2048,
+            "fx": 50,
+            "fy": 39,
+            "alt": {
+              "fr": "1",
+              "en": "1"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-association-mx7eew94.webp",
+            "srcS": "/img/uploads/photo-association-s-mx7eeyf8.webp",
+            "w": 1920,
+            "h": 1280,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "2",
+              "en": "2"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-association-mx7ef0eq.webp",
+            "srcS": "/img/uploads/photo-association-s-mx7ef27b.webp",
+            "w": 1620,
+            "h": 1080,
+            "fx": 54,
+            "fy": 84,
+            "alt": {
+              "fr": "3",
+              "en": "3"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      }
+    },
+    "inside": {}
   }
 }
