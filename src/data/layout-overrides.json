@@ -623,10 +623,11 @@
   "mission": {
     "order": [
       1,
-      "032jqg",
+      "bxagsc",
       2,
       3,
       4,
+      "032jqg",
       5,
       6,
       8
@@ -672,6 +673,36 @@
             "alt": {
               "fr": "3",
               "en": "3"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "bxagsc": {
+        "layout": "banner",
+        "size": "m",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-mission-mx7gtg4r.webp",
+            "srcS": "/img/uploads/photo-mission-s-mx7gtj5v.webp",
+            "w": 1920,
+            "h": 1080,
+            "fx": 52,
+            "fy": 65,
+            "alt": {
+              "fr": "1",
+              "en": "1"
             }
           }
         ],
