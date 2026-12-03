@@ -1194,5 +1194,193 @@
       }
     },
     "inside": {}
+  },
+  "donate": {
+    "order": [
+      1,
+      "7ojzyc",
+      2,
+      "hzsr54",
+      3,
+      "t7bz4m",
+      4,
+      "3het5g"
+    ],
+    "hide": [],
+    "size": {
+      "1": {
+        "w": "full"
+      }
+    },
+    "photos": {
+      "hzsr54": {
+        "layout": "banner",
+        "size": "m",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-donate-mx7mva2x.webp",
+            "srcS": "/img/uploads/photo-donate-s-mx7mvl3p.webp",
+            "w": 1920,
+            "h": 1080,
+            "fx": 64,
+            "fy": 70,
+            "alt": {
+              "fr": "2",
+              "en": "2"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "3het5g": {
+        "layout": "banner",
+        "size": "m",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-donate-mx7mvr19.webp",
+            "srcS": "/img/uploads/photo-donate-s-mx7mvuav.webp",
+            "w": 1920,
+            "h": 1080,
+            "fx": 55,
+            "fy": 67,
+            "alt": {
+              "fr": "2",
+              "en": "2"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "t7bz4m": {
+        "layout": "banner",
+        "size": "m",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-donate-mx7mvn29.webp",
+            "srcS": "/img/uploads/photo-donate-s-mx7mvpax.webp",
+            "w": 1600,
+            "h": 2400,
+            "fx": 56,
+            "fy": 56,
+            "alt": {
+              "fr": "2",
+              "en": "2"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "7ojzyc": {
+        "layout": "gallery",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-donate-mx7muwe5.webp",
+            "srcS": "/img/uploads/photo-donate-s-mx7muy3h.webp",
+            "w": 1920,
+            "h": 1440,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "1",
+              "en": "1"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-donate-mx7muzlo.webp",
+            "srcS": "/img/uploads/photo-donate-s-mx7mv1h1.webp",
+            "w": 1920,
+            "h": 1280,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "2",
+              "en": "2"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-donate-mx7mv41j.webp",
+            "srcS": "/img/uploads/photo-donate-s-mx7mv7co.webp",
+            "w": 1920,
+            "h": 2560,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "3",
+              "en": "3"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      }
+    },
+    "inside": {
+      "1": {
+        "pos": "right",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-donate-mx7mus14.webp",
+            "srcS": "/img/uploads/photo-donate-s-mx7mutqo.webp",
+            "w": 1112,
+            "h": 792,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "1",
+              "en": "1"
+            }
+          }
+        ],
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      }
+    }
   }
 }
