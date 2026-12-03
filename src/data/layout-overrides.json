@@ -922,6 +922,28 @@
           "fr": "",
           "en": ""
         }
+      },
+      "3": {
+        "pos": "left",
+        "size": "m",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-partners-mx7lsnqa.webp",
+            "srcS": "/img/uploads/photo-partners-s-mx7lspjn.webp",
+            "w": 1920,
+            "h": 1280,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "1",
+              "en": "1"
+            }
+          }
+        ],
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
       }
     }
   },
