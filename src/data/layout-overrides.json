@@ -902,5 +902,100 @@
         }
       }
     }
+  },
+  "become-partner": {
+    "order": [
+      1,
+      "r4lfwz",
+      2,
+      3
+    ],
+    "hide": [],
+    "size": {
+      "3": {
+        "w": "full",
+        "sp": "tight"
+      }
+    },
+    "photos": {
+      "r4lfwz": {
+        "layout": "gallery",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-become-partner-mx7lg3w4.webp",
+            "srcS": "/img/uploads/photo-become-partner-s-mx7lg5q2.webp",
+            "w": 1920,
+            "h": 1280,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "1",
+              "en": "1"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-become-partner-mx7lg7pf.webp",
+            "srcS": "/img/uploads/photo-become-partner-s-mx7lg9oy.webp",
+            "w": 1920,
+            "h": 2560,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "2",
+              "en": "2"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-become-partner-mx7lgb9c.webp",
+            "srcS": "/img/uploads/photo-become-partner-s-mx7lgdch.webp",
+            "w": 1920,
+            "h": 1280,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "3",
+              "en": "3"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      }
+    },
+    "inside": {
+      "3": {
+        "pos": "right",
+        "size": "s",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-become-partner-mx7lgf70.webp",
+            "srcS": "/img/uploads/photo-become-partner-s-mx7lghjx.webp",
+            "w": 1920,
+            "h": 2560,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "3",
+              "en": "3"
+            }
+          }
+        ],
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      }
+    }
   }
 }
