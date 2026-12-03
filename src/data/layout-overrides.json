@@ -775,5 +775,101 @@
         }
       }
     }
+  },
+  "partners": {
+    "order": [
+      1,
+      2,
+      3,
+      4,
+      "qp2vfy",
+      5
+    ],
+    "hide": [],
+    "size": {
+      "1": {
+        "sp": "tight"
+      }
+    },
+    "photos": {
+      "qp2vfy": {
+        "layout": "gallery",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-partners-mx7hj2xo.webp",
+            "srcS": "/img/uploads/photo-partners-s-mx7hj5yn.webp",
+            "w": 1920,
+            "h": 1280,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "1",
+              "en": "1"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-partners-mx7hj7s4.webp",
+            "srcS": "/img/uploads/photo-partners-s-mx7hj9mn.webp",
+            "w": 1600,
+            "h": 2400,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "2",
+              "en": "2"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-partners-mx7hjbeq.webp",
+            "srcS": "/img/uploads/photo-partners-s-mx7hjduk.webp",
+            "w": 1920,
+            "h": 1280,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "3",
+              "en": "3"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      }
+    },
+    "inside": {
+      "1": {
+        "pos": "right",
+        "size": "s",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-partners-mx7hiytn.webp",
+            "srcS": "/img/uploads/photo-partners-s-mx7hj0n7.webp",
+            "w": 1600,
+            "h": 2400,
+            "fx": 56,
+            "fy": 80,
+            "alt": {
+              "fr": "1",
+              "en": "1"
+            }
+          }
+        ],
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      }
+    }
   }
 }
