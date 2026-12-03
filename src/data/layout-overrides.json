@@ -398,8 +398,11 @@
       2,
       "wuuwop",
       3,
+      "898lv5",
       4,
-      5
+      "r2each",
+      5,
+      "gbvwm5"
     ],
     "hide": [],
     "size": {},
@@ -484,6 +487,120 @@
             "alt": {
               "fr": "3",
               "en": "3"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "r2each": {
+        "layout": "gallery",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-association-mx7evpop.webp",
+            "srcS": "/img/uploads/photo-association-s-mx7evs3j.webp",
+            "w": 1920,
+            "h": 1080,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "1",
+              "en": "1"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-association-mx7evu3w.webp",
+            "srcS": "/img/uploads/photo-association-s-mx7evwhv.webp",
+            "w": 1920,
+            "h": 2561,
+            "fx": 90,
+            "fy": 10,
+            "alt": {
+              "fr": "2",
+              "en": "2"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-association-mx7evy6w.webp",
+            "srcS": "/img/uploads/photo-association-s-mx7ew0h5.webp",
+            "w": 1080,
+            "h": 1350,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "3",
+              "en": "3"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "898lv5": {
+        "layout": "banner",
+        "size": "m",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-association-mx7evlg0.webp",
+            "srcS": "/img/uploads/photo-association-s-mx7evnxz.webp",
+            "w": 1920,
+            "h": 1080,
+            "fx": 49,
+            "fy": 47,
+            "alt": {
+              "fr": "1",
+              "en": "1"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "gbvwm5": {
+        "layout": "banner",
+        "size": "m",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-association-mx7ew2ln.webp",
+            "srcS": "/img/uploads/photo-association-s-mx7ew4jn.webp",
+            "w": 1920,
+            "h": 1080,
+            "fx": 59,
+            "fy": 68,
+            "alt": {
+              "fr": "1",
+              "en": "1"
             }
           }
         ],
