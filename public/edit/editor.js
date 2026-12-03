@@ -126,8 +126,13 @@
   }
   var SCOPES = ['openid', 'profile', 'email'];
   function allowed(acc) { return acc && /@s4gs\.org$/i.test(acc.username || ''); }
-  function token() {
-    return app.acquireTokenSilent({ scopes: SCOPES, account: account }).catch(function () { return app.loginPopup({ scopes: SCOPES }); })
+  // Jeton d'identité Microsoft (valable environ une heure) : renouvelé s'il expire dans moins de 5 minutes,
+  // ou si le service l'a refusé (force). Sans cela, une longue séance d'édition finissait en « Jeton refusé ».
+  function fresh(r) { var exp = r && r.idTokenClaims && r.idTokenClaims.exp; return r && r.idToken && (!exp || exp * 1000 > Date.now() + 5 * 60e3); }
+  function token(force) {
+    return app.acquireTokenSilent({ scopes: SCOPES, account: account, forceRefresh: !!force })
+      .then(function (r) { return fresh(r) || force ? r : app.acquireTokenSilent({ scopes: SCOPES, account: account, forceRefresh: true }); })
+      .catch(function () { return app.loginPopup({ scopes: SCOPES }); })
       .then(function (r) { account = r.account; return r.idToken; });
   }
   // Fenêtre de connexion : le clic sur le bouton ouvre la fenêtre Microsoft (pas de blocage des pop-ups)
@@ -474,6 +479,13 @@
       return '<label>' + name + (area ? '<textarea rows="3" data-f="' + f + '.' + lg + '"' + at + '>' + esc(o[lg]) + '</textarea>' : '<input type="text" maxlength="300" data-f="' + f + '.' + lg + '"' + at + ' value="' + esc(o[lg]) + '" />') + '</label>';
     }).join('');
   }
+  // Largeur conseillée d'une photo selon sa disposition (au-delà de l'affichage, pour les écrans haute définition)
+  function needW(p) {
+    if (p.layout === 'banner') return 1400;
+    if (p.layout === 'full') return { s: 700, m: 1000, l: 1400 }[p.size] || 1000;
+    if (p.layout === 'gallery') return 600;
+    return 700;
+  }
   function panelLayout() {
     if (mode !== 'layout') return;
     if (!pal) { pal = document.createElement('div'); pal.id = 's4e-pal'; document.body.appendChild(pal); pal.addEventListener('click', palClick); pal.addEventListener('input', palInput); }
@@ -518,6 +530,7 @@
     var imgs = p.imgs.map(function (m, j) {
       return '<div class="s4e-img"><div class="s4e-thumb" data-l="focus" data-i="' + j + '"><img src="' + esc(srcOf(m).src) + '" alt="" /><span class="s4e-dot" style="left:' + m.fx + '%;top:' + m.fy + '%"></span></div>' +
         (crop ? '<span class="s4e-ok">' + L('Clique sur la photo pour choisir la partie à garder visible au recadrage.', 'Click the photo to choose the part to keep visible when cropping.') + '</span>' : '') +
+        (m.w < needW(p) ? '<p class="s4e-warn">' + L('Photo trop petite pour cette disposition (' + m.w + ' px de large, ' + needW(p) + ' px conseillés) : elle risque d’être floue. Choisis une photo plus grande, ou une taille ou une disposition plus petite.', 'Photo too small for this layout (' + m.w + ' px wide, ' + needW(p) + ' px recommended): it may look blurry. Pick a larger photo, or a smaller size or layout.') + '</p>' : '') +
         biInputs('alt', L('Description de la photo', 'Photo description'), m.alt, j, false, true) +
         '<div class="s4e-row"><button type="button" data-l="replace" data-i="' + j + '">' + L('Remplacer', 'Replace') + '</button>' + (p.imgs.length > 1 ? '<button type="button" data-l="rmimg" data-i="' + j + '">' + L('Retirer', 'Remove') + '</button>' : '') + '</div></div>';
     }).join('');
@@ -792,9 +805,13 @@
       return new Promise(function (ok, ko) { var r = new FileReader(); r.onload = function () { ok(String(r.result).split(',')[1]); }; r.onerror = ko; r.readAsDataURL(blob); })
         .then(function (data) { return api('/upload', 'POST', { name: name, data: data }); }).then(function (j) { return j.path; });
     }
-    function api(path, method, body) {
+    function api(path, method, body, retried) {
       return fetch(cfg.workerUrl.replace(/\/$/, '') + path, { method: method, headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined })
-        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(srvMsg(j.error) || (L('Erreur ', 'Error ') + r.status)); return j; }); });
+        .then(function (r) {
+          // Jeton expiré entre-temps (longs envois de photos) : un nouveau jeton, puis un seul nouvel essai
+          if (r.status === 401 && !retried) return token(true).then(function (t) { tok = t; return api(path, method, body, true); });
+          return r.json().then(function (j) { if (!r.ok) throw new Error(srvMsg(j.error) || (L('Erreur ', 'Error ') + r.status)); return j; });
+        });
     }
   }
 
