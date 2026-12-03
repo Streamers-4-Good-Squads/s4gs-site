@@ -1041,5 +1041,158 @@
         }
       }
     }
+  },
+  "participate": {
+    "order": [
+      1,
+      "y6fr97",
+      2,
+      "pgbh3h",
+      3,
+      "yi5vfx"
+    ],
+    "hide": [],
+    "size": {},
+    "photos": {
+      "y6fr97": {
+        "layout": "gallery",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-participate-mx7m9mjh.webp",
+            "srcS": "/img/uploads/photo-participate-s-mx7m9pj6.webp",
+            "w": 1920,
+            "h": 1280,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "1",
+              "en": "1"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-participate-mx7m9rzj.webp",
+            "srcS": "/img/uploads/photo-participate-s-mx7m9uwh.webp",
+            "w": 1920,
+            "h": 1280,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "2",
+              "en": "2"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-participate-mx7m9wxo.webp",
+            "srcS": "/img/uploads/photo-participate-s-mx7m9zxr.webp",
+            "w": 1920,
+            "h": 1280,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "3",
+              "en": "3"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "pgbh3h": {
+        "layout": "banner",
+        "size": "m",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-participate-mx7ma1z9.webp",
+            "srcS": "/img/uploads/photo-participate-s-mx7ma3id.webp",
+            "w": 1920,
+            "h": 1080,
+            "fx": 39,
+            "fy": 66,
+            "alt": {
+              "fr": "4",
+              "en": "4"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "yi5vfx": {
+        "layout": "gallery",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-participate-mx7ma6v6.webp",
+            "srcS": "/img/uploads/photo-participate-s-mx7ma8v8.webp",
+            "w": 1920,
+            "h": 1280,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "1",
+              "en": "1"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-participate-mx7maae0.webp",
+            "srcS": "/img/uploads/photo-participate-s-mx7macnl.webp",
+            "w": 1920,
+            "h": 1280,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "2",
+              "en": "2"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-participate-mx7maxc4.webp",
+            "srcS": "/img/uploads/photo-participate-s-mx7mazv7.webp",
+            "w": 1920,
+            "h": 1280,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "3",
+              "en": "3"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      }
+    },
+    "inside": {}
   }
 }
