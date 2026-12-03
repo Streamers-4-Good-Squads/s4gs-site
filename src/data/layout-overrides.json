@@ -752,6 +752,28 @@
       }
     },
     "inside": {
+      "3": {
+        "pos": "right",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-mission-mx7lihpe.webp",
+            "srcS": "/img/uploads/photo-mission-s-mx7lijwe.webp",
+            "w": 1920,
+            "h": 1440,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "1",
+              "en": "1"
+            }
+          }
+        ],
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
       "6": {
         "pos": "right",
         "size": "m",
