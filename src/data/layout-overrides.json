@@ -783,7 +783,8 @@
       3,
       4,
       "qp2vfy",
-      5
+      5,
+      "dr5zw0"
     ],
     "hide": [],
     "size": {
@@ -830,6 +831,36 @@
             "alt": {
               "fr": "3",
               "en": "3"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "dr5zw0": {
+        "layout": "banner",
+        "size": "m",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-partners-mx7hwa9h.webp",
+            "srcS": "/img/uploads/photo-partners-s-mx7hwcye.webp",
+            "w": 1920,
+            "h": 1280,
+            "fx": 52,
+            "fy": 42,
+            "alt": {
+              "fr": "1",
+              "en": "1"
             }
           }
         ],
