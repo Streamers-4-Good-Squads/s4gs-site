@@ -850,15 +850,15 @@
     "inside": {
       "1": {
         "pos": "right",
-        "size": "s",
+        "size": "l",
         "imgs": [
           {
-            "src": "/img/uploads/photo-partners-mx7hiytn.webp",
-            "srcS": "/img/uploads/photo-partners-s-mx7hj0n7.webp",
-            "w": 1600,
-            "h": 2400,
-            "fx": 56,
-            "fy": 80,
+            "src": "/img/uploads/photo-partners-mx7hke06.webp",
+            "srcS": "/img/uploads/photo-partners-s-mx7hkg2d.webp",
+            "w": 1920,
+            "h": 1280,
+            "fx": 50,
+            "fy": 50,
             "alt": {
               "fr": "1",
               "en": "1"
