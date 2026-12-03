@@ -45,9 +45,17 @@
   }
 
   /* ---------- API ---------- */
-  function api(path, opt) {
-    opt = opt || {}; opt.headers = Object.assign({ Authorization: 'Bearer ' + token }, opt.headers || {});
-    return fetch(cfg.workerUrl.replace(/\/$/, '') + path, opt).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); });
+  // Jeton expiré (valable environ une heure) : renouvelé puis un seul nouvel essai, au lieu de « Jeton refusé »
+  function api(path, opt, retried) {
+    opt = opt || {}; opt.headers = Object.assign({}, opt.headers || {}, { Authorization: 'Bearer ' + token });
+    return fetch(cfg.workerUrl.replace(/\/$/, '') + path, opt).then(function (r) {
+      if (r.status === 401 && !retried) {
+        var acc = msal.getAllAccounts()[0];
+        return msal.acquireTokenSilent({ scopes: ['openid', 'profile', 'email'], account: acc, forceRefresh: true })
+          .then(function (x) { token = x.idToken; return api(path, opt, true); });
+      }
+      return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; });
+    });
   }
   function load() {
     show('<p class="small">Chargement des contenus…</p>');
