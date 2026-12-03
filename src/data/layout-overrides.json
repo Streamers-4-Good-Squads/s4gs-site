@@ -630,7 +630,8 @@
       "032jqg",
       5,
       6,
-      8
+      8,
+      "7566fx"
     ],
     "hide": [],
     "size": {},
@@ -718,8 +719,61 @@
           "fr": "",
           "en": ""
         }
+      },
+      "7566fx": {
+        "layout": "banner",
+        "size": "m",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-mission-mx7gyazc.webp",
+            "srcS": "/img/uploads/photo-mission-s-mx7gydvz.webp",
+            "w": 1920,
+            "h": 1080,
+            "fx": 53,
+            "fy": 55,
+            "alt": {
+              "fr": "1",
+              "en": "1"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
       }
     },
-    "inside": {}
+    "inside": {
+      "6": {
+        "pos": "right",
+        "size": "m",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-mission-mx7gy75s.webp",
+            "srcS": "/img/uploads/photo-mission-s-mx7gy994.webp",
+            "w": 1920,
+            "h": 2561,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "1",
+              "en": "1"
+            }
+          }
+        ],
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      }
+    }
   }
 }
