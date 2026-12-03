@@ -1,7 +1,7 @@
 ---
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import { ui } from '../i18n/ui';
-import { path } from '../i18n/utils';
+import { path, fmtDate } from '../i18n/utils';
 import { SITE } from '../config/site';
 const { lang, slug = '' } = Astro.props;
 const t = ui(lang);
@@ -36,7 +36,7 @@ const menu = visible(items);
 const hit = (i: Item): boolean => slug === i.slug || !!i.also?.includes(slug) || !!i.sub?.some(hit);
 const cur = (i: Item) => (hit(i) ? 'page' : undefined);
 ---
-<div class="spot"><strong>Mobile Cup</strong><span>{t.spot}</span><a href={path(lang, 'mobile-cup')}>{t.register}</a></div>
+<div class="spot"><strong>Mobile Cup</strong><span>{t.spot}</span><a href={path(lang, 'mobile-cup')} data-soon={t.registerSoon.replace('{date}', fmtDate(SITE.registrationsOpen, lang))}>{t.register}</a></div>
 <div class="zebra"></div>
 <header class="stick" data-stick><i class="prog"></i>
   <nav class="top" aria-label="Menu">

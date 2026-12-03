@@ -70,8 +70,13 @@ const test = !SITE.consentEndpoint;
       var done = function () { ok.textContent = (st && decision === 'refused') ? form.dataset.doneRefusedSt : form.dataset['done' + decision.charAt(0).toUpperCase() + decision.slice(1)]; ok.hidden = false;
         document.getElementById('main-form').hidden = true; document.getElementById('withdraw-box').hidden = true; ok.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
       if (test) return done();
-      fetch(form.dataset.endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(data) })
-        .then(done).catch(function () { msg.textContent = form.dataset.err; msg.hidden = false; });
+      // Réponse lue : un lien inconnu ou un accord incomplet s'affiche au lieu d'un faux « merci »
+      fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(data) })
+        .then(function (r) {
+          if (r.ok) return done();
+          return r.json().catch(function () { return {}; }).then(function (j) { msg.textContent = form.dataset.err + (j.error ? ' (' + j.error + ')' : ''); msg.hidden = false; });
+        })
+        .catch(function () { msg.textContent = form.dataset.err; msg.hidden = false; });
     }
     form.addEventListener('submit', function (e) { e.preventDefault(); send('accepted'); });
     document.getElementById('refuse').addEventListener('click', function () { send('refused'); });

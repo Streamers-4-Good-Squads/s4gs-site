@@ -9,8 +9,11 @@ import { BUILD } from '../config/build';
 import { READY } from '../i18n/locales';
 import { ui } from '../i18n/ui';
 import { SITE } from '../config/site';
-interface Props { lang: string; title: string; description: string; slug?: string; noindex?: boolean }
-const { lang, title, description, slug = '', noindex = false, noVideos = false } = Astro.props;
+interface Props { lang: string; title: string; description: string; slug?: string; noindex?: boolean; noVideos?: boolean; jsonld?: object[] }
+const { lang, title, description, slug = '', noindex = false, noVideos = false, jsonld = [] } = Astro.props;
+// Données structurées pour les moteurs de recherche : l'association sur chaque page, plus ce que la page ajoute (événement, FAQ)
+const ORG = { '@context': 'https://schema.org', '@type': 'NGO', name: 'Streamers 4 Good Squads ASBL', alternateName: 'S4Gs', url: SITE.url, logo: `${SITE.url}/img/apple-touch-icon.png`, email: SITE.contactEmail, address: { '@type': 'PostalAddress', streetAddress: '69 avenue de la Grotte', postalCode: '4130', addressLocality: 'Esneux', addressCountry: 'BE' }, sameAs: Object.values(SITE.socials) };
+const LD = [ORG, ...jsonld].map((x) => JSON.stringify(x).replace(/</g, '\\u003c'));
 // Version de la compilation : l'adresse du script du mode édition change à chaque publication (pas d'ancienne version en cache)
 const t = ui(lang);
 const p = (l: string) => `${SITE.url}/${l}/${slug ? slug + '/' : ''}`;
@@ -24,9 +27,13 @@ const p = (l: string) => `${SITE.url}/${l}/${slug ? slug + '/' : ''}`;
   {READY.map((l) => <link rel="alternate" hreflang={l.code} href={p(l.code)} />)}
   <link rel="alternate" hreflang="x-default" href={p('en')} />
   <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:type" content="website" />
+  <meta property="og:url" content={p(lang)} /><meta property="og:site_name" content="Streamers 4 Good Squads" /><meta property="og:locale" content={lang === 'fr' ? 'fr_BE' : 'en_GB'} />
+  <meta property="og:image" content={`${SITE.url}/img/og.png`} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Streamers 4 Good Squads : Gaming. Streaming. Solidarité." /><meta name="twitter:card" content="summary_large_image" />
+  {LD.map((x) => <script type="application/ld+json" set:html={x} />)}
   {noindex && <meta name="robots" content="noindex" />}
-  <link rel="icon" type="image/webp" href="/img/logo-pastel.webp" />
-  <link rel="apple-touch-icon" href="/img/logo-pastel.webp" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
   <meta name="theme-color" content="#5C2D91" />
   <link rel="preload" href="/fonts/display-100-700.woff2" as="font" type="font/woff2" crossorigin />
   <script is:inline>
@@ -42,6 +49,10 @@ const p = (l: string) => `${SITE.url}/${l}/${slug ? slug + '/' : ''}`;
   {!['mission', 'merci', 'parents'].includes(slug) && <DonateStrip lang={lang} />}
   <Footer lang={lang} />
   </div>
+  <script is:inline define:vars={{ opens: `${SITE.registrationsOpen}T00:00:00+01:00` }}>
+    // Avant l'ouverture des pré-inscriptions (minuit, heure de Bruxelles), les boutons « Je me pré-inscris » annoncent la date
+    if (Date.now() < Date.parse(opens)) document.querySelectorAll('[data-soon]').forEach(function (a) { a.textContent = a.dataset.soon; });
+  </script>
   <script is:inline>
     (function(){
       var root=document.documentElement;

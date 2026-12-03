@@ -8,7 +8,7 @@ const href = (code: string, ready: boolean) => `/${ready ? code : 'en'}/${slug ?
 <details class="lang">
   <summary aria-label={t.lang}>{lang}</summary>
   <ul>
-    {LOCALES.map((l) => (
+    {LOCALES.filter((l) => l.ready).map((l) => (
       <li><a href={href(l.code, l.ready)} hreflang={l.ready ? l.code : 'en'} lang={l.code} aria-current={l.code === lang ? 'true' : undefined}>
         {l.name}{!l.ready && <small>EN</small>}
       </a></li>

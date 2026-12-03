@@ -27,7 +27,7 @@ export const SITE = {
   consentEndpoint: 'https://s4gs-admin.s4gsquads.workers.dev/consent',
   // Adresse qui reçoit les pré-inscriptions des streamers au Streamathon 2027. Vide = mode test.
   // Questions selon le pays : src/data/streamathon.ts
-  streamathonEndpoint: '',
+  streamathonEndpoint: 'https://s4gs-admin.s4gsquads.workers.dev/streamathon',
   // Ouverture des inscriptions (heure de Bruxelles)
   registrationsOpen: '2026-12-16',
   // Compteur d'inscriptions : mis à jour à la main ou par un script quotidien

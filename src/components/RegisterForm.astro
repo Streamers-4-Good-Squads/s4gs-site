@@ -21,7 +21,7 @@ const soon = f.soon.replace('{date}', fmtDate(SITE.registrationsOpen, lang, { da
   })();
 </script>
 <form id="reg" class="form" novalidate data-endpoint={SITE.formEndpoint} data-lang={lang}
-  data-err-email={f.err.email} data-err-tag={f.err.tag} data-err-under13={f.err.under13} data-err-game={f.err.game} data-err-parent={f.err.parent} data-err-network={f.err.network} data-err-team={f.err.team} data-err-mates={f.err.mates} data-sending={f.sending}>
+  data-err-email={f.err.email} data-err-tag={f.err.tag} data-err-under13={f.err.under13} data-err-game={f.err.game} data-err-parent={f.err.parent} data-err-network={f.err.network} data-err-refused={f.err.refused} data-err-busy={f.err.busy} data-err-team={f.err.team} data-err-mates={f.err.mates} data-sending={f.sending}>
   {test && <p class="banner">{f.testBanner}</p>}
   <a id="thanks" href={`/${lang}/merci/`} hidden>merci</a>
   <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -167,10 +167,15 @@ const soon = f.soon.replace('{date}', fmtDate(SITE.registrationsOpen, lang, { da
     var go = document.getElementById('go'); go.dataset.label = go.dataset.label || go.textContent; go.disabled = true; go.textContent = form.dataset.sending;
     var ep = form.dataset.endpoint;
     if (!ep) { setTimeout(function () { location.href = thanks; }, 600); return; }
-    // text/plain évite la pré-requête CORS : le flux reçoit le JSON tel quel
-    fetch(ep, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(data) })
-      .then(function () { location.href = thanks; })
-      .catch(function () { go.disabled = false; go.textContent = go.dataset.label; show(form.dataset.errNetwork); });
+    // text/plain évite la pré-requête CORS ; le relais autorise l'origine du site, la réponse est donc lisible :
+    // un refus (400) ou une surcharge (429) s'affiche au lieu de rediriger vers la page de remerciement
+    var fail = function (t) { go.disabled = false; go.textContent = go.dataset.label; show(t); };
+    fetch(ep, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(data) })
+      .then(function (r) {
+        if (r.ok) { location.href = thanks + (data.country === 'UA' ? (thanks.indexOf('?') > -1 ? '&' : '?') + 'c=UA' : ''); return; }
+        return r.json().catch(function () { return {}; }).then(function (j) { fail(r.status === 429 ? form.dataset.errBusy : r.status >= 500 ? form.dataset.errNetwork : form.dataset.errRefused.replace('{msg}', j.error || r.status)); });
+      })
+      .catch(function () { fail(form.dataset.errNetwork); });
   });
 })();
 </script>

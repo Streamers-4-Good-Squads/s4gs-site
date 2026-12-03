@@ -385,7 +385,8 @@ function mailPlayer(env, d, kind) {
     fr ? 'Le lien vers la plateforme du tournoi t’est envoyé avant les qualifications.' : 'The link to the tournament platform will be sent to you before the qualifiers.');
   else parts.push(fr ? 'Date et lieu à confirmer : l’équipe te recontacte avec les détails.' : 'Date and venue to be confirmed: the team will contact you with the details.');
   if (d.minor) parts.push(fr ? 'Tu as moins de 18 ans : nous avons envoyé une demande d’accord à la personne responsable de toi. Sans son accord avant le check-in, tu ne pourras pas participer.' : 'You are under 18: we have sent a consent request to your parent or guardian. Without their consent before check-in, you cannot take part.');
-  else parts.push(MISSION[lang] + ' ' + (fr ? 'Si tu le souhaites, tu peux soutenir la mission : ' : 'If you wish, you can support the mission: ') + link(`${site}/${lang}/donate/`) + (fr ? '. Un don ne donne aucun avantage dans la compétition.' : '. A donation gives no advantage in the competition.'));
+  // Ukraine (décision d'Éric, 3 déc. 2026) : aucune demande de don ni compétition de collecte
+  else if (d.country !== 'UA') parts.push(MISSION[lang] + ' ' + (fr ? 'Si tu le souhaites, tu peux soutenir la mission : ' : 'If you wish, you can support the mission: ') + link(`${site}/${lang}/donate/`) + (fr ? '. Un don ne donne aucun avantage dans la compétition.' : '. A donation gives no advantage in the competition.'));
   if (d.event === MC) parts.push('<small style="color:#777">' + SUPERCELL[lang] + '</small>');
   return { subject: fr ? `Pré-inscription enregistrée : ${ev}` : `Pre-registration confirmed: ${ev}`, html: layout(lang, ev, parts, env) };
 }
@@ -399,7 +400,7 @@ function mailParent(env, d, token, reminder) {
     fr ? 'Pour une personne de 13 à 17 ans, votre accord est nécessaire avant le check-in. Donner ou refuser votre accord : ' : 'For a person aged 13 to 17, your consent is required before check-in. Give or refuse consent: ',
     link(u, fr ? 'Répondre à la demande' : 'Answer the request'),
     fr ? 'Vous pourrez retirer votre accord à tout moment : ' + link(u + '&withdraw=1', 'retirer l’accord') + '. Si vous ne connaissez pas cette personne, ignorez cet e-mail : aucune participation n’est validée sans accord.' : 'You can withdraw your consent at any time: ' + link(u + '&withdraw=1', 'withdraw consent') + '. If you do not know this person, ignore this email: no participation is confirmed without consent.',
-    MISSION[lang] + ' ' + (fr ? 'Soutenir la mission (facultatif, sans aucun avantage dans la compétition) : ' : 'Support the mission (optional, no advantage in the competition): ') + link(`${site}/${lang}/donate/`),
+    d.country === 'UA' ? '' : MISSION[lang] + ' ' + (fr ? 'Soutenir la mission (facultatif, sans aucun avantage dans la compétition) : ' : 'Support the mission (optional, no advantage in the competition): ') + link(`${site}/${lang}/donate/`),
     d.event === MC ? '<small style="color:#777">' + SUPERCELL[lang] + '</small>' : '',
   ], env) };
 }

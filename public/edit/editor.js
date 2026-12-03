@@ -405,9 +405,9 @@
             c.toBlob(function (b) { r({ b: b, w: c.width, h: c.height }); }, type, q);
           });
         };
-        mk(1920, 'image/webp', 0.82).then(function (L) {
+        mk(1600, 'image/webp', 0.75).then(function (L) {
           var type = L.b && L.b.type === 'image/webp' ? 'image/webp' : 'image/jpeg';
-          return (type === 'image/webp' ? Promise.resolve(L) : mk(1920, type, 0.85)).then(function (L2) {
+          return (type === 'image/webp' ? Promise.resolve(L) : mk(1600, type, 0.8)).then(function (L2) {
             return L2.b && L2.b.size > 1400000 ? mk(1600, type, 0.7) : L2;
           }).then(function (L3) {
             return (W > 800 ? mk(800, type, 0.8) : Promise.resolve(null)).then(function (S) {
@@ -468,7 +468,7 @@
   }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function biInputs(f, label, o, i, area, req) {
-    var at = (i === undefined ? '' : ' data-i="' + i + '"') + (req ? ' required' : '');
+    var at = (i === undefined ? '' : ' data-i="' + i + '"') + (req ? ' required minlength="8"' : '');
     return ['fr', 'en'].map(function (lg) {
       var name = label + ' (' + lg + ')' + (req ? ' *' : '');
       return '<label>' + name + (area ? '<textarea rows="3" data-f="' + f + '.' + lg + '"' + at + '>' + esc(o[lg]) + '</textarea>' : '<input type="text" maxlength="300" data-f="' + f + '.' + lg + '"' + at + ' value="' + esc(o[lg]) + '" />') + '</label>';
@@ -632,10 +632,12 @@
   addEventListener('pointerup', dragEnd, true);
   // Avant publication : chaque photo doit avoir sa description en français et en anglais
   function missingAlt() {
-    var bad = function (m) { return !m.alt.fr.trim() || !m.alt.en.trim(); };
+    // Une vraie description : au moins deux mots et 8 caractères, pas « 1 » ni « Cool » (lue aux personnes malvoyantes)
+    var weak = function (t) { t = (t || '').trim(); return t.length < 8 || t.split(/\s+/).length < 2 || !/[a-zà-ÿ]/i.test(t); };
+    var bad = function (m) { return weak(m.alt.fr) || weak(m.alt.en); };
     var inn = Object.keys(lay.inside || {}).filter(function (n) { return wrapOf[n] && lay.inside[n].imgs.some(bad); })[0];
     if (inn) return +inn;
-    return lay.order.filter(function (x) { return lay.photos[x] && lay.photos[x].imgs.some(function (m) { return !m.alt.fr.trim() || !m.alt.en.trim(); }); })[0];
+    return lay.order.filter(function (x) { return lay.photos[x] && lay.photos[x].imgs.some(bad); })[0];
   }
 
   // ---------- Mode édition ----------
@@ -751,7 +753,7 @@
       if (mode !== 'layout') setMode('layout');
       selKey = miss; renderLayout(); panelLayout();
       var f = pal && pal.querySelector('input:invalid'); if (f) f.focus();
-      return msg(L('Ajoute la description de chaque photo, en français et en anglais, avant de publier.', 'Add a description to every photo, in French and in English, before publishing.'), true);
+      return msg(L('Décris chaque photo en quelques mots, en français et en anglais (au moins deux mots, par exemple « Streamers sur scène à Namur »), avant de publier.', 'Describe every photo in a few words, in French and in English (at least two words, for example "Streamers on stage in Namur"), before publishing.'), true);
     }
     btn.disabled = true; msg(L('Publication…', 'Publishing…'));
     token().then(function (t) {

@@ -39,7 +39,9 @@ const c = thanksPage(lang);
 
   <script is:inline>
   (function () {
-    var minor = new URLSearchParams(location.search).get('a') === 'minor';
+    var q = new URLSearchParams(location.search), minor = q.get('a') === 'minor';
+    // Ukraine (décision d'Éric, 3 déc. 2026) : aucune demande de don ni invitation à la compétition de collecte
+    if (q.get('c') === 'UA') { d.remove(); return; }
     var d = document.getElementById('don');
     if (minor) { document.getElementById('minor-note').hidden = false; d.remove(); return; }
     document.getElementById('adult-cta').hidden = false;

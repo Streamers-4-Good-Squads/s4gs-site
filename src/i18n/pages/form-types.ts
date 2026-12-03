@@ -8,6 +8,6 @@ export interface FormStrings {
   age: string; under13: string; a1315: string; a1617: string; a18: string; parentEmail: string; parentHelp: string;
   rules: string; privacy: string; image: string; newsletter: string;
   submit: string; sending: string; testBanner: string; soon: string; preview: string;
-  err: { parent: string; email: string; tag: string; under13: string; game: string; network: string; team: string; mates: string };
+  err: { parent: string; email: string; tag: string; under13: string; game: string; network: string; refused: string; busy: string; team: string; mates: string };
   rulesLink: string; privacyLink: string;
 }
