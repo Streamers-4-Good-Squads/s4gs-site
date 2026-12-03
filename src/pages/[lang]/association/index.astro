@@ -23,10 +23,10 @@ const p = a.association;
   <section class="alt"><div class="wrap"><div class="big">
     <span class="tag">{p.partner.tag}</span><h2>{p.partner.h3}</h2><p>{p.partner.text}</p>
     <ul class="list">{p.partner.points.map((x) => <li><strong>{x.h3}</strong> : {x.text}</li>)}</ul>
-    <div class="cta"><a class="btn y" href={path(lang, 'donate')}>{p.partner.cta}</a></div>
+    <div class="cta"><a class="btn y" href={path(lang, 'participate')}>{p.partner.cta}</a></div>
   </div></div></section>
   <section><div class="wrap two">
-    <div class="card" style="--c:var(--b)"><h3>{t.footer.mission}</h3><p>{p.mission.text}</p><p><a class="btn ghost" href={path(lang, 'mission')}>{p.mission.cta}</a></p></div>
+    <div class="card" style="--c:var(--b)"><h3>{p.mission.h3}</h3><p>{p.mission.text}</p><p><a class="btn ghost" href={path(lang, 'become-partner')}>{p.mission.cta}</a></p></div>
     {SITE.sections.transparency && <div class="card" style="--c:var(--g)"><h3>{p.transparency.h2}</h3><p>{p.transparency.text}</p><p><a class="btn ghost" href={path(lang, 'transparency')}>{p.transparency.cta}</a></p></div>}
   </div></section>
 </Base>
