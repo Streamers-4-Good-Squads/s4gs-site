@@ -1503,5 +1503,35 @@
       }
     },
     "inside": {}
+  },
+  "streamathon-2026": {
+    "order": [],
+    "hide": [],
+    "size": {},
+    "photos": {},
+    "inside": {
+      "5": {
+        "pos": "right",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-streamathon-2026-mx7ogo9u.webp",
+            "srcS": "/img/uploads/photo-streamathon-2026-s-mx7ogq8l.webp",
+            "w": 1600,
+            "h": 1066,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Seiiyuumi on fire",
+              "en": "Seiiyuumi on fire"
+            }
+          }
+        ],
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      }
+    }
   }
 }
