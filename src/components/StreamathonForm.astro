@@ -164,8 +164,13 @@ const test = !SITE.streamathonEndpoint;
     var ep = form.dataset.endpoint, go = document.getElementById('st-go');
     if (!ep) { console.info('Streamathon (mode test)', data); return ok(); }
     var label = go.textContent; go.disabled = true; go.textContent = form.dataset.sending;
-    fetch(ep, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(data) })
-      .then(ok).catch(function () { go.disabled = false; go.textContent = label; show(E.network); });
+    var fail = function (t) { go.disabled = false; go.textContent = label; show(t); };
+    fetch(ep, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(data) })
+      .then(function (r) {
+        if (r.ok) return ok();
+        return r.json().catch(function () { return {}; }).then(function (j) { fail(r.status === 429 ? E.busy : r.status >= 500 ? E.network : E.refused.replace('{msg}', j.error || r.status)); });
+      })
+      .catch(function () { fail(E.network); });
   });
 })();
 </script>

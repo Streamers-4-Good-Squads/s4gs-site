@@ -51,7 +51,7 @@ export const assocFr: AssocStrings = {
     ],
   },
   streamers: {
-    head: { title: 'Streamers | Streamers 4 Good Squads', description: 'Les streamers, artistes, créatrices et créateurs qui font vivre S4Gs.', kick: 'Communauté', h1: 'Nos streamers', lead: 'Des streamers, artistes, créatrices et créateurs de plusieurs continents font vivre nos événements.' },
+    head: { title: 'Streamers | Streamers 4 Good Squads', description: 'Les streamers, artistes, créatrices et créateurs qui font vivre S4Gs : streams solidaires, Streamathon et Mobile Cup, au profit des enfants des Philippines.', kick: 'Communauté', h1: 'Nos streamers', lead: 'Des streamers, artistes, créatrices et créateurs de plusieurs continents font vivre nos événements.' },
     sample: 'Exemple',
     follow: { h2: 'Suivez-les sur nos réseaux', text: 'Nos streamers sont présentés et relayés sur nos réseaux sociaux, avec leurs lives pendant chaque événement. Abonne-toi pour ne rien manquer.' },
     join: { h2: 'Devenir streamer', text: 'Streame à tour de rôle pendant nos événements, sur place ou à distance. Pré-inscris-toi pour le Streamathon 2027.', cta: 'Pré-inscription des streamers', subject: 'Je souhaite devenir streamer' },
@@ -59,7 +59,7 @@ export const assocFr: AssocStrings = {
     items: [{ n: 'Pseudo 1', role: 'Streamer', region: 'Europe' }, { n: 'Pseudo 2', role: 'Cosplayer', region: 'Asie' }, { n: 'Pseudo 3', role: 'Créateur', region: 'Amériques' }, { n: 'Pseudo 4', role: 'Streamer', region: 'Europe' }],
   },
   partners: {
-    head: { title: 'Partenaires | Streamers 4 Good Squads', description: 'Les organisations avec lesquelles S4Gs agit pour les enfants.', kick: 'Partenaires', h1: 'Ensemble pour une cause commune', lead: 'Certains partenaires accompagnent S4Gs tout au long de l’année, d’autres soutiennent un événement en particulier. Merci à toutes et à tous.' },
+    head: { title: 'Partenaires | Streamers 4 Good Squads', description: 'Les partenaires stratégiques, d’événement et humanitaires avec lesquels S4Gs agit pour les enfants des rues et les jeunes mères mineures aux Philippines.', kick: 'Partenaires', h1: 'Ensemble pour une cause commune', lead: 'Certains partenaires accompagnent S4Gs tout au long de l’année, d’autres soutiennent un événement en particulier. Merci à toutes et à tous.' },
     sample: 'Exemple',
     groups: [
       { h2: 'Partenaires institutionnels', names: ['Partenaire exemple 1', 'Partenaire exemple 2'] },

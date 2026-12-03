@@ -51,7 +51,7 @@ export const assocEn: AssocStrings = {
     ],
   },
   streamers: {
-    head: { title: 'Streamers | Streamers 4 Good Squads', description: 'The streamers, artists and creators who make S4Gs happen.', kick: 'Community', h1: 'Our streamers', lead: 'Streamers, artists and creators from several continents bring our events to life.' },
+    head: { title: 'Streamers | Streamers 4 Good Squads', description: 'The streamers, artists and creators who make S4Gs happen: fundraising streams, the Streamathon and the Mobile Cup, for children in the Philippines.', kick: 'Community', h1: 'Our streamers', lead: 'Streamers, artists and creators from several continents bring our events to life.' },
     sample: 'Example',
     follow: { h2: 'Follow them on our social media', text: 'Our streamers are featured and shared on our social media, with their live streams during each event. Follow us so you never miss a thing.' },
     join: { h2: 'Become a streamer', text: 'Take turns streaming during our events, on site or remotely. Pre-register for the Streamathon 2027.', cta: 'Streamer pre-registration', subject: 'I would like to become a streamer' },
@@ -59,7 +59,7 @@ export const assocEn: AssocStrings = {
     items: [{ n: 'Handle 1', role: 'Streamer', region: 'Europe' }, { n: 'Handle 2', role: 'Cosplayer', region: 'Asia' }, { n: 'Handle 3', role: 'Creator', region: 'Americas' }, { n: 'Handle 4', role: 'Streamer', region: 'Europe' }],
   },
   partners: {
-    head: { title: 'Partners | Streamers 4 Good Squads', description: 'The organisations S4Gs works with for children.', kick: 'Partners', h1: 'Together for a shared cause', lead: 'Some partners stand by S4Gs all year round, others support a specific event. Thank you to all of them.' },
+    head: { title: 'Partners | Streamers 4 Good Squads', description: 'The strategic, event and humanitarian partners S4Gs works with for street children and underage young mothers in the Philippines.', kick: 'Partners', h1: 'Together for a shared cause', lead: 'Some partners stand by S4Gs all year round, others support a specific event. Thank you to all of them.' },
     sample: 'Example',
     groups: [
       { h2: 'Institutional partners', names: ['Example partner 1', 'Example partner 2'] },

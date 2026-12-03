@@ -36,7 +36,7 @@ const fr = {
     under13: 'Le Streamathon est ouvert à partir de 13 ans.',
     parent: 'L’e-mail du parent doit être différent du tien.',
     required: 'Réponds à la question « {q} ».',
-    network: 'L’envoi a échoué. Vérifie ta connexion et réessaie.',
+    network: 'L’envoi a échoué. Vérifie ta connexion et réessaie.', refused: 'Pré-inscription refusée : {msg}. Vérifie tes informations puis réessaie.', busy: 'Trop d’envois depuis ta connexion : réessaie dans quelques minutes.',
   },
 };
 
@@ -77,7 +77,7 @@ const en: typeof fr = {
     under13: 'The Streamathon is open from age 13.',
     parent: 'The parent’s email must be different from yours.',
     required: 'Please answer “{q}”.',
-    network: 'Sending failed. Check your connection and try again.',
+    network: 'Sending failed. Check your connection and try again.', refused: 'Pre-registration refused ({msg}). Check your details and try again.', busy: 'Too many attempts from your connection: try again in a few minutes.',
   },
 };
 

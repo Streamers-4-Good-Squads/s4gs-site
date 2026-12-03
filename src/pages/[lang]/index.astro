@@ -34,7 +34,7 @@ const orgId = (n: string) => missions(lang).orgs.find((o) => o.name === n)?.id;
       <h1 class="kin">{ah.h1.split(' ').map((w, i) => <Fragment><span class="w"><span style={`--i:${i}`}>{w}</span></span>{' '}</Fragment>)}</h1>
       <p class="lead">{ah.lead}</p>
       <div class="cta">
-        <a class="pill pri" href={path(lang, 'mobile-cup')}>{ah.cupBtn}</a>
+        <a class="pill pri" href={path(lang, 'mobile-cup')} data-soon={t.registerSoon.replace('{date}', fmtDate(SITE.registrationsOpen, lang))}>{ah.cupBtn}</a>
         <a class="pill don" href={path(lang, 'donate')}>{ah.give}</a>
         <a class="pill sec2" href={SITE.discordUrl} target="_blank" rel="noopener">{ah.join}</a>
       </div>

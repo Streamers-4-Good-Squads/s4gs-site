@@ -16,7 +16,7 @@ const zoneLabels = Object.fromEntries(EVENT.zones.map((z) => [z.id, `${c.zones.n
 // Une couleur par type d'étape : ouverture (jaune), entraînement (bleu), qualifications (vert, les deux week-ends), finales (violet)
 const DATE_HUE: Record<string, string> = { open: 'y', mini: 'b', q1: 'g', q2: 'g', finals: 'acc' };
 ---
-<Base lang={lang} slug="mobile-cup" title={c.title} description={c.description}>
+<Base lang={lang} slug="mobile-cup" title={c.title} description={c.description} jsonld={[{ '@context': 'https://schema.org', '@type': 'Event', name: 'S4Gs Mobile Cup 2027', description: c.description, startDate: '2027-01-16', endDate: '2027-01-31', eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode', location: { '@type': 'VirtualLocation', url: `${SITE.url}/${lang}/mobile-cup/` }, isAccessibleForFree: true, inLanguage: lang, organizer: { '@type': 'NGO', name: 'Streamers 4 Good Squads ASBL', url: SITE.url }, image: `${SITE.url}/img/og.png` }]}>
   <section class="hero"><div class="wrap">
     <img class="mascot" src="/img/stream-e.webp" alt="" width="120" height="216" />
     <div class="kick">{c.hero.kicker}</div>

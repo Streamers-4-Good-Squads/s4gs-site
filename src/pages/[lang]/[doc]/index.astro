@@ -11,7 +11,7 @@ const { lang, doc } = Astro.params as { lang: string; doc: string };
 const d = docPage(lang, doc); const t = ui(lang); const c = cupPage(lang);
 const m = doc === 'mission' ? missions(lang) : null;
 ---
-<Base lang={lang} slug={doc} title={d.title} description={d.description} noindex={d.noindex}>
+<Base lang={lang} slug={doc} title={d.title} description={d.description} noindex={d.noindex} jsonld={doc === 'faq' ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.blocks.flatMap((b: any) => b.qa || []).map((x: any) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }] : []}>
   <section class="hero" style="padding-block:clamp(40px,7vw,80px)"><div class="wrap"><h1>{d.h1}</h1><p class="lead">{d.lead}</p></div></section>
   {d.blocks.map((b, i) => (
     <section class={i % 2 === 0 ? 'alt' : ''}><div class="wrap prose">
