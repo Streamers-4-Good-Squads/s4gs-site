@@ -15,7 +15,7 @@ export interface AssocStrings {
     head: Head; story: { h2: string; paras: string[] }; missions: { h2: string; intro: string };
     partner: { tag: string; h3: string; text: string; points: Item[]; cta: string };
     transparency: { h2: string; text: string; cta: string };
-    mission: { text: string; cta: string };
+    mission: { h3: string; text: string; cta: string };
   };
   events: {
     head: Head;
