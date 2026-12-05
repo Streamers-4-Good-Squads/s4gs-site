@@ -923,6 +923,7 @@
       "rctggf",
       4,
       "1ldeg3",
+      "vrpvkm",
       "qp2vfy",
       5,
       "dr5zw0"
@@ -990,7 +991,7 @@
       },
       "dr5zw0": {
         "layout": "banner",
-        "size": "m",
+        "size": "l",
         "imgs": [
           {
             "src": "/img/uploads/photo-partners-mx7hwa9h.webp",
@@ -1152,6 +1153,36 @@
             "alt": {
               "fr": "Top Gaming",
               "en": "Top Gaming"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "vrpvkm": {
+        "layout": "banner",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-partners-mxalmr1g.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxalmszp.webp",
+            "w": 1600,
+            "h": 2133,
+            "fx": 50,
+            "fy": 56,
+            "alt": {
+              "fr": "Streaming buddies",
+              "en": "Streaming buddies"
             }
           }
         ],
