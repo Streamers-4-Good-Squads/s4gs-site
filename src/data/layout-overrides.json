@@ -918,8 +918,11 @@
     "order": [
       1,
       2,
+      "6baznk",
       3,
+      "rctggf",
       4,
+      "1ldeg3",
       "qp2vfy",
       5,
       "dr5zw0"
@@ -943,8 +946,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "1",
-              "en": "1"
+              "fr": "Join Us Now",
+              "en": "Join Us Now"
             }
           },
           {
@@ -955,8 +958,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "2",
-              "en": "2"
+              "fr": "Join Us Now",
+              "en": "Join Us Now"
             }
           },
           {
@@ -967,8 +970,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "3",
-              "en": "3"
+              "fr": "Join Us Now",
+              "en": "Join Us Now"
             }
           }
         ],
@@ -997,8 +1000,158 @@
             "fx": 52,
             "fy": 42,
             "alt": {
-              "fr": "1",
-              "en": "1"
+              "fr": "Banner Page",
+              "en": "Banner Page"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "6baznk": {
+        "layout": "gallery",
+        "size": "m",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-partners-mxal67xk.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxal69c0.webp",
+            "w": 1000,
+            "h": 1000,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "HaCa Studio",
+              "en": "HaCa Studio"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-partners-mxal6an7.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxal6cis.webp",
+            "w": 1080,
+            "h": 1080,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Tier One",
+              "en": "Tier One"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "1ldeg3": {
+        "layout": "gallery",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-partners-mxal6kc6.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxal6lmf.webp",
+            "w": 1024,
+            "h": 1024,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Aid for Youth",
+              "en": "Aid for Youth"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-partners-mxal6n15.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxal6oj8.webp",
+            "w": 902,
+            "h": 902,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Child Hope",
+              "en": "Child Hope"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-partners-mxal6pzk.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxal6rhw.webp",
+            "w": 1079,
+            "h": 1079,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "ECPAT PH",
+              "en": "ECPAT PH"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "rctggf": {
+        "layout": "gallery",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-partners-mxal6dxl.webp",
+            "srcS": "",
+            "w": 646,
+            "h": 647,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Pixiels Belgium",
+              "en": "Pixiels Belgium"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-partners-mxal6f5j.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxal6glm.webp",
+            "w": 1080,
+            "h": 1350,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "CIIT PH College",
+              "en": "CIIT PH College"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-partners-mxal6ht5.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxal6j3q.webp",
+            "w": 1080,
+            "h": 1080,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Top Gaming",
+              "en": "Top Gaming"
             }
           }
         ],
@@ -1029,8 +1182,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "1",
-              "en": "1"
+              "fr": "Partners Page",
+              "en": "Partners Page"
             }
           }
         ],
@@ -1051,8 +1204,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "1",
-              "en": "1"
+              "fr": "Partners Page",
+              "en": "Partners Page"
             }
           }
         ],
