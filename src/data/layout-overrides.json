@@ -467,7 +467,12 @@
       "gbvwm5"
     ],
     "hide": [],
-    "size": {},
+    "size": {
+      "4": {
+        "w": "full",
+        "sp": "tight"
+      }
+    },
     "photos": {
       "1zqvv3": {
         "layout": "gallery",
@@ -481,8 +486,8 @@
             "fx": 50,
             "fy": 42,
             "alt": {
-              "fr": "1",
-              "en": "1"
+              "fr": "Holiday Giving",
+              "en": "Holiday Giving"
             }
           },
           {
@@ -493,8 +498,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "2",
-              "en": "2"
+              "fr": "Kuya Center",
+              "en": "Kuya Center"
             }
           }
         ],
@@ -523,8 +528,8 @@
             "fx": 50,
             "fy": 39,
             "alt": {
-              "fr": "1",
-              "en": "1"
+              "fr": "Manila Meetups",
+              "en": "Manila Meetups"
             }
           },
           {
@@ -535,8 +540,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "2",
-              "en": "2"
+              "fr": "French Tech",
+              "en": "French Tech"
             }
           },
           {
@@ -547,8 +552,8 @@
             "fx": 54,
             "fy": 84,
             "alt": {
-              "fr": "3",
-              "en": "3"
+              "fr": "Streamathon 2024",
+              "en": "Streamathon 2024"
             }
           }
         ],
@@ -577,8 +582,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "1",
-              "en": "1"
+              "fr": "Holiday Giving",
+              "en": "Holiday Giving"
             }
           },
           {
@@ -589,8 +594,8 @@
             "fx": 90,
             "fy": 10,
             "alt": {
-              "fr": "2",
-              "en": "2"
+              "fr": "Child Hope",
+              "en": "Child Hope"
             }
           },
           {
@@ -601,8 +606,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "3",
-              "en": "3"
+              "fr": "Kid eating",
+              "en": "Kid eating"
             }
           }
         ],
@@ -631,8 +636,8 @@
             "fx": 49,
             "fy": 47,
             "alt": {
-              "fr": "1",
-              "en": "1"
+              "fr": "Kawit Child",
+              "en": "Kawit Child"
             }
           }
         ],
@@ -661,8 +666,8 @@
             "fx": 59,
             "fy": 68,
             "alt": {
-              "fr": "1",
-              "en": "1"
+              "fr": "Payatas kid",
+              "en": "Payats kid"
             }
           }
         ],
@@ -680,7 +685,30 @@
         }
       }
     },
-    "inside": {}
+    "inside": {
+      "4": {
+        "pos": "left",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-association-mxahxhnj.webp",
+            "srcS": "/img/uploads/photo-association-s-mxahxj5p.webp",
+            "w": 1600,
+            "h": 1067,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Streamathon 2026",
+              "en": "Streamathon 2026"
+            }
+          }
+        ],
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      }
+    }
   },
   "mission": {
     "order": [
