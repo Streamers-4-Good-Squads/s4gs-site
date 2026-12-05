@@ -16,6 +16,7 @@
       6,
       "mibd17",
       7,
+      "9xmo95",
       8,
       "6w34ve"
     ],
@@ -55,13 +56,13 @@
           "en": ""
         },
         "cap": {
-          "fr": "2026 Asia",
-          "en": "2026 Asia"
+          "fr": "",
+          "en": ""
         }
       },
       "fok3qy": {
         "layout": "gallery",
-        "size": "m",
+        "size": "l",
         "imgs": [
           {
             "src": "/img/uploads/photo-index-mx61nki5.webp",
@@ -109,13 +110,13 @@
           "en": ""
         },
         "cap": {
-          "fr": "Streamathon Home",
-          "en": "Streamathon Home"
+          "fr": "",
+          "en": ""
         }
       },
       "ikx3xy": {
         "layout": "gallery",
-        "size": "m",
+        "size": "l",
         "imgs": [
           {
             "src": "/img/uploads/photo-index-mx6253i7.webp",
@@ -163,8 +164,8 @@
           "en": ""
         },
         "cap": {
-          "fr": "Children Playing",
-          "en": "Children Playing"
+          "fr": "",
+          "en": ""
         }
       },
       "ge6xuj": {
@@ -199,7 +200,7 @@
       },
       "khxgtr": {
         "layout": "gallery",
-        "size": "m",
+        "size": "l",
         "imgs": [
           {
             "src": "/img/uploads/photo-index-mx62hxzr.webp",
@@ -247,8 +248,8 @@
           "en": ""
         },
         "cap": {
-          "fr": "Streaming photos",
-          "en": "Streaming photos"
+          "fr": "",
+          "en": ""
         }
       },
       "jg0hfs": {
@@ -283,7 +284,7 @@
       },
       "mibd17": {
         "layout": "gallery",
-        "size": "m",
+        "size": "l",
         "imgs": [
           {
             "src": "/img/uploads/photo-index-mx62wh1h.webp",
@@ -331,13 +332,13 @@
           "en": ""
         },
         "cap": {
-          "fr": "Streamers EU",
-          "en": "Streamers EU"
+          "fr": "",
+          "en": ""
         }
       },
       "7542x7": {
         "layout": "gallery",
-        "size": "m",
+        "size": "l",
         "imgs": [
           {
             "src": "/img/uploads/photo-index-mx635g34.webp",
@@ -385,8 +386,8 @@
           "en": ""
         },
         "cap": {
-          "fr": "Missions PH",
-          "en": "Missions PH"
+          "fr": "",
+          "en": ""
         }
       },
       "ehoudc": {
@@ -417,6 +418,36 @@
         "cap": {
           "fr": "Controllers game",
           "en": "Controllers game"
+        }
+      },
+      "9xmo95": {
+        "layout": "full",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-index-mxahik4z.webp",
+            "srcS": "/img/uploads/photo-index-s-mxahiln9.webp",
+            "w": 1600,
+            "h": 1140,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Streamathon Asia",
+              "en": "Streamathon Asia"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
         }
       }
     },
