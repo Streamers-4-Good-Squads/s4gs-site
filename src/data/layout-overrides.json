@@ -1571,6 +1571,7 @@
       2,
       3,
       4,
+      "tkn297",
       5,
       "e8kngr"
     ],
@@ -1605,6 +1606,36 @@
         "cap": {
           "fr": "Spidey streaming",
           "en": "Spidey streaming"
+        }
+      },
+      "tkn297": {
+        "layout": "banner",
+        "size": "m",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-events-mxafx3uz.webp",
+            "srcS": "/img/uploads/photo-events-s-mxafx5sj.webp",
+            "w": 1600,
+            "h": 1067,
+            "fx": 48,
+            "fy": 40,
+            "alt": {
+              "fr": "Kiku streaming",
+              "en": "Kiku streaming"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "Kiku streaming",
+          "en": "Kiku streaming"
         }
       }
     },
