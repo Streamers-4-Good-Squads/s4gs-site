@@ -1566,10 +1566,48 @@
     }
   },
   "events": {
-    "order": [],
+    "order": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      "e8kngr"
+    ],
     "hide": [],
     "size": {},
-    "photos": {},
+    "photos": {
+      "e8kngr": {
+        "layout": "banner",
+        "size": "m",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-events-mxafum1e.webp",
+            "srcS": "/img/uploads/photo-events-s-mxafunv1.webp",
+            "w": 1600,
+            "h": 1067,
+            "fx": 52,
+            "fy": 39,
+            "alt": {
+              "fr": "Spidey streaming",
+              "en": "Spidey streaming"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "Spidey streaming",
+          "en": "Spidey streaming"
+        }
+      }
+    },
     "inside": {
       "3": {
         "pos": "right",
