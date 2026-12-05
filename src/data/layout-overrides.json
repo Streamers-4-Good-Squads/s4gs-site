@@ -1457,7 +1457,7 @@
     "photos": {
       "8nd4k4": {
         "layout": "gallery",
-        "size": "m",
+        "size": "l",
         "imgs": [
           {
             "src": "/img/uploads/photo-contact-mx7nesu6.webp",
@@ -1505,13 +1505,13 @@
           "en": ""
         },
         "cap": {
-          "fr": "Streamathon EU",
-          "en": "Streamathon EU"
+          "fr": "",
+          "en": ""
         }
       },
       "jmjqai": {
         "layout": "gallery",
-        "size": "m",
+        "size": "l",
         "imgs": [
           {
             "src": "/img/uploads/photo-contact-mx7neggz.webp",
@@ -1559,8 +1559,8 @@
           "en": ""
         },
         "cap": {
-          "fr": "Streamers enjoying play",
-          "en": "Streamers enjoying play"
+          "fr": "",
+          "en": ""
         }
       }
     },
