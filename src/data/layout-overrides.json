@@ -1694,5 +1694,210 @@
         }
       }
     }
+  },
+  "mobile-cup": {
+    "order": [
+      1,
+      "h9ccvx",
+      2,
+      "qg4tqa",
+      3,
+      4,
+      "be6423",
+      5,
+      6,
+      "scm1hu",
+      7,
+      8,
+      "x4j5nn",
+      9,
+      "8dpb5u",
+      10
+    ],
+    "hide": [],
+    "size": {},
+    "photos": {
+      "qg4tqa": {
+        "layout": "banner",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-mobile-cup-mxagtn5s.webp",
+            "srcS": "/img/uploads/photo-mobile-cup-s-mxagtpkz.webp",
+            "w": 1600,
+            "h": 1067,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Colorful consoles",
+              "en": "Colorful consoles"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "Consoles in color",
+          "en": "Consoles in color"
+        }
+      },
+      "be6423": {
+        "layout": "banner",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-mobile-cup-mxagtqys.webp",
+            "srcS": "/img/uploads/photo-mobile-cup-s-mxagtsfl.webp",
+            "w": 1600,
+            "h": 1067,
+            "fx": 56,
+            "fy": 66,
+            "alt": {
+              "fr": "Miku cosplay",
+              "en": "Miku cosplay"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "Streamathon livestream",
+          "en": "Streamathon livestream"
+        }
+      },
+      "scm1hu": {
+        "layout": "banner",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-mobile-cup-mxagtu5n.webp",
+            "srcS": "/img/uploads/photo-mobile-cup-s-mxagtw68.webp",
+            "w": 1600,
+            "h": 1067,
+            "fx": 60,
+            "fy": 81,
+            "alt": {
+              "fr": "Child playing",
+              "en": "Child playing"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "Streamathon Asia",
+          "en": "Streamathon Asia"
+        }
+      },
+      "h9ccvx": {
+        "layout": "banner",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-mobile-cup-mxagtjpf.webp",
+            "srcS": "/img/uploads/photo-mobile-cup-s-mxagtlj3.webp",
+            "w": 1600,
+            "h": 2400,
+            "fx": 51,
+            "fy": 45,
+            "alt": {
+              "fr": "Streamathon Eu",
+              "en": "Streamathon EU"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "8dpb5u": {
+        "layout": "banner",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-mobile-cup-mxagu10t.webp",
+            "srcS": "/img/uploads/photo-mobile-cup-s-mxagu2tu.webp",
+            "w": 1600,
+            "h": 1066,
+            "fx": 52,
+            "fy": 40,
+            "alt": {
+              "fr": "Lorax streaming",
+              "en": "Lorax streaming"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "Streaming Asia",
+          "en": "Streaming Asia"
+        }
+      },
+      "x4j5nn": {
+        "layout": "banner",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-mobile-cup-mxagtxp3.webp",
+            "srcS": "/img/uploads/photo-mobile-cup-s-mxagtzji.webp",
+            "w": 1600,
+            "h": 1066,
+            "fx": 53,
+            "fy": 58,
+            "alt": {
+              "fr": "Eric in PH",
+              "en": "Eric in PH"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "Eric in PH",
+          "en": "Eric in PH"
+        }
+      }
+    },
+    "inside": {}
   }
 }
