@@ -1568,6 +1568,7 @@
   "events": {
     "order": [
       1,
+      "fflt81",
       2,
       3,
       4,
@@ -1636,6 +1637,36 @@
         "cap": {
           "fr": "Kiku streaming",
           "en": "Kiku streaming"
+        }
+      },
+      "fflt81": {
+        "layout": "banner",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-events-mxagbww1.webp",
+            "srcS": "/img/uploads/photo-events-s-mxagbyez.webp",
+            "w": 1600,
+            "h": 1067,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Streamathon EU",
+              "en": "Streamathon EU"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "Streamathon EU",
+          "en": "Streamathon EU"
         }
       }
     },
