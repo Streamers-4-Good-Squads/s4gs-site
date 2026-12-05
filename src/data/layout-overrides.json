@@ -1533,5 +1533,35 @@
         }
       }
     }
+  },
+  "events": {
+    "order": [],
+    "hide": [],
+    "size": {},
+    "photos": {},
+    "inside": {
+      "3": {
+        "pos": "right",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-events-mxaf5yxv.webp",
+            "srcS": "/img/uploads/photo-events-s-mxaf6137.webp",
+            "w": 1600,
+            "h": 1067,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "KOG streaming",
+              "en": "KOG streaming"
+            }
+          }
+        ],
+        "cap": {
+          "fr": "Karl streaming",
+          "en": "Karl streaming"
+        }
+      }
+    }
   }
 }
