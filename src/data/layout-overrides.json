@@ -7,6 +7,7 @@
       "ge6xuj",
       3,
       "ikx3xy",
+      "ehoudc",
       "7542x7",
       4,
       "khxgtr",
@@ -40,8 +41,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "2026",
-              "en": "2026"
+              "fr": "2026 Event",
+              "en": "2026 Event"
             }
           }
         ],
@@ -54,8 +55,8 @@
           "en": ""
         },
         "cap": {
-          "fr": "",
-          "en": ""
+          "fr": "2026 Asia",
+          "en": "2026 Asia"
         }
       },
       "fok3qy": {
@@ -70,8 +71,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "1",
-              "en": "1"
+              "fr": "Streamer 1",
+              "en": "Streamer 1"
             }
           },
           {
@@ -82,8 +83,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "2",
-              "en": "2"
+              "fr": "Streamer 2",
+              "en": "Streamer 2"
             }
           },
           {
@@ -94,8 +95,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "3",
-              "en": "3"
+              "fr": "Streamer 3",
+              "en": "Streamer 3"
             }
           }
         ],
@@ -108,8 +109,8 @@
           "en": ""
         },
         "cap": {
-          "fr": "",
-          "en": ""
+          "fr": "Streamathon Home",
+          "en": "Streamathon Home"
         }
       },
       "ikx3xy": {
@@ -124,8 +125,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "1",
-              "en": "1"
+              "fr": "Children Playing",
+              "en": "Children Playing"
             }
           },
           {
@@ -136,8 +137,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "2",
-              "en": "2"
+              "fr": "Children Playing",
+              "en": "Children Playing"
             }
           },
           {
@@ -148,8 +149,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "3",
-              "en": "3"
+              "fr": "Children Playing",
+              "en": "Children Playing"
             }
           }
         ],
@@ -162,8 +163,8 @@
           "en": ""
         },
         "cap": {
-          "fr": "",
-          "en": ""
+          "fr": "Children Playing",
+          "en": "Children Playing"
         }
       },
       "ge6xuj": {
@@ -178,8 +179,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "Cool",
-              "en": "Cool"
+              "fr": "Cool Shot",
+              "en": "Cool Shot"
             }
           }
         ],
@@ -192,8 +193,8 @@
           "en": ""
         },
         "cap": {
-          "fr": "",
-          "en": ""
+          "fr": "Cool Shot",
+          "en": "Cool Shot"
         }
       },
       "khxgtr": {
@@ -208,8 +209,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "1",
-              "en": "1"
+              "fr": "Merci all",
+              "en": "Merci all"
             }
           },
           {
@@ -220,8 +221,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "2",
-              "en": "2"
+              "fr": "Ashley Cloud",
+              "en": "Ashley Cloud"
             }
           },
           {
@@ -232,8 +233,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "3",
-              "en": "3"
+              "fr": "Streamer smiling",
+              "en": "Streamer smiling"
             }
           }
         ],
@@ -246,8 +247,8 @@
           "en": ""
         },
         "cap": {
-          "fr": "",
-          "en": ""
+          "fr": "Streaming photos",
+          "en": "Streaming photos"
         }
       },
       "jg0hfs": {
@@ -262,8 +263,8 @@
             "fx": 45,
             "fy": 61,
             "alt": {
-              "fr": "Cool",
-              "en": "Cool"
+              "fr": "Cool Console",
+              "en": "Cool Console"
             }
           }
         ],
@@ -276,8 +277,8 @@
           "en": ""
         },
         "cap": {
-          "fr": "",
-          "en": ""
+          "fr": "Cool Console",
+          "en": "Cool Console"
         }
       },
       "mibd17": {
@@ -292,8 +293,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "1",
-              "en": "1"
+              "fr": "Streamer EU",
+              "en": "Streamer EU"
             }
           },
           {
@@ -304,8 +305,8 @@
             "fx": 56,
             "fy": 92,
             "alt": {
-              "fr": "2",
-              "en": "2"
+              "fr": "Streamers EU",
+              "en": "Streamers EU"
             }
           },
           {
@@ -316,8 +317,8 @@
             "fx": 45,
             "fy": 33,
             "alt": {
-              "fr": "3",
-              "en": "3"
+              "fr": "Streamers EU",
+              "en": "Streamers EU"
             }
           }
         ],
@@ -330,8 +331,8 @@
           "en": ""
         },
         "cap": {
-          "fr": "",
-          "en": ""
+          "fr": "Streamers EU",
+          "en": "Streamers EU"
         }
       },
       "7542x7": {
@@ -346,8 +347,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "1",
-              "en": "1"
+              "fr": "Mission Bags",
+              "en": "Mission Bags"
             }
           },
           {
@@ -358,8 +359,8 @@
             "fx": 50,
             "fy": 43,
             "alt": {
-              "fr": "2",
-              "en": "2"
+              "fr": "Mission Kids",
+              "en": "Mission Kids"
             }
           },
           {
@@ -370,8 +371,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "3",
-              "en": "3"
+              "fr": "Mission Meals",
+              "en": "Mission Meals"
             }
           }
         ],
@@ -384,8 +385,38 @@
           "en": ""
         },
         "cap": {
+          "fr": "Missions PH",
+          "en": "Missions PH"
+        }
+      },
+      "ehoudc": {
+        "layout": "banner",
+        "size": "m",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-index-mxafeger.webp",
+            "srcS": "/img/uploads/photo-index-s-mxafej7w.webp",
+            "w": 1600,
+            "h": 1067,
+            "fx": 54,
+            "fy": 40,
+            "alt": {
+              "fr": "Controllers game",
+              "en": "Controllers game"
+            }
+          }
+        ],
+        "title": {
           "fr": "",
           "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "Controllers game",
+          "en": "Controllers game"
         }
       }
     },
