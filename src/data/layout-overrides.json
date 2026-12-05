@@ -724,7 +724,11 @@
       "7566fx"
     ],
     "hide": [],
-    "size": {},
+    "size": {
+      "2": {
+        "sp": "tight"
+      }
+    },
     "photos": {
       "032jqg": {
         "layout": "gallery",
@@ -738,8 +742,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "1",
-              "en": "1"
+              "fr": "Meals giving",
+              "en": "Meals giving"
             }
           },
           {
@@ -750,8 +754,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "2",
-              "en": "2"
+              "fr": "Ashley Cloud",
+              "en": "Ashley Cloud"
             }
           },
           {
@@ -762,8 +766,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "3",
-              "en": "3"
+              "fr": "Fresh Meals",
+              "en": "Fresh Meals"
             }
           }
         ],
@@ -792,8 +796,8 @@
             "fx": 52,
             "fy": 65,
             "alt": {
-              "fr": "1",
-              "en": "1"
+              "fr": "No trespass",
+              "en": "No trespass"
             }
           }
         ],
@@ -812,18 +816,18 @@
       },
       "7566fx": {
         "layout": "banner",
-        "size": "m",
+        "size": "l",
         "imgs": [
           {
-            "src": "/img/uploads/photo-mission-mx7gyazc.webp",
-            "srcS": "/img/uploads/photo-mission-s-mx7gydvz.webp",
-            "w": 1920,
-            "h": 1080,
-            "fx": 53,
-            "fy": 55,
+            "src": "/img/uploads/photo-mission-mxai2o7o.webp",
+            "srcS": "/img/uploads/photo-mission-s-mxai2qcc.webp",
+            "w": 1600,
+            "h": 900,
+            "fx": 50,
+            "fy": 50,
             "alt": {
-              "fr": "1",
-              "en": "1"
+              "fr": "Kawit house",
+              "en": "Kawit house"
             }
           }
         ],
@@ -842,6 +846,28 @@
       }
     },
     "inside": {
+      "2": {
+        "pos": "right",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-mission-mxai2kba.webp",
+            "srcS": "/img/uploads/photo-mission-s-mxai2m7k.webp",
+            "w": 1280,
+            "h": 960,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Eric and kids",
+              "en": "Eric and kids"
+            }
+          }
+        ],
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
       "3": {
         "pos": "left",
         "size": "l",
@@ -854,8 +880,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "1",
-              "en": "1"
+              "fr": "Streamer EU",
+              "en": "Streamer EU"
             }
           }
         ],
@@ -876,8 +902,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "1",
-              "en": "1"
+              "fr": "Child Hope",
+              "en": "Child Hope"
             }
           }
         ],
