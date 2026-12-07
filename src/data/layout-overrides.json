@@ -922,6 +922,11 @@
       "s8wol8",
       3,
       "rctggf",
+      "iofrxf",
+      "ectsux",
+      "kc11zm",
+      "jbe78k",
+      "l1t6ex",
       4,
       "1ldeg3",
       "vrpvkm",
@@ -1251,6 +1256,276 @@
         },
         "cap": {
           "fr": "Resident Partners",
+          "en": ""
+        }
+      },
+      "iofrxf": {
+        "layout": "gallery",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-partners-mxd0qrax.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxd0qt4r.webp",
+            "w": 1600,
+            "h": 1135,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Manila MeetUps",
+              "en": "Manila MeetUps"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-partners-mxd0quxh.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxd0qwjj.webp",
+            "w": 1600,
+            "h": 1135,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "The Komu TV",
+              "en": "The Komu TV"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-partners-mxd0qxod.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxd0qyuv.webp",
+            "w": 1600,
+            "h": 1135,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Maxbeat Philippines",
+              "en": "Maxbeat Philippines"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "ectsux": {
+        "layout": "gallery",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-partners-mxd0r01d.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxd0r1fu.webp",
+            "w": 1264,
+            "h": 848,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Indie Games Group PH",
+              "en": "Indie Games Group PH"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-partners-mxd0r2y6.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxd0r4kg.webp",
+            "w": 1600,
+            "h": 1135,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Red Cloud Interactive",
+              "en": "Red Cloud Interactive"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-partners-mxd0r65d.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxd0r7tb.webp",
+            "w": 1600,
+            "h": 1135,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Tito Steef's",
+              "en": "Tito Steef's"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "kc11zm": {
+        "layout": "gallery",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-partners-mxd0raex.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxd0rbw6.webp",
+            "w": 1600,
+            "h": 1135,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "The Union Cosplay",
+              "en": "The Union Cosplay"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-partners-mxd0rkwu.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxd0rmf7.webp",
+            "w": 1264,
+            "h": 848,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Just Dance Philippines",
+              "en": "Just Dance Philippines"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-partners-mxd0ro16.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxd0rph5.webp",
+            "w": 1600,
+            "h": 1135,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Exosphere Group",
+              "en": "Exosphere Group"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "jbe78k": {
+        "layout": "gallery",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-partners-mxd0rqms.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxd0rsbk.webp",
+            "w": 1131,
+            "h": 758,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "MX Gaming Grounds",
+              "en": "MX Gaming Grounds"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-partners-mxd0rty9.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxd0rv6z.webp",
+            "w": 1600,
+            "h": 1135,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Ani-One Philippines",
+              "en": "Ani-One Philippines"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-partners-mxd0rwdq.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxd0rxxf.webp",
+            "w": 1264,
+            "h": 848,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Day Night Explorers",
+              "en": "Day Night Explorers"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "l1t6ex": {
+        "layout": "gallery",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-partners-mxd0rz39.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxd0s0ey.webp",
+            "w": 1264,
+            "h": 848,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Arterion Philippines",
+              "en": "Arterion Philippines"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-partners-mxd0s1np.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxd0s2ya.webp",
+            "w": 1600,
+            "h": 1135,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Video Games Federation",
+              "en": "Video Games Federation"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-partners-mxd0s61k.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxd0s7l3.webp",
+            "w": 1600,
+            "h": 1135,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Checkpoint Lobby",
+              "en": "Checkpoint Lobby"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
           "en": ""
         }
       }
