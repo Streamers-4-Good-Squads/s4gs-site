@@ -29,5 +29,6 @@ export const PARTNERS: Record<string, PartnerInfo> = {
   "ChildHope Philippines": { logo: "/img/partners/childhope-philippines.webp" },
   "Aid for Youth Philippines": { logo: "/img/partners/aid-for-youth-philippines.webp" },
   "ECPAT Philippines": { logo: "/img/partners/ecpat-philippines.webp" },
+  "GDAP": { logo: "/img/partners/gdap.webp", url: "https://www.gdap.org.ph/" },
 };
 export const partner = (name: string): PartnerInfo => PARTNERS[name] || {};
