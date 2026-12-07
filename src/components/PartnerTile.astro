@@ -10,7 +10,7 @@ const Tag = link ? 'a' : 'div';
 const newTab = lang === 'fr' ? ' (nouvel onglet)' : ' (new tab)';
 ---
 {p.logo
-  ? <Tag class={'pn pl' + (p.fit ? ' cv' : '')} style={p.bg ? `background:${p.bg}` : undefined} href={link} target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined} aria-label={link ? name + (ext ? newTab : '') : undefined}>
+  ? <Tag class="pn pl" href={link} target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined} aria-label={link ? name + (ext ? newTab : '') : undefined}>
       <img src={p.logo} alt={link ? '' : name} loading="lazy" decoding="async" />
       <span class="pnm" aria-hidden="true">{name}</span>
     </Tag>
