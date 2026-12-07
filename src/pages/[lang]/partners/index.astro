@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
+import PartnerTile from '../../../components/PartnerTile.astro';
 import DonateBlock from '../../../components/DonateBlock.astro';
 import { READY_CODES } from '../../../i18n/locales';
 import { assocPage, cupPage } from '../../../i18n/pages';
@@ -27,7 +28,7 @@ if (evs.length) blocks.splice(hum < 0 ? blocks.length : hum, 0, { kind: 'events'
   <PageHead lang={lang} head={p.head} crumb={t.nav.partners} sample={on ? '' : p.sample} />
   {blocks.map((b, i) => <section class={i % 2 === 0 ? 'alt' : ''}><div class="wrap">
     {b.kind === 'group'
-      ? <><h2>{b.g.h2}</h2><div class="logos">{b.g.names.map((n) => (orgId(n) ? <a href={path(lang, 'mission') + '#' + orgId(n)}>{n}</a> : <div class="pn">{n}</div>))}</div></>
+      ? <><h2>{b.g.h2}</h2><div class="logos">{b.g.names.map((n) => <PartnerTile name={n} lang={lang} href={orgId(n) ? path(lang, 'mission') + '#' + orgId(n) : undefined} />)}</div></>
       : <><h2>{p.events.h2}</h2><p>{p.events.text}</p><ul class="list">{evs.map((e) => <li><a href={path(lang, e.slug)}>{e.title}</a> : {e.names.join(', ')}</li>)}</ul></>}
   </div></section>)}
   <section><div class="wrap"><div class="box"><h2>{p.join.h2}</h2><p>{p.join.text}</p><a class="btn" href={path(lang, 'become-partner')}>{p.join.cta}</a></div></div></section>
