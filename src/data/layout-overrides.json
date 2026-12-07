@@ -1072,22 +1072,10 @@
         "size": "l",
         "imgs": [
           {
-            "src": "/img/uploads/photo-partners-mxal6kc6.webp",
-            "srcS": "/img/uploads/photo-partners-s-mxal6lmf.webp",
-            "w": 1024,
-            "h": 1024,
-            "fx": 50,
-            "fy": 50,
-            "alt": {
-              "fr": "Aid for Youth",
-              "en": "Aid for Youth"
-            }
-          },
-          {
-            "src": "/img/uploads/photo-partners-mxal6n15.webp",
-            "srcS": "/img/uploads/photo-partners-s-mxal6oj8.webp",
-            "w": 902,
-            "h": 902,
+            "src": "/img/uploads/photo-partners-mxd159lj.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxd15b4j.webp",
+            "w": 1600,
+            "h": 1135,
             "fx": 50,
             "fy": 50,
             "alt": {
@@ -1096,10 +1084,22 @@
             }
           },
           {
-            "src": "/img/uploads/photo-partners-mxal6pzk.webp",
-            "srcS": "/img/uploads/photo-partners-s-mxal6rhw.webp",
-            "w": 1079,
-            "h": 1079,
+            "src": "/img/uploads/photo-partners-mxd15ce6.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxd15dvr.webp",
+            "w": 1559,
+            "h": 1039,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Aid for Youth PH",
+              "en": "Aid for Youth PH"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-partners-mxd15ff6.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxd15gtf.webp",
+            "w": 1600,
+            "h": 1135,
             "fx": 50,
             "fy": 50,
             "alt": {
