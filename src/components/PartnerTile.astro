@@ -1,0 +1,17 @@
+---
+// Bloc d'un partenaire : logo incrusté (nom affiché au survol ou au focus), sinon le nom en texte.
+// Lien vers le site du partenaire dans un nouvel onglet ; href permet un lien interne (partenaires humanitaires vers Mission).
+import { partner } from '../data/partner-logos';
+const { name, href, lang } = Astro.props as { name: string; href?: string; lang: string };
+const p = partner(name);
+const ext = !href && p.url;
+const link = href || p.url;
+const Tag = link ? 'a' : 'div';
+const newTab = lang === 'fr' ? ' (nouvel onglet)' : ' (new tab)';
+---
+{p.logo
+  ? <Tag class={'pn pl' + (p.fit ? ' cv' : '')} style={p.bg ? `background:${p.bg}` : undefined} href={link} target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined} aria-label={link ? name + (ext ? newTab : '') : undefined}>
+      <img src={p.logo} alt={link ? '' : name} loading="lazy" decoding="async" />
+      <span class="pnm" aria-hidden="true">{name}</span>
+    </Tag>
+  : <Tag class="pn" href={link} target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined} aria-label={ext ? name + newTab : undefined}>{name}</Tag>}

@@ -1,14 +1,14 @@
 ---
 // Partenaires d'un événement (groupes de content.json avec le champ « event » = slug de la page), affichés sur la page de l'événement.
-// Logos : seulement ceux fournis par les partenaires (src/data/partner-logos.ts) ; sinon le nom en texte.
+// Blocs : PartnerTile (logo et site déclarés dans src/data/partner-logos.ts), partenaires avec logo en premier.
 import { assocPage } from '../i18n/pages';
-import { partnerLogo } from '../data/partner-logos';
+import { partner } from '../data/partner-logos';
+import PartnerTile from './PartnerTile.astro';
 const { lang, slug } = Astro.props as { lang: string; slug: string };
 const a = assocPage(lang);
 const groups = a.partners.groups.filter((g) => g.event === slug && g.names.length);
+const sorted = (names: string[]) => [...names.filter((n) => partner(n).logo), ...names.filter((n) => !partner(n).logo)];
 ---
 {groups.map((g) => (
-  <section class="alt"><div class="wrap"><h2>{g.h2}</h2><div class="logos ev">{[...g.names.filter((n) => partnerLogo(n)), ...g.names.filter((n) => !partnerLogo(n))].map((n) => (partnerLogo(n)
-    ? <div class="pl"><img src={partnerLogo(n)} alt={n} title={n} loading="lazy" decoding="async" width="480" height="300" /></div>
-    : <div class="pn">{n}</div>))}</div></div></section>
+  <section class="alt"><div class="wrap"><h2>{g.h2}</h2><div class="logos">{sorted(g.names).map((n) => <PartnerTile name={n} lang={lang} />)}</div></div></section>
 ))}
