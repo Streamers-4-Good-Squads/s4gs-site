@@ -136,13 +136,21 @@
     },
     {
       "h2": {
-        "fr": "Partenaires résidents",
+        "fr": "Partenaires annuels",
         "en": "Resident Partners"
       },
       "names": [
         "BFBC",
         "Namur Capitale",
-        "La French Tech Manila"
+        "La French Tech Manila",
+        "The Komu TV",
+        "Manila MeetUps",
+        "Maxbeat Philippines",
+        "Red Cloud Interactive",
+        "Ani-One Philippines",
+        "Day Night Explorers",
+        "Video Games Federation Belgium",
+        "Checkpoint Lobby"
       ]
     },
     {
@@ -173,21 +181,13 @@
         "Pixiels",
         "CIIT College",
         "Top Gaming",
-        "Manila MeetUps",
-        "The Komu TV",
-        "Maxbeat Philippines",
         "Indie Games Group PH",
-        "Red Cloud Interactive",
         "Tito Steef's",
         "The Union Cosplay",
         "Just Dance Philippines",
         "Exosphere Group",
         "MX Gaming Grounds",
-        "Ani-One Philippines",
-        "Day Night Explorers",
-        "Arterion Philippines",
-        "Video Games Federation Belgium",
-        "Checkpoint Lobby"
+        "Arterion Philippines"
       ]
     },
     {
