@@ -919,6 +919,7 @@
       1,
       2,
       "6baznk",
+      "s8wol8",
       3,
       "rctggf",
       4,
@@ -1196,6 +1197,60 @@
         },
         "cap": {
           "fr": "",
+          "en": ""
+        }
+      },
+      "s8wol8": {
+        "layout": "gallery",
+        "size": "m",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-partners-mxczwe5f.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxczwgb4.webp",
+            "w": 1600,
+            "h": 1135,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "BFBC Org",
+              "en": "BFBC Org"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-partners-mxczwhva.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxczwjau.webp",
+            "w": 1600,
+            "h": 1135,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Namur Capitale",
+              "en": "Namur Capitale"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-partners-mxczwl3s.webp",
+            "srcS": "/img/uploads/photo-partners-s-mxczwmqj.webp",
+            "w": 1600,
+            "h": 1135,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "French Tech",
+              "en": "French Tech"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "Resident Partners",
           "en": ""
         }
       }
