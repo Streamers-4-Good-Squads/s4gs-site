@@ -330,6 +330,10 @@ a.card:hover::before{opacity:1}
 .site .logos a,.site .logos .pn{min-height:72px;padding:10px 14px;border-radius:14px;border:2px solid var(--edge);display:grid;place-items:center;text-align:center;background:var(--card);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .site .logos a:hover{transform:translateY(-5px) rotate(-1deg);background:var(--tint)}
 .site .logos{grid-template-columns:repeat(auto-fill,minmax(min(calc(50% - 7px),220px),1fr))}
+/* Logo de partenaire (vignette 16:10, fond du logo conservé, pas de survol : pas un lien) */
+.site .logos .pl{height:auto;aspect-ratio:16/10;padding:0;overflow:hidden;border:2px solid var(--edge);border-radius:14px;background:#fff;display:block}
+.site .logos.ev .pn{aspect-ratio:16/10;height:auto}
+.site .logos .pl img{width:100%;height:100%;object-fit:cover;display:block}
 /* Cartes empilées de l'accueil.
    1. Marge sous chaque carte réduite de son décalage d'empilement (24 px par carte) : les trois cartes se décrochent ensemble.
    2. Petit espace réservé après la dernière carte (la marge d'un dernier enfant déborde du bloc) : elle finit de recouvrir la précédente.
