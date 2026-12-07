@@ -136,6 +136,17 @@
     },
     {
       "h2": {
+        "fr": "Partenaires résidents",
+        "en": "Resident Partners"
+      },
+      "names": [
+        "BFBC",
+        "Namur Capitale",
+        "La French Tech Manila"
+      ]
+    },
+    {
+      "h2": {
         "fr": "Partenaires de la saison 2027",
         "en": "2027 Season Partners"
       },
@@ -162,13 +173,21 @@
         "Pixiels",
         "CIIT College",
         "Top Gaming",
+        "Manila MeetUps",
+        "The Komu TV",
+        "Maxbeat Philippines",
         "Indie Games Group PH",
         "Red Cloud Interactive",
         "Tito Steef's",
-        "Manila MeetUps",
+        "The Union Cosplay",
         "Just Dance Philippines",
-        "Maxbeat Philippines",
-        "La French Tech Manila"
+        "Exosphere Group",
+        "MX Gaming Grounds",
+        "Ani-One Philippines",
+        "Day Night Explorers",
+        "Arterion Philippines",
+        "Video Games Federation Belgium",
+        "Checkpoint Lobby"
       ]
     },
     {
