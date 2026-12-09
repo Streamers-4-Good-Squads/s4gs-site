@@ -1122,8 +1122,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "1",
-              "en": "1"
+              "fr": "Arterion Philippines",
+              "en": "Arterion Philippines"
             }
           },
           {
@@ -1134,8 +1134,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "2",
-              "en": "2"
+              "fr": "Thumbs Up",
+              "en": "Thumbs Up"
             }
           },
           {
@@ -1146,8 +1146,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "3",
-              "en": "3"
+              "fr": "Wishlist SepakU",
+              "en": "Wishlist SepakU"
             }
           }
         ],
@@ -1168,18 +1168,18 @@
     "inside": {
       "3": {
         "pos": "right",
-        "size": "s",
+        "size": "l",
         "imgs": [
           {
-            "src": "/img/uploads/photo-become-partner-mx7lgf70.webp",
-            "srcS": "/img/uploads/photo-become-partner-s-mx7lghjx.webp",
-            "w": 1920,
-            "h": 2560,
+            "src": "/img/uploads/photo-become-partner-mxg04eo0.webp",
+            "srcS": "/img/uploads/photo-become-partner-s-mxg04gri.webp",
+            "w": 1600,
+            "h": 2133,
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "3",
-              "en": "3"
+              "fr": "Stream E",
+              "en": "Stream E"
             }
           }
         ],
