@@ -1352,7 +1352,8 @@
       3,
       "t7bz4m",
       4,
-      "3het5g"
+      "3het5g",
+      "wq8yv9"
     ],
     "hide": [],
     "size": {
@@ -1373,8 +1374,8 @@
             "fx": 64,
             "fy": 70,
             "alt": {
-              "fr": "2",
-              "en": "2"
+              "fr": "Kwit Cavite",
+              "en": "Kawit Cavite"
             }
           }
         ],
@@ -1403,8 +1404,8 @@
             "fx": 55,
             "fy": 67,
             "alt": {
-              "fr": "2",
-              "en": "2"
+              "fr": "Payatas QC",
+              "en": "Payatas QC"
             }
           }
         ],
@@ -1433,8 +1434,8 @@
             "fx": 56,
             "fy": 56,
             "alt": {
-              "fr": "2",
-              "en": "2"
+              "fr": "Stream EU",
+              "en": "Stream EU"
             }
           }
         ],
@@ -1463,8 +1464,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "1",
-              "en": "1"
+              "fr": "Streamers EU Today",
+              "en": "Streamers EU Today"
             }
           },
           {
@@ -1475,8 +1476,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "2",
-              "en": "2"
+              "fr": "Stream Asia Today",
+              "en": "Stream Asia Today"
             }
           },
           {
@@ -1487,8 +1488,38 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "3",
-              "en": "3"
+              "fr": "Stream EU Today",
+              "en": "Stream EU Today"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "wq8yv9": {
+        "layout": "full",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-donate-mxg0dnqw.webp",
+            "srcS": "/img/uploads/photo-donate-s-mxg0dpg9.webp",
+            "w": 1600,
+            "h": 1135,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Scan to Donate",
+              "en": "Scan to Donate"
             }
           }
         ],
@@ -1519,8 +1550,8 @@
             "fx": 50,
             "fy": 50,
             "alt": {
-              "fr": "1",
-              "en": "1"
+              "fr": "Meal Donations",
+              "en": "Meal Donations"
             }
           }
         ],
