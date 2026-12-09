@@ -2552,5 +2552,47 @@
       }
     },
     "inside": {}
+  },
+  "news": {
+    "order": [
+      1,
+      2,
+      "9ysysf"
+    ],
+    "hide": [],
+    "size": {},
+    "photos": {
+      "9ysysf": {
+        "layout": "banner",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-news-mxg18f4a.webp",
+            "srcS": "/img/uploads/photo-news-s-mxg18hat.webp",
+            "w": 1600,
+            "h": 1067,
+            "fx": 55,
+            "fy": 31,
+            "alt": {
+              "fr": "Streamathon Asia",
+              "en": "Streamathon Asia"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      }
+    },
+    "inside": {}
   }
 }
