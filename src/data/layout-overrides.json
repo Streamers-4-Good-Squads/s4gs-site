@@ -2212,5 +2212,190 @@
       }
     },
     "inside": {}
+  },
+  "streamathon": {
+    "order": [
+      1,
+      "w3mdqc",
+      2,
+      "c2nag0",
+      3,
+      "87tf3v",
+      4,
+      "8hzz02"
+    ],
+    "hide": [],
+    "size": {},
+    "photos": {
+      "w3mdqc": {
+        "layout": "banner",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-streamathon-mxg0mcuh.webp",
+            "srcS": "/img/uploads/photo-streamathon-s-mxg0meu9.webp",
+            "w": 1600,
+            "h": 1066,
+            "fx": 57,
+            "fy": 92,
+            "alt": {
+              "fr": "Toni Streaming",
+              "en": "Toni Streaming"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "c2nag0": {
+        "layout": "banner",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-streamathon-mxg0mgsm.webp",
+            "srcS": "/img/uploads/photo-streamathon-s-mxg0mizx.webp",
+            "w": 1600,
+            "h": 1067,
+            "fx": 49,
+            "fy": 38,
+            "alt": {
+              "fr": "Streamathon EU",
+              "en": "Streamathon EU"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "87tf3v": {
+        "layout": "gallery",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-streamathon-mxg0mkkc.webp",
+            "srcS": "/img/uploads/photo-streamathon-s-mxg0mmht.webp",
+            "w": 1600,
+            "h": 1067,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Streamathon Europe",
+              "en": "Streamathon Europe"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-streamathon-mxg0mo7s.webp",
+            "srcS": "/img/uploads/photo-streamathon-s-mxg0mpul.webp",
+            "w": 1600,
+            "h": 1067,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Streamathon Europe",
+              "en": "Streamathon Europe"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-streamathon-mxg0mres.webp",
+            "srcS": "/img/uploads/photo-streamathon-s-mxg0mt9w.webp",
+            "w": 1600,
+            "h": 1067,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Streamathon Europe",
+              "en": "Streamathon Europe"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "8hzz02": {
+        "layout": "gallery",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-streamathon-mxg0mv6h.webp",
+            "srcS": "/img/uploads/photo-streamathon-s-mxg0mwoj.webp",
+            "w": 1600,
+            "h": 1066,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Streamathon Asia",
+              "en": "Streamathon Asia"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-streamathon-mxg0myeo.webp",
+            "srcS": "/img/uploads/photo-streamathon-s-mxg0n02s.webp",
+            "w": 1600,
+            "h": 1066,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Streamathon Asia",
+              "en": "Streamathon Asia"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-streamathon-mxg0n1w8.webp",
+            "srcS": "/img/uploads/photo-streamathon-s-mxg0n3m2.webp",
+            "w": 1600,
+            "h": 1066,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Streamathon Asia",
+              "en": "Streamathon Asia"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      }
+    },
+    "inside": {}
   }
 }
