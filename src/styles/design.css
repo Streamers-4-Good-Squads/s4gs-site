@@ -236,6 +236,7 @@ a.card:hover::before{opacity:1}
 .stick{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;top:10px;padding:10px clamp(10px,3cqi,36px) 0}
 .stick nav.top{border:2px solid color-mix(in srgb,var(--edge) 50%,transparent);border-radius:999px;background:color-mix(in srgb,var(--bg) 74%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 12px 32px rgba(0,0,0,.14);padding:10px 14px 10px 20px;max-width:1260px;margin-inline:auto}
 .stick .prog{display:none}
+.stick{pointer-events:none}.stick>*{pointer-events:auto}
 .stick.sm nav.top{padding-block:5px}
 .stick nav.top:has(.links.open){border-radius:28px}
 @container (max-width:860px){.stick nav.top{border-radius:30px}}
