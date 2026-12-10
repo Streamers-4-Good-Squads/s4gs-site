@@ -69,7 +69,7 @@ const p = (l: string) => `${SITE.url}/${l}/${slug ? slug + '/' : ''}`;
       var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
       var st=document.querySelector('[data-stick]'),cards=[].slice.call(document.querySelectorAll('.sc')),tick=false;
       function upd(){tick=false;var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
-        if(st){st.classList.toggle('sm',y>90);st.style.setProperty('--p',h>0?Math.min(1,y/h):0)}
+        if(st){/* hystérésis : la barre réduite fait remonter la page, un seuil unique la faisait clignoter */var sm=st.classList.contains('sm');if(!sm&&y>90)st.classList.add('sm');else if(sm&&y<30)st.classList.remove('sm');st.style.setProperty('--p',h>0?Math.min(1,y/h):0)}
         cards.forEach(function(c,i){var nx=cards[i+1],d=0;if(nx&&!rm){var a=c.getBoundingClientRect(),b=nx.getBoundingClientRect();d=Math.min(1,Math.max(0,1-(b.top-a.top)/(a.height*.85)))}c.style.setProperty('--d',d.toFixed(3))})}
       addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();
       var hero=document.querySelector('.hero');
