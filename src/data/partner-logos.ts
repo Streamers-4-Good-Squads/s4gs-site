@@ -1,12 +1,12 @@
 // Partenaires : logo et site (nom exact tel qu'écrit dans content.json).
 // Logos : vignettes préparées par l'équipe (format paysage, environ 1,4:1), dans public/img/partners/ ; le logo remplit le bloc partenaire.
-// url : site du partenaire, ouvert dans un nouvel onglet ; sans url, le bloc n'est pas un lien.
+// url : site du partenaire (à défaut, sa page sur un réseau social), ouvert dans un nouvel onglet ; sans url, le bloc n'est pas un lien.
 export type PartnerInfo = { logo?: string; url?: string };
 export const PARTNERS: Record<string, PartnerInfo> = {
   "haca.studio": { logo: "/img/partners/haca-studio.webp", url: "https://haca.studio/" },
   "Tier One": { logo: "/img/partners/tier-one.webp", url: "https://tier.one/" },
-  "BFBC": { logo: "/img/partners/bfbc.webp" },
-  "La French Tech Manila": { logo: "/img/partners/la-french-tech-manila.webp", url: "https://lafrenchtech.com/en/community/philippines/" },
+  "BFBC": { logo: "/img/partners/bfbc.webp", url: "https://www.bfbc.org.ph/" },
+  "La French Tech Manila": { logo: "/img/partners/la-french-tech-manila.webp", url: "https://www.facebook.com/lafrenchtechmanila" },
   "Pixiels": { logo: "/img/partners/pixiels.webp", url: "https://pixiels.be/" },
   "CIIT College": { logo: "/img/partners/ciit-college.webp", url: "https://www.ciit.edu.ph/" },
   "Top Gaming": { logo: "/img/partners/top-gaming.webp", url: "https://www.topgaming.be/" },
@@ -20,10 +20,10 @@ export const PARTNERS: Record<string, PartnerInfo> = {
   "Just Dance Philippines": { logo: "/img/partners/just-dance-philippines.webp" },
   "Exosphere Group": { logo: "/img/partners/exosphere-group.webp" },
   "MX Gaming Grounds": { logo: "/img/partners/mx-gaming-grounds.webp" },
-  "Ani-One Philippines": { logo: "/img/partners/ani-one-philippines.webp" },
+  "Ani-One Philippines": { logo: "/img/partners/ani-one-philippines.webp", url: "https://www.youtube.com/@AniOnePhilippines" },
   "Day Night Explorers": { logo: "/img/partners/day-night-explorers.webp" },
   "Arterion Philippines": { logo: "/img/partners/arterion-philippines.webp" },
-  "Video Games Federation Belgium": { logo: "/img/partners/video-games-federation-belgium.webp" },
+  "Video Games Federation Belgium": { logo: "/img/partners/video-games-federation-belgium.webp", url: "https://vgfb.be/" },
   "Checkpoint Lobby": { logo: "/img/partners/checkpoint-lobby.webp" },
   "ChildHope Philippines": { logo: "/img/partners/childhope-philippines.webp" },
   "Aid for Youth Philippines": { logo: "/img/partners/aid-for-youth-philippines.webp" },

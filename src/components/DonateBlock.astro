@@ -6,7 +6,7 @@ const lang = Astro.url.pathname.split('/').filter(Boolean)[0] || 'en';
 ---
 <div class="box">
   <h2>{d.h2}</h2><p>{d.text}</p>
-  <div class="amts" aria-hidden="true"><span>5 €</span><span>10 €</span><span>20 €</span>{d.free && <span>{d.free}</span>}</div>
+  <div class="amts">{[5, 10, 20].map((v) => <a href={`/${lang}/donate/?amount=${v}#donner`}>{v} €</a>)}{d.free && <a href={`/${lang}/donate/#donner`}>{d.free}</a>}</div>
   <a class="btn y" href={`/${lang}/donate/`}>{d.cta}</a>
   {d.use && <p class="small">{d.use}</p>}
 </div>

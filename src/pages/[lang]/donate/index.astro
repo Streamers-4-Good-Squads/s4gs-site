@@ -45,9 +45,12 @@ const t = ui(lang); const p = extraPage(lang).donate;
       var q = new URLSearchParams(location.search); i.value = (q.get('joueur') || q.get('player') || '').slice(0, 40);
       var links = [].slice.call(document.querySelectorAll('a[href*="buy.stripe.com"]'));
       links.forEach(function (a) { a.dataset.base = a.href; });
+      // Montant choisi sur un bouton 5, 10 ou 20 € (?amount=) : prérempli dans le paiement par carte (montant libre, modifiable)
+      var amt = parseInt(q.get('amount') || '', 10), pre = amt >= 1 && amt <= 10000 ? '__prefilled_amount=' + amt * 100 : '';
       function upd() {
         var v = i.value.trim(), ref = v ? ('MC27-' + v).replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 200) : '';
-        links.forEach(function (a) { a.href = ref ? a.dataset.base + (a.dataset.base.indexOf('?') > -1 ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(ref) : a.dataset.base; });
+        var qs = [pre, ref ? 'client_reference_id=' + encodeURIComponent(ref) : ''].filter(Boolean).join('&');
+        links.forEach(function (a) { a.href = qs ? a.dataset.base + (a.dataset.base.indexOf('?') > -1 ? '&' : '?') + qs : a.dataset.base; });
         document.getElementById('player-ok').hidden = !v; document.getElementById('player-name').textContent = v;
       }
       i.addEventListener('input', upd); upd();

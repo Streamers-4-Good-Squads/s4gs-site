@@ -6,12 +6,13 @@ import videos from '../data/videos.json';
 const { lang, slug } = Astro.props as { lang: string; slug: string };
 const list = ((videos as Record<string, { url: string; title: Record<string, string> }[]>)[slug] || []);
 const t = ui(lang).video;
+const yt = (u: string) => { const m = String(u).match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|live|embed)\/)([A-Za-z0-9_-]{11})/); return m ? `https://www.youtube.com/watch?v=${m[1]}` : ''; };
 ---
 {list.length > 0 && (
-  <section class="vids"><div class="wrap">
-    <h2>{t.h2}</h2>
+  <section class="vids"><div class="wrap sec">
+    <div class="head"><h2>{t.h2}</h2>{list.length === 1 && yt(list[0].url) && <a class="pill sec2" href={yt(list[0].url)} target="_blank" rel="noopener">{t.open}</a>}</div>
     <div class={list.length > 1 ? 'vgrid' : 'vone'}>
-      {list.map((v) => <YouTube lang={lang} url={v.url} title={v.title[lang] || v.title.en || v.title.fr} />)}
+      {list.map((v) => <YouTube lang={lang} url={v.url} title={v.title[lang] || v.title.en || v.title.fr} caption={list.length > 1} />)}
     </div>
   </div></section>
 )}
