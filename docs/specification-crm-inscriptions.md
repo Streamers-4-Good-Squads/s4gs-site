@@ -62,7 +62,7 @@ La page envoie un second type de message, à une adresse distincte (`consentEndp
 - Le CRM doit vérifier que le jeton existe et n'est pas déjà utilisé, puis : `accepted` met le statut sur « Accord reçu » et envoie la confirmation ; `refused` met « Non autorisé » ; `withdrawn` retire la personne du tournoi et déclenche la suppression de ses données.
 - Relances au parent à J+3 et J+7 après l'inscription, puis 48 heures avant le premier check-in.
 
-## 6. Pré-inscriptions Streamathon 2027 (formulaire `/xx/streamathon/`)
+## 6. Inscriptions Streamathon 2027 (formulaire `/xx/streamathon/`)
 Troisième type de message, envoyé à `streamathonEndpoint` (`src/config/site.ts`), même principe : POST, texte brut contenant du JSON, réponse 200 ou 204 (le site envoie en `no-cors` et ne lit pas la réponse).
 
 ```json
@@ -71,9 +71,9 @@ Troisième type de message, envoyé à `streamathonEndpoint` (`src/config/site.t
   "submittedAt": "2027-02-01T18:00:00.000Z", "pageLang": "fr", "emailLang": "fr", "source": {},
   "nickname": "Pseudo", "email": "streamer@exemple.be", "country": "BE",
   "platforms": ["twitch"], "channel": "https://twitch.tv/pseudo",
-  "participation": "onsite", "slots": ["..."],
+  "participation": "onsite",
   "ageBracket": "18+", "parentEmail": null,
-  "answers": { "room": "calm", "gear": "all" },
+  "answers": { "room": "calm", "gear": "all", "retainer": ["accepted"] },
   "idea": "Texte libre",
   "consents": { "privacy": true, "image": true, "newsletter": false }
 }

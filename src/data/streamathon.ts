@@ -1,4 +1,4 @@
-// Formulaire de pré-inscription des streamers au Streamathon 2027.
+// Formulaire d'inscription des streamers au Streamathon 2027.
 // Tout ce qui change selon le pays se règle ici, sans toucher au formulaire.
 //
 // 1. onSite : pays où l'on peut participer sur place. Les autres pays participent en ligne,
@@ -56,6 +56,20 @@ export const STREAMATHON = {
         { value: 'part', label: { fr: 'En partie', en: 'Some of it' } },
         { value: 'none', label: { fr: 'Non, j’aurai besoin d’un poste', en: 'No, I will need a setup' } },
       ],
+    },
+    {
+      // Acompte : seulement pour l'événement sur place aux Philippines (Allan, 11 déc. 2026)
+      id: 'retainer',
+      type: 'checkbox',
+      required: true,
+      countries: ['PH'],
+      mode: 'onsite',
+      label: { fr: 'Acompte pour participer sur place aux Philippines', en: 'Deposit to take part on site in the Philippines' },
+      help: {
+        fr: 'Pour confirmer ta place sur place, un acompte de l’équivalent de 3 € est demandé, payé en pesos philippins. Ce n’est pas un don. L’équipe te communiquera le montant exact et comment le payer.',
+        en: 'To confirm your on-site spot, a deposit equivalent to €3 is required, paid in Philippine pesos. It is not a donation. The team will tell you the exact amount and how to pay.',
+      },
+      options: [{ value: 'accepted', label: { fr: 'J’accepte de payer cet acompte', en: 'I agree to pay this deposit' } }],
     },
     {
       id: 'needs',

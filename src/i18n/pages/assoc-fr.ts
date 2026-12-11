@@ -54,7 +54,7 @@ export const assocFr: AssocStrings = {
     head: { title: 'Streamers | Streamers 4 Good Squads', description: 'Les streamers, artistes, créatrices et créateurs qui font vivre S4Gs : streams solidaires, Streamathon et Mobile Cup, au profit des enfants des Philippines.', kick: 'Communauté', h1: 'Nos streamers', lead: 'Des streamers, artistes, créatrices et créateurs de plusieurs continents font vivre nos événements.' },
     sample: 'Exemple',
     follow: { h2: 'Suivez-les sur nos réseaux', text: 'Nos streamers sont présentés et relayés sur nos réseaux sociaux, avec leurs lives pendant chaque événement. Abonne-toi pour ne rien manquer.' },
-    join: { h2: 'Devenir streamer', text: 'Streame à tour de rôle pendant nos événements, sur place ou à distance. Pré-inscris-toi pour le Streamathon 2027.', cta: 'Pré-inscription des streamers', subject: 'Je souhaite devenir streamer' },
+    join: { h2: 'Devenir streamer', text: 'Streame à tour de rôle pendant nos événements, sur place ou à distance. Inscris-toi pour le Streamathon 2027.', cta: 'Inscription des streamers', subject: 'Je souhaite devenir streamer' },
     roles: ['Streamer', 'Cosplayer', 'Créateur'],
     items: [{ n: 'Pseudo 1', role: 'Streamer', region: 'Europe' }, { n: 'Pseudo 2', role: 'Cosplayer', region: 'Asie' }, { n: 'Pseudo 3', role: 'Créateur', region: 'Amériques' }, { n: 'Pseudo 4', role: 'Streamer', region: 'Europe' }],
   },

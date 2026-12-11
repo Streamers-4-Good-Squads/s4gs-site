@@ -25,7 +25,7 @@ export const SITE = {
   formEndpoint: 'https://s4gs-admin.s4gsquads.workers.dev/register',
   // Adresse qui reçoit les accords parentaux (même principe). Vide = mode test.
   consentEndpoint: 'https://s4gs-admin.s4gsquads.workers.dev/consent',
-  // Adresse qui reçoit les pré-inscriptions des streamers au Streamathon 2027. Vide = mode test.
+  // Adresse qui reçoit les inscriptions des streamers au Streamathon 2027. Vide = mode test.
   // Questions selon le pays : src/data/streamathon.ts
   streamathonEndpoint: 'https://s4gs-admin.s4gsquads.workers.dev/streamathon',
   // Ouverture des inscriptions (heure de Bruxelles)

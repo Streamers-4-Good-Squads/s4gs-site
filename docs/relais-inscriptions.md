@@ -1,6 +1,6 @@
 # Relais d'inscriptions : mise en route
 
-Les formulaires du site (inscription Mobile Cup, pré-inscription Streamathon, accord parental) envoient leurs données au Worker Cloudflare `s4gs-admin`. Le Worker les contrôle, les enregistre dans une base Cloudflare D1 et envoie les e-mails depuis la boîte partagée `inscriptions@s4gs.org`, avec « Répondre à » `contact@s4gs.org`. L'équipe consulte les inscriptions dans l'espace équipe (onglet « Inscriptions ») et les importe dans le CRM S4Gs.
+Les formulaires du site (inscription Mobile Cup, inscription Streamathon, accord parental) envoient leurs données au Worker Cloudflare `s4gs-admin`. Le Worker les contrôle, les enregistre dans une base Cloudflare D1 et envoie les e-mails depuis la boîte partagée `inscriptions@s4gs.org`, avec « Répondre à » `contact@s4gs.org`. L'équipe consulte les inscriptions dans l'espace équipe (onglet « Inscriptions ») et les importe dans le CRM S4Gs.
 
 ```
 Formulaire du site -> Worker (contrôles) -> base D1 -> e-mails (Microsoft, inscriptions@ -> réponses vers contact@)

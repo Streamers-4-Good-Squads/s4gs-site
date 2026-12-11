@@ -56,9 +56,6 @@ const test = !SITE.streamathonEndpoint;
       </div>
     ))}
 
-    <div class="opts"><span class="lab">{s.slots}</span>
-      {Object.entries(s.slot).map(([v, n]) => <label class="chk"><input type="checkbox" name="slots" value={v} /> {n}</label>)}
-    </div>
   </fieldset>
 
   <fieldset><legend>{s.h.age}</legend>
@@ -142,8 +139,6 @@ const test = !SITE.streamathonEndpoint;
       if (q.dataset.required && (!a || !a.length)) return show(E.required.replace('{q}', q.dataset.label));
       answers[q.dataset.id] = a;
     }
-    var slots = [].map.call(form.querySelectorAll('input[name=slots]:checked'), function (i) { return i.value; });
-    if (!slots.length) return show(E.slot);
     var age = checked('age');
     if (age === 'under13') return show(E.under13);
     var parent = age !== '18+' ? $('parentEmail').value.trim().toLowerCase() : null;
@@ -157,7 +152,7 @@ const test = !SITE.streamathonEndpoint;
       version: 1, type: 'streamer-registration', event: form.dataset.event, submittedAt: new Date().toISOString(),
       pageLang: L, emailLang: $('emailLang').value, source: src,
       nickname: $('nickname').value.trim(), email: email, country: c, platforms: plats, channel: $('channel').value.trim(),
-      participation: modeNow(), slots: slots, ageBracket: age, parentEmail: parent,
+      participation: modeNow(), ageBracket: age, parentEmail: parent,
       answers: answers, idea: $('idea').value.trim(),
       consents: { privacy: true, image: true, newsletter: $('newsletter').checked }
     };

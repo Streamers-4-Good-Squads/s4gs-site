@@ -54,7 +54,7 @@ export const assocEn: AssocStrings = {
     head: { title: 'Streamers | Streamers 4 Good Squads', description: 'The streamers, artists and creators who make S4Gs happen: fundraising streams, the Streamathon and the Mobile Cup, for children in the Philippines.', kick: 'Community', h1: 'Our streamers', lead: 'Streamers, artists and creators from several continents bring our events to life.' },
     sample: 'Example',
     follow: { h2: 'Follow them on our social media', text: 'Our streamers are featured and shared on our social media, with their live streams during each event. Follow us so you never miss a thing.' },
-    join: { h2: 'Become a streamer', text: 'Take turns streaming during our events, on site or remotely. Pre-register for the Streamathon 2027.', cta: 'Streamer pre-registration', subject: 'I would like to become a streamer' },
+    join: { h2: 'Become a streamer', text: 'Take turns streaming during our events, on site or remotely. Register for the Streamathon 2027.', cta: 'Streamer registration', subject: 'I would like to become a streamer' },
     roles: ['Streamer', 'Cosplayer', 'Creator'],
     items: [{ n: 'Handle 1', role: 'Streamer', region: 'Europe' }, { n: 'Handle 2', role: 'Cosplayer', region: 'Asia' }, { n: 'Handle 3', role: 'Creator', region: 'Americas' }, { n: 'Handle 4', role: 'Streamer', region: 'Europe' }],
   },
