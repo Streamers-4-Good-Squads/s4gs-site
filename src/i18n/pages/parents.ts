@@ -8,7 +8,7 @@ export interface ParentStrings {
   st: { lead: string; intro: string[]; c: { take: string; data: string; image: string; fundraising: string }; withdrawText: string; refused: string };
 }
 export const parentsFr: ParentStrings = {
-  title: 'Accord parental | S4Gs Mobile Cup 2027', h1: 'Accord parental', lead: 'Votre enfant s’est pré-inscrit à la S4Gs Mobile Cup 2027. Sans votre accord avant le check-in, il ou elle ne pourra pas jouer.',
+  title: 'Accord parental | S4Gs Mobile Cup 2027', h1: 'Accord parental', lead: 'Votre enfant s’est inscrit à la S4Gs Mobile Cup 2027. Sans votre accord avant le check-in, il ou elle ne pourra pas jouer.',
   intro: ['Streamers 4 Good Squads est une association belge (ASBL). La S4Gs Mobile Cup est un tournoi en ligne, gratuit et sans achat obligatoire, sur Clash Royale et Brawl Stars.', 'Nous recueillons les données nécessaires à l’inscription (pseudo, identifiant de jeu, pseudo Discord, e-mail, pays). Les matchs peuvent être diffusés en direct. Aucun contact privé entre un membre du staff et une personne mineure n’est autorisé.', 'Votre enfant peut participer à la collecte de dons uniquement auprès de sa famille et de ses proches. Aucun don ne donne d’avantage dans la compétition.'],
   noToken: 'Ce lien est incomplet. Ouvrez-le depuis l’e-mail que vous avez reçu.', testBanner: 'Mode test : aucune donnée n’est envoyée pour le moment.',
   name: 'Nom du parent ou du tuteur légal', relation: 'Lien avec la personne inscrite', parent: 'Parent', guardian: 'Tuteur légal', email: 'Votre adresse e-mail', emailHelp: 'Pour toute question avec la personne référente de la protection des mineurs.',
@@ -24,7 +24,7 @@ export const parentsFr: ParentStrings = {
   },
 };
 export const parentsEn: ParentStrings = {
-  title: 'Parental consent | S4Gs Mobile Cup 2027', h1: 'Parental consent', lead: 'Your child has pre-registered for the S4Gs Mobile Cup 2027. Without your consent before check-in, they will not be able to play.',
+  title: 'Parental consent | S4Gs Mobile Cup 2027', h1: 'Parental consent', lead: 'Your child has registered for the S4Gs Mobile Cup 2027. Without your consent before check-in, they will not be able to play.',
   intro: ['Streamers 4 Good Squads is a Belgian non-profit (ASBL). The S4Gs Mobile Cup is a free online tournament with no purchase required, on Clash Royale and Brawl Stars.', 'We collect the data needed for registration (nickname, game ID, Discord nickname, email, country). Matches may be streamed live. No private contact between a staff member and a minor is allowed.', 'Your child may take part in the fundraising only with family and friends. No donation gives any advantage in the competition.'],
   noToken: 'This link is incomplete. Open it from the email you received.', testBanner: 'Test mode: no data is sent for now.',
   name: 'Name of the parent or legal guardian', relation: 'Relationship to the registrant', parent: 'Parent', guardian: 'Legal guardian', email: 'Your email address', emailHelp: 'For any question with the child protection lead.',

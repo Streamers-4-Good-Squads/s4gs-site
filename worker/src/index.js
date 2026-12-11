@@ -167,7 +167,7 @@ function checkLayout(c) {
 // =====================================================================
 // RELAIS D'INSCRIPTIONS (formulaires du site -> base D1 -> e-mails)
 // Routes publiques (origine du site obligatoire, sans connexion) :
-//   POST /register     pré-inscription Mobile Cup (docs/specification-crm-inscriptions.md, sections 2 et 3)
+//   POST /register     inscription Mobile Cup (docs/specification-crm-inscriptions.md, sections 2 et 3)
 //   POST /streamathon  pré-inscription Streamathon (section 6)
 //   POST /consent      accord parental (section 5)
 //   GET  /count        nombre d'inscriptions Mobile Cup { count }
@@ -380,7 +380,8 @@ function mailPlayer(env, d, kind) {
     d.event === MC ? (fr ? 'Rejoins le Discord S4Gs pour les informations des matchs : ' : 'Join the S4Gs Discord for match information: ') + link(discord) : '',
   ], env) };
   const parts = [fr ? `Bonjour ${h(d.nickname)},` : `Hi ${h(d.nickname)},`,
-    fr ? `Ta pré-inscription à la ${ev} est bien enregistrée.` : `Your pre-registration for the ${ev} is confirmed.`, summary(d, lang)];
+    // Mobile Cup : inscription directe (Allan, 11 déc. 2026) ; Streamathon : pré-inscription tant que dates et lieux ne sont pas confirmés
+    d.event === MC ? (fr ? `Ton inscription à la ${ev} est bien enregistrée.` : `Your registration for the ${ev} is confirmed.`) : (fr ? `Ta pré-inscription à la ${ev} est bien enregistrée.` : `Your pre-registration for the ${ev} is confirmed.`), summary(d, lang)];
   if (d.event === MC) parts.push((fr ? 'Rejoins le Discord S4Gs pour recevoir les informations des matchs : ' : 'Join the S4Gs Discord to receive match information: ') + link(discord),
     fr ? 'Le lien vers la plateforme du tournoi t’est envoyé avant les qualifications.' : 'The link to the tournament platform will be sent to you before the qualifiers.');
   else parts.push(fr ? 'Date et lieu à confirmer : l’équipe te recontacte avec les détails.' : 'Date and venue to be confirmed: the team will contact you with the details.');
@@ -388,7 +389,8 @@ function mailPlayer(env, d, kind) {
   // Ukraine (décision d'Éric, 3 déc. 2026) : aucune demande de don ni compétition de collecte
   else if (d.country !== 'UA') parts.push(MISSION[lang] + ' ' + (fr ? 'Si tu le souhaites, tu peux soutenir la mission : ' : 'If you wish, you can support the mission: ') + link(`${site}/${lang}/donate/`) + (fr ? '. Un don ne donne aucun avantage dans la compétition.' : '. A donation gives no advantage in the competition.'));
   if (d.event === MC) parts.push('<small style="color:#777">' + SUPERCELL[lang] + '</small>');
-  return { subject: fr ? `Pré-inscription enregistrée : ${ev}` : `Pre-registration confirmed: ${ev}`, html: layout(lang, ev, parts, env) };
+  const what = d.event === MC ? (fr ? 'Inscription' : 'Registration') : (fr ? 'Pré-inscription' : 'Pre-registration');
+  return { subject: fr ? `${what} enregistrée : ${ev}` : `${what} confirmed: ${ev}`, html: layout(lang, ev, parts, env) };
 }
 function mailParent(env, d, token, reminder) {
   const lang = langOf(d.emailLang), fr = lang === 'fr', site = (env.SITE_URL || 'https://s4gs.org').replace(/\/$/, ''), ev = evName(d.event, lang);
