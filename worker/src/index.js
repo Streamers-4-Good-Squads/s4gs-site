@@ -168,7 +168,7 @@ function checkLayout(c) {
 // RELAIS D'INSCRIPTIONS (formulaires du site -> base D1 -> e-mails)
 // Routes publiques (origine du site obligatoire, sans connexion) :
 //   POST /register     inscription Mobile Cup (docs/specification-crm-inscriptions.md, sections 2 et 3)
-//   POST /streamathon  pré-inscription Streamathon (section 6)
+//   POST /streamathon  inscription Streamathon (section 6)
 //   POST /consent      accord parental (section 5)
 //   GET  /count        nombre d'inscriptions Mobile Cup { count }
 // Route réservée à l'équipe (connexion Microsoft @s4gs.org) :
@@ -258,8 +258,12 @@ function checkStreamathon(d) {
   if (!platforms.length) bad('Plateforme manquante');
   if (!/^https:\/\/\S{4,300}$/.test(String(d.channel || '').trim())) bad('Lien de chaîne invalide');
   if (!['onsite', 'online'].includes(d.participation)) bad('Participation invalide');
+  // Événement sur place choisi (Allan, 11 déc. 2026) : Belgique ou Philippines
+  const VENUES = { BE: 1, PH: 1 };
+  if (d.participation === 'onsite' && !VENUES[d.venue]) bad('Événement invalide');
+  const venue = d.participation === 'onsite' ? d.venue : null;
   const slots = Array.isArray(d.slots) ? d.slots.filter((s) => str(s, 1, 60)).map(clean).slice(0, 12) : [];
-  if (!slots.length) bad('Créneau manquant');
+  // Créneaux retirés du formulaire (Allan, 11 déc. 2026) : facultatifs, gardés pour les anciens envois
   const answers = {};
   if (d.answers && typeof d.answers === 'object') for (const [k, v] of Object.entries(d.answers).slice(0, 30)) {
     if (!/^[a-z0-9_-]{1,40}$/i.test(k)) continue;
@@ -271,7 +275,7 @@ function checkStreamathon(d) {
   const out = {
     version: 1, type: 'streamer-registration', event: ST, submittedAt: str(d.submittedAt, 10, 40) ? d.submittedAt : nowIso(), receivedAt: nowIso(),
     pageLang: str(d.pageLang, 2, 5) ? d.pageLang : 'en', emailLang: str(d.emailLang, 2, 5) ? d.emailLang : 'en', source: source(d.source),
-    nickname: clean(d.nickname), email, country: d.country, platforms, channel: String(d.channel).trim(), participation: d.participation, slots,
+    nickname: clean(d.nickname), email, country: d.country, platforms, channel: String(d.channel).trim(), participation: d.participation, venue, slots,
     ageBracket: d.ageBracket, parentEmail: null, answers, idea: str(d.idea, 0, 1500) ? clean(d.idea) : '',
     consents: { privacy: true, image: true, newsletter: c.newsletter === true },
   };
@@ -360,7 +364,7 @@ const SUPERCELL = { fr: 'La S4Gs Mobile Cup n’est ni organisée, ni soutenue, 
 function evName(ev, lang) { return ev === MC ? 'S4Gs Mobile Cup 2027' : (lang === 'fr' ? 'Streamathon 2027' : 'Streamathon 2027'); }
 function summary(d, lang) {
   const fr = lang === 'fr';
-  if (d.event === ST) return (fr ? 'Participation : ' : 'Participation: ') + (d.participation === 'onsite' ? (fr ? 'sur place' : 'on site') : (fr ? 'en ligne' : 'online')) + '<br>' + (fr ? 'Chaîne : ' : 'Channel: ') + h(d.channel);
+  if (d.event === ST) return (fr ? 'Participation : ' : 'Participation: ') + (d.participation === 'onsite' ? (fr ? 'sur place' : 'on site') + (d.venue === 'BE' ? (fr ? ', Belgique' : ', Belgium') : d.venue === 'PH' ? ', Philippines' : '') : (fr ? 'en ligne' : 'online')) + '<br>' + (fr ? 'Chaîne : ' : 'Channel: ') + h(d.channel);
   const G = { 'clash-royale': 'Clash Royale', 'brawl-stars': 'Brawl Stars' }, D = { open: 'Open', discovery: fr ? 'Découverte' : 'Discovery' };
   const Z = { europe: fr ? 'Europe (15 h-18 h, heure de Bruxelles)' : 'Europe (3-6 pm Brussels time)', americas: fr ? 'Amériques (18 h-21 h, heure de Bruxelles)' : 'Americas (6-9 pm Brussels time)', oceania: fr ? 'Asie-Pacifique (9 h-12 h, heure de Bruxelles)' : 'Asia-Pacific (9 am-12 pm Brussels time)' };
   const W = { q1: fr ? '16-17 janvier' : 'January 16-17', q2: fr ? '23-24 janvier' : 'January 23-24', either: fr ? 'les deux week-ends possibles' : 'either weekend' };
@@ -380,8 +384,8 @@ function mailPlayer(env, d, kind) {
     d.event === MC ? (fr ? 'Rejoins le Discord S4Gs pour les informations des matchs : ' : 'Join the S4Gs Discord for match information: ') + link(discord) : '',
   ], env) };
   const parts = [fr ? `Bonjour ${h(d.nickname)},` : `Hi ${h(d.nickname)},`,
-    // Mobile Cup : inscription directe (Allan, 11 déc. 2026) ; Streamathon : pré-inscription tant que dates et lieux ne sont pas confirmés
-    d.event === MC ? (fr ? `Ton inscription à la ${ev} est bien enregistrée.` : `Your registration for the ${ev} is confirmed.`) : (fr ? `Ta pré-inscription à la ${ev} est bien enregistrée.` : `Your pre-registration for the ${ev} is confirmed.`), summary(d, lang)];
+    // Inscription directe pour la Mobile Cup et le Streamathon (Allan, 11 déc. 2026)
+    fr ? `Ton inscription à la ${ev} est bien enregistrée.` : `Your registration for the ${ev} is confirmed.`, summary(d, lang)];
   if (d.event === MC) parts.push((fr ? 'Rejoins le Discord S4Gs pour recevoir les informations des matchs : ' : 'Join the S4Gs Discord to receive match information: ') + link(discord),
     fr ? 'Le lien vers la plateforme du tournoi t’est envoyé avant les qualifications.' : 'The link to the tournament platform will be sent to you before the qualifiers.');
   else parts.push(fr ? 'Date et lieu à confirmer : l’équipe te recontacte avec les détails.' : 'Date and venue to be confirmed: the team will contact you with the details.');
@@ -389,7 +393,7 @@ function mailPlayer(env, d, kind) {
   // Ukraine (décision d'Éric, 3 déc. 2026) : aucune demande de don ni compétition de collecte
   else if (d.country !== 'UA') parts.push(MISSION[lang] + ' ' + (fr ? 'Si tu le souhaites, tu peux soutenir la mission : ' : 'If you wish, you can support the mission: ') + link(`${site}/${lang}/donate/`) + (fr ? '. Un don ne donne aucun avantage dans la compétition.' : '. A donation gives no advantage in the competition.'));
   if (d.event === MC) parts.push('<small style="color:#777">' + SUPERCELL[lang] + '</small>');
-  const what = d.event === MC ? (fr ? 'Inscription' : 'Registration') : (fr ? 'Pré-inscription' : 'Pre-registration');
+  const what = fr ? 'Inscription' : 'Registration';
   return { subject: fr ? `${what} enregistrée : ${ev}` : `${what} confirmed: ${ev}`, html: layout(lang, ev, parts, env) };
 }
 function mailParent(env, d, token, reminder) {

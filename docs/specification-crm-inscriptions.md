@@ -62,7 +62,7 @@ La page envoie un second type de message, à une adresse distincte (`consentEndp
 - Le CRM doit vérifier que le jeton existe et n'est pas déjà utilisé, puis : `accepted` met le statut sur « Accord reçu » et envoie la confirmation ; `refused` met « Non autorisé » ; `withdrawn` retire la personne du tournoi et déclenche la suppression de ses données.
 - Relances au parent à J+3 et J+7 après l'inscription, puis 48 heures avant le premier check-in.
 
-## 6. Pré-inscriptions Streamathon 2027 (formulaire `/xx/streamathon/`)
+## 6. Inscriptions Streamathon 2027 (formulaire `/xx/streamathon/`)
 Troisième type de message, envoyé à `streamathonEndpoint` (`src/config/site.ts`), même principe : POST, texte brut contenant du JSON, réponse 200 ou 204 (le site envoie en `no-cors` et ne lit pas la réponse).
 
 ```json
@@ -71,14 +71,14 @@ Troisième type de message, envoyé à `streamathonEndpoint` (`src/config/site.t
   "submittedAt": "2027-02-01T18:00:00.000Z", "pageLang": "fr", "emailLang": "fr", "source": {},
   "nickname": "Pseudo", "email": "streamer@exemple.be", "country": "BE",
   "platforms": ["twitch"], "channel": "https://twitch.tv/pseudo",
-  "participation": "onsite", "slots": ["..."],
+  "participation": "onsite", "venue": "BE",
   "ageBracket": "18+", "parentEmail": null,
-  "answers": { "room": "calm", "gear": "all" },
+  "answers": { "room": "calm", "gear": "all", "retainer": ["accepted"] },
   "idea": "Texte libre",
   "consents": { "privacy": true, "image": true, "newsletter": false }
 }
 ```
-- `participation` vaut `onsite` ou `online` ; seuls les pays listés dans `onSite` (`src/data/streamathon.ts`) peuvent valoir `onsite`.
+- `participation` vaut `onsite` ou `online`. `venue` donne l'événement sur place choisi (`BE` ou `PH`, clés de `onSite` dans `src/data/streamathon.ts`), `null` en ligne. Le choix est libre, quel que soit le pays de résidence (`country`).
 - `answers` : réponses aux questions qui dépendent du pays et du mode de participation, sous l'identifiant (`id`) de chaque question de `src/data/streamathon.ts`. Les questions et les pays peuvent changer : le CRM doit accepter des clés inconnues et les stocker telles quelles (texte, ou liste pour les cases à cocher), sans colonne fixe par question.
 - `ageBracket` vaut 13-15, 16-17 ou 18+ (moins de 13 ans bloqué par le site). `parentEmail` obligatoire de 13 à 17 ans, différent de `email` : même circuit d'accord parental que pour la Mobile Cup (section 5). Hypothèses encore à valider.
 
