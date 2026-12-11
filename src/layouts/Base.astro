@@ -50,7 +50,7 @@ const p = (l: string) => `${SITE.url}/${l}/${slug ? slug + '/' : ''}`;
   <Footer lang={lang} />
   </div>
   <script is:inline define:vars={{ opens: `${SITE.registrationsOpen}T00:00:00+01:00` }}>
-    // Avant l'ouverture des pré-inscriptions (minuit, heure de Bruxelles), les boutons « Je me pré-inscris » annoncent la date
+    // Avant l'ouverture des inscriptions Mobile Cup (minuit, heure de Bruxelles), les boutons « Je m’inscris » annoncent la date
     if (Date.now() < Date.parse(opens)) document.querySelectorAll('[data-soon]').forEach(function (a) { a.textContent = a.dataset.soon; });
   </script>
   <script is:inline>

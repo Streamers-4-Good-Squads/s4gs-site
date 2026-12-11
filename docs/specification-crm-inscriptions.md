@@ -1,6 +1,6 @@
 # Spécification : réception des inscriptions Mobile Cup par le CRM
 
-Document destiné à l'équipe qui développe le CRM de S4GS. Le site (statique, s4gs.org) envoie chaque pré-inscription au CRM. Rien d'autre n'est à changer côté site : il suffit de renseigner les adresses `formEndpoint`, `consentEndpoint` et `streamathonEndpoint` (`src/config/site.ts`).
+Document destiné à l'équipe qui développe le CRM de S4GS. Le site (statique, s4gs.org) envoie chaque inscription au CRM. Rien d'autre n'est à changer côté site : il suffit de renseigner les adresses `formEndpoint`, `consentEndpoint` et `streamathonEndpoint` (`src/config/site.ts`).
 
 ## 1. Point d'entrée à fournir
 - Une adresse HTTPS qui accepte les requêtes **POST**.

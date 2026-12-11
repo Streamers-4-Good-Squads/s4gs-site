@@ -3,7 +3,7 @@ export const EVENT = {
   name: 'S4Gs Mobile Cup 2027',
   games: ['clash-royale', 'brawl-stars'] as const,
   dates: [
-    { id: 'open', date: '2026-12-16' },
+    { id: 'open', date: '2026-12-11' },
     { id: 'mini', date: '2026-12-27', end: '2026-12-28' },
     { id: 'q1', date: '2027-01-16', end: '2027-01-17' },
     { id: 'q2', date: '2027-01-23', end: '2027-01-24' },

@@ -29,7 +29,7 @@ export const SITE = {
   // Questions selon le pays : src/data/streamathon.ts
   streamathonEndpoint: 'https://s4gs-admin.s4gsquads.workers.dev/streamathon',
   // Ouverture des inscriptions (heure de Bruxelles)
-  registrationsOpen: '2026-12-16',
+  registrationsOpen: '2026-12-11',
   // Compteur d'inscriptions : mis à jour à la main ou par un script quotidien
   registrations: { count: 0, target: 64 },
   // Rubriques dont le contenu est encore un exemple : tant que la valeur est false, la page est construite
