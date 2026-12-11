@@ -96,7 +96,7 @@ faq: {
     { q: 'Can I get a tax certificate?', a: 'No, no tax certificate is issued.' },
     { q: 'I am under 18, do I have to donate myself?', a: 'No. Along with the consent request, your parent gets an email link to support the mission, if they wish.' },
     { q: 'Does a donation give an advantage in the tournament?', a: 'No, never. Donations fund the mission, and prizes are provided by sponsors or in kind.' },
-    { q: 'What is the Continents Cup?', a: 'A fundraising competition between Europe, the Americas and Asia-Pacific. Every registered player can create their own Streamlabs Charity page, linked to the S4Gs Mobile Cup 2027 team. Each continent’s total is shown on the website and during broadcasts. Players living in Ukraine take part in the tournament as usual but not in the fundraising competition: no donation is asked of them.' },
+    { q: 'What is the Continents Cup?', a: 'A fundraising competition between Europe, the Americas and Asia-Pacific. Every registered player can create their own Streamlabs Charity page, linked to the S4Gs Mobile Cup 2027 event. Each continent’s total is shown on the website and during broadcasts. Players living in Ukraine take part in the tournament as usual but not in the fundraising competition: no donation is asked of them.' },
   ] }],
 },
 };
