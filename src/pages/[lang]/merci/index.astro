@@ -29,7 +29,7 @@ const c = thanksPage(lang);
     <div class="box">
       <button class="x" type="button" data-close aria-label={c.donate.close}>×</button>
       <h2 id="don-h">{c.donate.h2}</h2><p>{c.donate.text}</p>
-      <div class="amts" aria-hidden="true"><span>5 €</span><span>10 €</span><span>20 €</span><span>{c.donate.free}</span></div>
+      <div class="amts">{[5, 10, 20].map((v) => <a href={`/${lang}/donate/?amount=${v}#donner`}>{v} €</a>)}<a href={`/${lang}/donate/#donner`}>{c.donate.free}</a></div>
       <div class="cta"><a class="btn y" href={`/${lang}/donate/`}>{c.donate.cta}</a></div>
       <p class="small">{c.donate.fund} <a href={`/${lang}/mobile-cup/#guide-collecte`}>{c.donate.guide}</a></p>
       <p class="small">{c.donate.noAdvantage}</p>
