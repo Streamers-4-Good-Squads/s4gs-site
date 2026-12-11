@@ -71,14 +71,14 @@ Troisième type de message, envoyé à `streamathonEndpoint` (`src/config/site.t
   "submittedAt": "2027-02-01T18:00:00.000Z", "pageLang": "fr", "emailLang": "fr", "source": {},
   "nickname": "Pseudo", "email": "streamer@exemple.be", "country": "BE",
   "platforms": ["twitch"], "channel": "https://twitch.tv/pseudo",
-  "participation": "onsite",
+  "participation": "onsite", "venue": "BE",
   "ageBracket": "18+", "parentEmail": null,
   "answers": { "room": "calm", "gear": "all", "retainer": ["accepted"] },
   "idea": "Texte libre",
   "consents": { "privacy": true, "image": true, "newsletter": false }
 }
 ```
-- `participation` vaut `onsite` ou `online` ; seuls les pays listés dans `onSite` (`src/data/streamathon.ts`) peuvent valoir `onsite`.
+- `participation` vaut `onsite` ou `online`. `venue` donne l'événement sur place choisi (`BE` ou `PH`, clés de `onSite` dans `src/data/streamathon.ts`), `null` en ligne. Le choix est libre, quel que soit le pays de résidence (`country`).
 - `answers` : réponses aux questions qui dépendent du pays et du mode de participation, sous l'identifiant (`id`) de chaque question de `src/data/streamathon.ts`. Les questions et les pays peuvent changer : le CRM doit accepter des clés inconnues et les stocker telles quelles (texte, ou liste pour les cases à cocher), sans colonne fixe par question.
 - `ageBracket` vaut 13-15, 16-17 ou 18+ (moins de 13 ans bloqué par le site). `parentEmail` obligatoire de 13 à 17 ans, différent de `email` : même circuit d'accord parental que pour la Mobile Cup (section 5). Hypothèses encore à valider.
 

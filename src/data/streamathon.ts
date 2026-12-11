@@ -1,10 +1,13 @@
 // Formulaire d'inscription des streamers au Streamathon 2027.
 // Tout ce qui change selon le pays se règle ici, sans toucher au formulaire.
 //
-// 1. onSite : pays où l'on peut participer sur place. Les autres pays participent en ligne,
-//    et la question « sur place ou en ligne » ne leur est pas posée.
+// 1. onSite : événements sur place (code du pays de l'événement). La question « À quel événement ? »
+//    propose ces événements et « en ligne ». Elle est présélectionnée quand le pays de résidence
+//    a un événement, mais reste libre (Allan, 11 déc. 2026 : des Français viennent en Belgique,
+//    des Néerlandais aux Philippines).
 // 2. questions : questions en plus des champs de base. Pour chacune :
-//    - countries : codes pays (ISO, ex. 'BE') où la question est posée. Absent = tous les pays.
+//    - countries : pays de résidence (ISO, ex. 'BE') où la question est posée. Absent = tous les pays.
+//    - venues : événements sur place choisis (clés de onSite) où la question est posée. Absent = tous.
 //    - mode : 'onsite' (seulement sur place), 'online' (seulement en ligne). Absent = les deux.
 //    - required : réponse obligatoire quand la question est affichée.
 //    Les réponses arrivent dans le champ « answers » des données envoyées, sous l'identifiant (id).
@@ -18,13 +21,14 @@ export type StreamQuestion = {
   options?: { value: string; label: L }[];
   required?: boolean;
   countries?: string[];
+  venues?: string[];
   mode?: 'onsite' | 'online';
 };
 
 export const STREAMATHON = {
   id: 'streamathon-2027',
 
-  // EXEMPLES À CONFIRMER : lieux et pays réels de l'édition 2027.
+  // Événements sur place de l'édition 2027 (Allan, 11 déc. 2026) : Belgique et Philippines, lieux à confirmer.
   onSite: {
     BE: { fr: 'Belgique, lieu à confirmer', en: 'Belgium, venue to be confirmed' },
     PH: { fr: 'Philippines, lieu à confirmer', en: 'Philippines, venue to be confirmed' },
@@ -35,7 +39,7 @@ export const STREAMATHON = {
       id: 'room',
       type: 'radio',
       required: true,
-      countries: ['BE'],
+      venues: ['BE'],
       mode: 'onsite',
       label: { fr: 'Dans quelle salle préfères-tu streamer ?', en: 'Which room would you rather stream in?' },
       help: { fr: 'Les deux salles fonctionnent en parallèle pendant tout le week-end.', en: 'Both rooms run side by side all weekend.' },
@@ -62,7 +66,7 @@ export const STREAMATHON = {
       id: 'retainer',
       type: 'checkbox',
       required: true,
-      countries: ['PH'],
+      venues: ['PH'],
       mode: 'onsite',
       label: { fr: 'Acompte pour participer sur place aux Philippines', en: 'Deposit to take part on site in the Philippines' },
       help: {

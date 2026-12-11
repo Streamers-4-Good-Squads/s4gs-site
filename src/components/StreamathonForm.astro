@@ -32,16 +32,15 @@ const test = !SITE.streamathonEndpoint;
   </fieldset>
 
   <fieldset><legend>{s.h.event}</legend>
-    <p class="small" id="st-pick">{s.pickCountry}</p>
-    <div class="opts" id="st-mode" hidden><span class="lab">{s.mode}</span>
-      <label class="chk"><input type="radio" name="mode" value="onsite" /> <span>{s.onsite}<span id="st-venue"></span></span></label>
+    <div class="opts" id="st-mode"><span class="lab">{s.mode}</span>
+      {Object.entries(venues).map(([c, v]) => <label class="chk"><input type="radio" name="mode" value={c} /> <span>{s.onsite}{lang === 'fr' ? ' : ' : ': '}{v}</span></label>)}
       <label class="chk"><input type="radio" name="mode" value="online" /> {s.online}</label>
+      <small>{s.modeHelp}</small>
     </div>
-    <p class="small" id="st-online" hidden>{s.onlineOnly}</p>
 
     {STREAMATHON.questions.map((q) => (
       <div class="q" hidden data-id={q.id} data-type={q.type} data-label={q.label[k]} data-required={q.required ? '1' : ''}
-        data-countries={(q.countries || []).join(' ')} data-mode={q.mode || ''}>
+        data-countries={(q.countries || []).join(' ')} data-venues={(q.venues || []).join(' ')} data-mode={q.mode || ''}>
         {q.type === 'radio' || q.type === 'checkbox' ? (
           <div class="opts"><span class="lab">{q.label[k]}</span>
             {q.options?.map((o) => <label class="chk"><input type={q.type} name={`q-${q.id}`} value={o.value} /> <span>{o.label[k]}</span></label>)}
@@ -96,20 +95,24 @@ const test = !SITE.streamathonEndpoint;
 
   var qs = [].slice.call(form.querySelectorAll('.q'));
   function checked(n) { return (form.querySelector('input[name="' + n + '"]:checked') || {}).value; }
-  function modeNow() { var c = $('country').value; if (!c) return ''; return V[c] ? (checked('mode') || '') : 'online'; }
+  // Événement : présélectionné selon le pays de résidence tant que la personne n'a pas choisi elle-même
+  function venueNow() { var v = checked('mode') || ''; return V[v] ? v : ''; }
+  function modeNow() { var v = checked('mode'); return !v ? '' : v === 'online' ? 'online' : 'onsite'; }
   function visible(q) {
-    var c = $('country').value, m = modeNow(), cs = q.dataset.countries ? q.dataset.countries.split(' ') : [];
-    if (!c) return false;
+    var c = $('country').value, m = modeNow(), cs = q.dataset.countries ? q.dataset.countries.split(' ') : [], vs = q.dataset.venues ? q.dataset.venues.split(' ') : [];
+    if (!c || !m) return false;
     if (cs.length && cs.indexOf(c) < 0) return false;
+    if (vs.length && vs.indexOf(venueNow()) < 0) return false;
     return !q.dataset.mode || q.dataset.mode === m;
   }
+  var picked = false, lastC = '';
+  form.querySelectorAll('input[name=mode]').forEach(function (i) { i.addEventListener('change', function () { picked = true; }); });
   function sync() {
-    var c = $('country').value, site = !!V[c];
-    document.getElementById('st-pick').hidden = !!c;
-    document.getElementById('st-mode').hidden = !site;
-    document.getElementById('st-online').hidden = !c || site;
-    document.getElementById('st-venue').textContent = site ? (L === 'fr' ? ' : ' : ': ') + V[c] : '';
-    if (!site) form.querySelectorAll('input[name=mode]').forEach(function (i) { i.checked = false; });
+    var c = $('country').value;
+    if (c !== lastC && !picked) {
+      lastC = c;
+      form.querySelectorAll('input[name=mode]').forEach(function (i) { i.checked = !!V[c] && i.value === c; });
+    }
     qs.forEach(function (q) { q.hidden = !visible(q); });
     var age = checked('age'), minor = age === '13-15' || age === '16-17';
     document.getElementById('st-parent').hidden = !minor; $('parentEmail').required = minor;
@@ -131,7 +134,7 @@ const test = !SITE.streamathonEndpoint;
     var plats = [].map.call(form.querySelectorAll('input[name=platforms]:checked'), function (i) { return i.value; });
     if (!plats.length) return show(E.platform);
     var c = $('country').value;
-    if (V[c] && !checked('mode')) return show(E.mode);
+    if (!checked('mode')) return show(E.mode);
     var answers = {};
     for (var i = 0; i < qs.length; i++) {
       var q = qs[i]; if (!visible(q)) continue;
@@ -152,7 +155,7 @@ const test = !SITE.streamathonEndpoint;
       version: 1, type: 'streamer-registration', event: form.dataset.event, submittedAt: new Date().toISOString(),
       pageLang: L, emailLang: $('emailLang').value, source: src,
       nickname: $('nickname').value.trim(), email: email, country: c, platforms: plats, channel: $('channel').value.trim(),
-      participation: modeNow(), ageBracket: age, parentEmail: parent,
+      participation: modeNow(), venue: venueNow() || null, ageBracket: age, parentEmail: parent,
       answers: answers, idea: $('idea').value.trim(),
       consents: { privacy: true, image: true, newsletter: $('newsletter').checked }
     };
