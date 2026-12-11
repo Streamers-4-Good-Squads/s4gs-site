@@ -84,7 +84,7 @@ const DATE_HUE: Record<string, string> = { open: 'y', mini: 'b', q1: 'g', q2: 'g
     <div class="head"><h2>{c.guide.h2}</h2><p>{c.guide.intro}</p></div>
     <ol class="gsteps">{c.guide.steps.map((s) => <li><h3>{s.h3}</h3><p>{s.text}</p></li>)}</ol>
     <div class="cta" style="margin:8px 0 26px">{SITE.fundraisingUrl
-      ? <a class="btn y" href={SITE.fundraisingUrl} target="_blank" rel="noopener">{c.guide.cta}</a>
+      ? <a class="btn y" href={SITE.fundraisingUrl + (lang === 'fr' ? '?l=fr-FR' : '')} target="_blank" rel="noopener">{c.guide.cta}</a>
       : <p class="box small" style="margin:0">{c.guide.soon}</p>}</div>
     <div class="ev">
       <div class="card"><h3>{c.guide.message.h3}</h3><p class="msg">{c.guide.message.text}</p></div>

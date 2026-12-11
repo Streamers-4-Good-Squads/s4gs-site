@@ -96,7 +96,7 @@ faq: {
     { q: 'Puis-je recevoir une attestation fiscale ?', a: 'Non, aucune attestation fiscale n’est délivrée.' },
     { q: 'J’ai moins de 18 ans, dois-je donner moi-même ?', a: 'Non. Avec la demande d’accord, ton parent reçoit par e-mail un lien facultatif pour soutenir la mission.' },
     { q: 'Un don donne-t-il un avantage dans le tournoi ?', a: 'Non, jamais. Les dons financent la mission, et les prix sont fournis par des sponsors ou en nature.' },
-    { q: 'Qu’est-ce que la Coupe des continents ?', a: 'Une compétition de collecte entre l’Europe, les Amériques et l’Asie-Pacifique. Chaque personne inscrite peut créer sa page sur Streamlabs Charity, rattachée à l’équipe S4Gs Mobile Cup 2027. Le total de chaque continent est affiché sur le site et pendant les diffusions. Les personnes qui résident en Ukraine jouent le tournoi normalement, mais ne participent pas à la compétition de collecte : aucun don ne leur est demandé.' },
+    { q: 'Qu’est-ce que la Coupe des continents ?', a: 'Une compétition de collecte entre l’Europe, les Amériques et l’Asie-Pacifique. Chaque personne inscrite peut créer sa page sur Streamlabs Charity, rattachée à l’événement S4Gs Mobile Cup 2027. Le total de chaque continent est affiché sur le site et pendant les diffusions. Les personnes qui résident en Ukraine jouent le tournoi normalement, mais ne participent pas à la compétition de collecte : aucun don ne leur est demandé.' },
   ] }],
 },
 };

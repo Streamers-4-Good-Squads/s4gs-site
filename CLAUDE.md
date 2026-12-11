@@ -27,7 +27,7 @@ Dépôt public `Streamers-4-Good-Squads/s4gs-site` : site statique Astro 5 de **
 - Thème clair/sombre : `html[data-theme]`, `localStorage` `s4gs-theme`.
 
 ### Réglages (`src/config/site.ts`)
-- Dons : `donationUrl` (Streamlabs Charity), `stripe.paymentLink` (lien direct, montant libre, euros), `paypalUrl`, `fundraisingUrl` (page d'équipe « S4Gs Mobile Cup 2027 » sur Streamlabs, **vide pour l'instant**).
+- Dons : `donationUrl` (Streamlabs Charity), `stripe.paymentLink` (lien direct, montant libre, euros), `paypalUrl`, `fundraisingUrl` (événement « S4Gs Mobile Cup 2027 » sur Streamlabs Charity, créé le 11 déc. 2026, `?l=fr-FR` ajouté sur les pages fr).
 - `socials` (Facebook `streamersforgood`, Instagram `s4gsquads_`, YouTube `@S4GSquads`, TikTok `@s4gsquads_`), `discordUrl` (`discord.gg/ry5AaASSy4`). Uniquement les nouveaux comptes.
 - `contactEmail` (`contact@s4gs.org`, seule adresse affichée, aussi pour les tournois ; alias de la boîte de Sandrine), `address`.
 - `formEndpoint`, `consentEndpoint` et `streamathonEndpoint` : branchés sur le relais (`https://s4gs-admin.s4gsquads.workers.dev/register`, `/consent`, `/streamathon`). Depuis le 3 déc. (retour de David), les formulaires **lisent la réponse** (requête CORS simple en `text/plain`, le Worker autorise l'origine du site) : refus (400), surcharge (429) ou panne s'affichent au lieu d'une fausse confirmation.
@@ -116,12 +116,12 @@ Détails : `docs/specification-crm-inscriptions.md` (format JSON en `text/plain`
 - Vidéos supplémentaires (clips, présentations) : liens et pages à fournir.
 
 ## 12. Reste à faire
-- **Au plus vite (inscriptions ouvertes)** : `SITE.fundraisingUrl` (campagne d'équipe Streamlabs à créer par Éric, et vérifier l'âge minimum d'un compte collecteur), relecture juridique (règlement, confidentialité avec durée de conservation et outil de formulaire, conditions d'utilisation) puis retrait des noindex, fin de la mise en route de l'espace équipe (§ 6).
+- **Au plus vite (inscriptions ouvertes)** : vérifier l'âge minimum d'un compte collecteur Streamlabs, relecture juridique (règlement, confidentialité avec durée de conservation et outil de formulaire, conditions d'utilisation) puis retrait des noindex, fin de la mise en route de l'espace équipe (§ 6).
 - Bannière cookies compatible Consent Mode et GA4 (identifiants GA4 et Ad Grants à fournir), compteur d'inscriptions (route `/count` du relais prête, pas encore affiché).
 - Relais : brancher `streamathonEndpoint` quand les questions Streamathon sont validées ; rappels aux joueuses et joueurs avant chaque week-end (J-7, J-1, H-1) quand la plateforme et les horaires de check-in sont connus ; nom d'affichage de la boîte `inscriptions@` à passer à « S4Gs » ; import automatique vers le CRM (tâche planifiée + clé d'export) si le volume le justifie.
 - Contenus réels pour Actualités et Transparence, puis activer ces rubriques.
 - Traductions des 7 autres langues (relecture native obligatoire pour les textes juridiques).
 - Vérification d'âge renforcée (proposée, non lancée) : date de naissance déclarée, confirmation par le parent pour les 13-17 ans, contrôle ciblé des gagnants, aucune pièce d'identité conservée.
 - Documents internes à mettre à jour côté président : le bouton « Partage avec ta famille » pour les mineurs a été remplacé par le lien de don envoyé au parent.
-- Libellés Streamlabs cités dans le guide de collecte (Join Now!, Start Fundraising, Choose an Event, Set My Goal Amount, Copy Link), relevés le 28 nov. 2026 : revérifier si l'interface change.
+- Libellés Streamlabs cités dans le guide de collecte (Fundraise / Collecte de fonds, Choose an Event, Set My Goal Amount, Copy Link), relevés le 28 nov. et le 11 déc. 2026 : revérifier si l'interface change.
 - Mise à jour de l'action GitHub (Node 20), page Football Cup à publier après janvier, galerie et Live quand il y aura des contenus.
