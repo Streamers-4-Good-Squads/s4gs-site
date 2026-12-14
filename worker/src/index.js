@@ -56,11 +56,12 @@ function check(c) {
   const img = (x) => x === '' || /^\/img\/uploads\/[a-z0-9-]+\.(webp|jpg)$/.test(x);
   const link = (x) => x === '' || /^[a-z0-9-]+$/.test(x);
   const date = (x) => x === '' || /^\d{4}-\d{2}-\d{2}$/.test(x);
+  const nlink = (x) => x === undefined || x === '' || /^[a-z0-9-]+(#[a-z0-9-]+)?$/.test(x);
   const ok = c && typeof c === 'object'
     && ['news', 'streamers', 'partners', 'transparency', 'stats'].every((k) => typeof c.sections?.[k] === 'boolean')
     && bi(c.home?.h1) && bi(c.home?.lead)
     && arr(c.stats, (s) => isStr(s.v) && bi(s.l))
-    && arr(c.news, (n) => date(n.date) && n.date !== '' && img(n.img) && bi(n.t) && bi(n.p))
+    && arr(c.news, (n) => date(n.date) && n.date !== '' && img(n.img) && nlink(n.link) && bi(n.t) && bi(n.p))
     && arr(c.streamers, (s) => isStr(s.n) && bi(s.role) && bi(s.region))
     && arr(c.partners, (g) => bi(g.h2) && arr(g.names, isStr))
     && arr(c.events, (e) => date(e.iso) && date(e.end) && bi(e.label) && bi(e.t) && bi(e.p) && link(e.link) && typeof e.past === 'boolean');

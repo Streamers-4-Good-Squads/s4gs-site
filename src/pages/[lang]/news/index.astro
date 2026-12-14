@@ -12,10 +12,12 @@ const { lang } = Astro.params as { lang: string };
 const t = ui(lang); const a = assocPage(lang); const c = cupPage(lang);
 const hues = ['y', 'b', 'g'];
 const p = a.news; const on = SITE.sections.news;
+// Lien facultatif d'une actualité : page du site (slug, ancre possible), par exemple « mobile-cup#inscription »
+const href = (l?: string) => { const m = /^([a-z0-9-]+)(#[a-z0-9-]+)?$/.exec(l || ''); return m ? path(lang, m[1]) + (m[2] || '') : ''; };
 ---
 <Base lang={lang} slug="news" title={p.head.title} description={p.head.description} noindex={!on}>
   <PageHead lang={lang} head={p.head} crumb={t.nav.news} sample={on ? '' : p.sample} />
   <section class="alt"><div class="wrap"><div class="cards">
-    {[...p.posts].sort((a, b) => b.date.localeCompare(a.date)).map((x, i) => <article class="card" style={`--c:var(--${hues[i % 3]})`}>{(x as any).img && <img class="nimg" src={(x as any).img} alt="" loading="lazy" />}<span class="meta">{fmtDate(x.date, lang, { day: 'numeric', month: 'long', year: 'numeric' })}</span><h3>{x.t}</h3><p>{x.p}</p></article>)}
+    {[...p.posts].sort((a, b) => b.date.localeCompare(a.date)).map((x, i) => <article class="card" style={`--c:var(--${hues[i % 3]})`}>{(x as any).img && <img class="nimg" src={(x as any).img} alt="" loading="lazy" />}<span class="meta">{fmtDate(x.date, lang, { day: 'numeric', month: 'long', year: 'numeric' })}</span><h3>{x.t}</h3><p>{x.p}</p>{href((x as any).link) && <p><a class="pill sec2" href={href((x as any).link)}>{p.more}</a></p>}</article>)}
   </div></div></section>
 </Base>

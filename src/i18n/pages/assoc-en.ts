@@ -43,7 +43,7 @@ export const assocEn: AssocStrings = {
   },
   news: {
     head: { title: 'News | Streamers 4 Good Squads', description: 'News from Streamers 4 Good Squads.', kick: 'Lately', h1: 'News', lead: 'News from the association, our events and the community.' },
-    sample: 'Example',
+    sample: 'Example', more: 'Learn more',
     posts: [
       { date: '2026-12-01', t: 'News headline, example 1', p: 'Two lines of summary to make people want to read the article.' },
       { date: '2026-12-08', t: 'News headline, example 2', p: 'Two lines of summary to make people want to read the article.' },

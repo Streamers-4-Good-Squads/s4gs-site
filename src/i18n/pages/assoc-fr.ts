@@ -43,7 +43,7 @@ export const assocFr: AssocStrings = {
   },
   news: {
     head: { title: 'Actualités | Streamers 4 Good Squads', description: 'Les actualités de Streamers 4 Good Squads.', kick: 'Récemment', h1: 'Actualités', lead: 'Les nouvelles de l’association, des événements et de la communauté.' },
-    sample: 'Exemple',
+    sample: 'Exemple', more: 'En savoir plus',
     posts: [
       { date: '2026-12-01', t: 'Titre d’actualité, exemple 1', p: 'Deux lignes de résumé pour donner envie de lire l’article.' },
       { date: '2026-12-08', t: 'Titre d’actualité, exemple 2', p: 'Deux lignes de résumé pour donner envie de lire l’article.' },

@@ -41,14 +41,14 @@ const m = doc === 'mission' ? missions(lang) : null;
             {s.after?.map((x) => <p>{x}</p>)}
           </>)}
           {o.url && <>
-            <p><button class="pill sec2" type="button" data-org-open={o.id}>{m.site} : {o.name}</button></p>
+            <p><button class="pill sec2" type="button" data-org-open={o.id}>{o.ig ? m.ig : m.site} : {o.name}</button></p>
             <dialog class="don" id={`dlg-${o.id}`} aria-labelledby={`dlgh-${o.id}`}>
               <div class="box">
                 <button class="x" type="button" data-close aria-label={m.close}>×</button>
                 <h2 id={`dlgh-${o.id}`}>{o.name}</h2>
-                <p>{m.dialog.replace('{name}', o.name)}</p>
+                <p>{(o.ig ? m.igDialog : m.dialog).replace('{name}', o.name)}</p>
                 <p class="small">{o.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</p>
-                <div class="cta"><a class="btn" href={o.url} target="_blank" rel="noopener" data-close>{m.open}</a></div>
+                <div class="cta"><a class="btn" href={o.url} target="_blank" rel="noopener" data-close>{o.ig ? m.igOpen : m.open}</a></div>
               </div>
             </dialog>
           </>}
