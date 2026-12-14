@@ -36,7 +36,7 @@ Dépôt public `Streamers-4-Good-Squads/s4gs-site` : site statique Astro 5 de **
 
 ### Données (`src/data/`)
 - `content.json` (modifiable depuis `/admin/`) : accueil, chiffres, actualités, événements, partenaires, `sections`. `assocPage()` (`src/i18n/pages/index.ts`) le fusionne avec les textes de base. Une rubrique à `false` est construite mais masquée (pied de page, sitemap, noindex, mention « Exemple »). État actuel : `partners`, `streamers`, `stats` à true ; `news`, `transparency` à false. Le Worker valide la structure de ce fichier : ajouter un champ demande de mettre à jour `worker/src/index.js` et `public/admin/admin.js`.
-- `missions.ts` : partenaires humanitaires de la page Mission (Aid for Youth Philippines, ChildHope Philippines, ECPAT Philippines, dans cet ordre), fr/en, liens `https://childhope.org.ph/` et `https://ecpat.org/` ouverts depuis une fenêtre (nouvel onglet).
+- `missions.ts` : partenaires humanitaires de la page Mission (Aid for Youth Philippines, ChildHope Philippines, ECPAT Philippines, dans cet ordre), fr/en, liens `https://childhope.org.ph/`, `https://ecpat.org/` et, pour Aid for Youth Philippines (pas de site), sa page Instagram `https://www.instagram.com/aidforyouthph/` (champ `ig`, libellés « Instagram »), ouverts depuis une fenêtre (nouvel onglet).
 - `videos.json` : vidéos YouTube par page (clé = slug, plusieurs vidéos possibles, `url` + `title` fr/en).
 - `event.ts` (dates et zones Mobile Cup), `streamathon.ts` (questions du formulaire Streamathon selon le pays et le mode), `text-overrides.json` (textes modifiés depuis le site, voir § 7).
 

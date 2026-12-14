@@ -2,11 +2,12 @@
 // url : site officiel, ouvert depuis une fenêtre sur la page (nouvel onglet), pour ne pas quitter le site.
 // Les noms servent aussi d'ancres (#id) depuis la page Partenaires.
 type Sec = { h3: string; quote?: string; paras?: string[]; items?: string[]; after?: string[] };
-export type Org = { id: string; name: string; url?: string; tagline: string; paras: string[]; secs?: Sec[] };
-type Strings = { h2: string; intro: string; site: string; dialog: string; open: string; close: string; orgs: Org[] };
+export type Org = { id: string; name: string; url?: string; ig?: boolean; tagline: string; paras: string[]; secs?: Sec[] };
+type Strings = { h2: string; intro: string; site: string; dialog: string; open: string; ig: string; igDialog: string; igOpen: string; close: string; orgs: Org[] };
 
 // Adresses confirmées par Éric (28 nov. 2026). ECPAT : site du réseau international.
-const URLS = { childhope: 'https://childhope.org.ph/', ecpat: 'https://ecpat.org/' };
+// Aid for Youth Philippines : pas de site, page Instagram (Allan, 14 déc. 2026), ig: true pour les libellés.
+const URLS = { childhope: 'https://childhope.org.ph/', ecpat: 'https://ecpat.org/', aidforyouth: 'https://www.instagram.com/aidforyouthph/' };
 
 const fr: Strings = {
   h2: 'Nos partenaires sur le terrain',
@@ -14,10 +15,13 @@ const fr: Strings = {
   site: 'Site officiel',
   dialog: 'Le site officiel de {name} va s’ouvrir dans un nouvel onglet. Cette page reste ouverte : tu pourras y revenir à tout moment.',
   open: 'Ouvrir le site',
+  ig: 'Instagram',
+  igDialog: 'La page Instagram de {name} va s’ouvrir dans un nouvel onglet. Cette page reste ouverte : tu pourras y revenir à tout moment.',
+  igOpen: 'Ouvrir Instagram',
   close: 'Fermer',
   orgs: [
     {
-      id: 'aid-for-youth', name: 'Aid for Youth Philippines', tagline: 'Une équipe philippine, au plus près des enfants',
+      id: 'aid-for-youth', name: 'Aid for Youth Philippines', url: URLS.aidforyouth, ig: true, tagline: 'Une équipe philippine, au plus près des enfants',
       paras: [
         'Aid for Youth Philippines est une organisation philippine à but non lucratif, enregistrée auprès de la Securities and Exchange Commission (SEC) et dirigée par son propre conseil d’administration indépendant. Elle soutient les enfants, les jeunes et les jeunes mères mineures célibataires en difficulté partout aux Philippines, avec l’aide alimentaire, l’accès aux soins et le soutien scolaire.',
         'L’aventure a commencé en 2023 par des distributions de repas, puis l’équipe s’est structurée sur le terrain. Depuis 2024, des streamers philippins participent aux événements de collecte organisés avec S4Gs. En 2025, l’événement s’est déroulé pour la première fois simultanément en Belgique et aux Philippines.',
@@ -100,10 +104,13 @@ const en: Strings = {
   site: 'Official website',
   dialog: 'The official website of {name} will open in a new tab. This page stays open: you can come back to it at any time.',
   open: 'Open the website',
+  ig: 'Instagram',
+  igDialog: 'The Instagram page of {name} will open in a new tab. This page stays open: you can come back to it at any time.',
+  igOpen: 'Open Instagram',
   close: 'Close',
   orgs: [
     {
-      id: 'aid-for-youth', name: 'Aid for Youth Philippines', tagline: 'A Filipino team, close to the children',
+      id: 'aid-for-youth', name: 'Aid for Youth Philippines', url: URLS.aidforyouth, ig: true, tagline: 'A Filipino team, close to the children',
       paras: [
         'Aid for Youth Philippines is a Filipino non-profit organisation. It is registered with the Securities and Exchange Commission (SEC) and governed by its own independent Board of Trustees. It supports children, young people and young single mothers who are minors in need across the Philippines, focusing on food assistance, access to health care and educational support.',
         'The journey began in 2023 with meal distributions. The team then came together on the ground. Since 2024, Filipino streamers have taken part in the fundraising events organised with S4Gs. In 2025, the event took place simultaneously in Belgium and the Philippines for the first time.',
