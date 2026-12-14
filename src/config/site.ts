@@ -31,8 +31,8 @@ export const SITE = {
   // Questions selon le pays : src/data/streamathon.ts
   streamathonEndpoint: 'https://s4gs-admin.s4gsquads.workers.dev/streamathon',
   // Adresse qui reçoit les candidatures de bénévoles (route /volunteer du relais). Vide = mode test, rien n'est envoyé.
-  // À renseigner seulement après la mise à jour du Worker et un test réel.
-  volunteerEndpoint: '',
+  // Branchée le 14 déc. 2026 après un test réel du relais.
+  volunteerEndpoint: 'https://s4gs-admin.s4gsquads.workers.dev/volunteer',
   // Mesure d'audience et conversions Google (annonces Google Ad Grants). Tant que ga4 et ads sont vides, rien n'est chargé
   // et aucun bandeau cookies n'apparaît. Avec un identifiant, le bandeau demande l'accord (Consent Mode v2, mode de base :
   // la balise Google n'est chargée qu'après « Accepter »). Détails : docs/mesure-et-conversions.md
