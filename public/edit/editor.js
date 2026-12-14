@@ -516,8 +516,8 @@
           var im = ip.imgs[0];
           out += seg('in-pos', POSN, ip.pos) + seg('in-size', SIZES, ip.size) +
             '<div class="s4e-img"><div class="s4e-thumb" data-l="in-focus"><img src="' + esc(srcOf(im).src) + '" alt="" /><span class="s4e-dot" style="left:' + im.fx + '%;top:' + im.fy + '%"></span></div>' +
-            biInputs('ialt', L('Description de la photo', 'Photo description'), im.alt, undefined, false, true) +
-            biInputs('icap', L('Légende', 'Caption'), ip.cap) +
+            biInputs('ialt', L('Description de la photo (obligatoire, non affichée)', 'Photo description (required, not displayed)'), im.alt, undefined, false, true) +
+            biInputs('icap', L('Légende affichée sous la photo (facultative)', 'Caption shown under the photo (optional)'), ip.cap) + '<span class="s4e-ok">' + L('Laisse vide pour ne rien afficher sous la photo : seule la description est obligatoire (elle ne s’affiche pas, elle est lue aux personnes malvoyantes).', 'Leave empty to show nothing under the photo: only the description is required (it is not displayed, it is read to visually impaired people).') + '</span>' +
             '<div class="s4e-row"><button type="button" data-l="in-replace">' + L('Remplacer', 'Replace') + '</button><button type="button" class="s4e-del" data-l="in-del">' + L('Retirer la photo', 'Remove the photo') + '</button></div></div>';
         }
       }
@@ -531,7 +531,7 @@
       return '<div class="s4e-img"><div class="s4e-thumb" data-l="focus" data-i="' + j + '"><img src="' + esc(srcOf(m).src) + '" alt="" /><span class="s4e-dot" style="left:' + m.fx + '%;top:' + m.fy + '%"></span></div>' +
         (crop ? '<span class="s4e-ok">' + L('Clique sur la photo pour choisir la partie à garder visible au recadrage.', 'Click the photo to choose the part to keep visible when cropping.') + '</span>' : '') +
         (m.w < needW(p) ? '<p class="s4e-warn">' + L('Photo trop petite pour cette disposition (' + m.w + ' px de large, ' + needW(p) + ' px conseillés) : elle risque d’être floue. Choisis une photo plus grande, ou une taille ou une disposition plus petite.', 'Photo too small for this layout (' + m.w + ' px wide, ' + needW(p) + ' px recommended): it may look blurry. Pick a larger photo, or a smaller size or layout.') + '</p>' : '') +
-        biInputs('alt', L('Description de la photo', 'Photo description'), m.alt, j, false, true) +
+        biInputs('alt', L('Description de la photo (obligatoire, non affichée)', 'Photo description (required, not displayed)'), m.alt, j, false, true) +
         '<div class="s4e-row"><button type="button" data-l="replace" data-i="' + j + '">' + L('Remplacer', 'Replace') + '</button>' + (p.imgs.length > 1 ? '<button type="button" data-l="rmimg" data-i="' + j + '">' + L('Retirer', 'Remove') + '</button>' : '') + '</div></div>';
     }).join('');
     pal.innerHTML = '<h4>' + L('Bloc photo', 'Photo block') + '</h4>' + moves +
@@ -540,7 +540,7 @@
       '<h4>Photos (' + p.imgs.length + ')</h4><span class="s4e-ok">' + L('La description est lue aux personnes malvoyantes : décris ce que montre la photo, en français et en anglais.', 'The description is read to visually impaired people: describe what the photo shows, in French and in English.') + '</span>' + imgs +
       (p.imgs.length < 4 ? '<div class="s4e-row"><button type="button" data-l="addimg">' + L('+ Ajouter une photo', '+ Add a photo') + '</button></div>' : '') +
       (side ? '<h4>' + L('Texte à côté de la photo', 'Text next to the photo') + '</h4>' + biInputs('title', L('Titre', 'Title'), p.title) + biInputs('text', L('Texte', 'Text'), p.text, undefined, true) : '') +
-      '<h4>' + L('Légende (facultative)', 'Caption (optional)') + '</h4>' + biInputs('cap', L('Légende', 'Caption'), p.cap) +
+      '<h4>' + L('Légende (facultative)', 'Caption (optional)') + '</h4>' + biInputs('cap', L('Légende affichée sous la photo', 'Caption shown under the photo'), p.cap) + '<span class="s4e-ok">' + L('Laisse vide pour ne rien afficher sous la photo : seule la description est obligatoire (elle ne s’affiche pas, elle est lue aux personnes malvoyantes).', 'Leave empty to show nothing under the photo: only the description is required (it is not displayed, it is read to visually impaired people).') + '</span>' +
       '<div class="s4e-row"><button type="button" class="s4e-del" data-l="del">' + L('Supprimer ce bloc photo', 'Delete this photo block') + '</button><button type="button" data-l="close">' + L('Fermer', 'Close') + '</button></div>';
   }
   function layClick(ev) {
