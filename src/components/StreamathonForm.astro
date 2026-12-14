@@ -6,6 +6,8 @@ const { lang } = Astro.props as { lang: 'fr' | 'en' | string };
 const s = streamathonStrings(lang);
 const k = (lang === 'fr' ? 'fr' : 'en') as 'fr' | 'en';
 const langs = [['fr', 'Français'], ['en', 'English'], ['de', 'Deutsch'], ['es', 'Español'], ['it', 'Italiano'], ['pl', 'Polski'], ['ro', 'Română'], ['cs', 'Čeština'], ['pt', 'Português'], ['tl', 'Filipino']];
+// Autres liens (Allan, 14 déc. 2026) : plateforme au choix dans une liste, envoyés dans answers.links
+const linkPlatforms = [['youtube', 'YouTube'], ['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['facebook', 'Facebook']];
 const platforms = [['twitch', 'Twitch'], ['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['facebook', 'Facebook'], ['other', s.other]];
 const venues = Object.fromEntries(Object.entries(STREAMATHON.onSite).map(([c, v]) => [c, v[k]]));
 const test = !SITE.streamathonEndpoint;
@@ -29,6 +31,17 @@ const test = !SITE.streamathonEndpoint;
       {platforms.map(([v, n]) => <label class="chk"><input type="checkbox" name="platforms" value={v} /> {n}</label>)}
     </div>
     <label>{s.channel}<input type="url" name="channel" required maxlength="200" placeholder="https://" /><small>{s.channelHelp}</small></label>
+    <div class="xlinks" id="st-links"><span class="lab">{s.links}</span><small>{s.linksHelp}</small>
+      <div id="st-link-rows"></div>
+      <template id="st-link-row">
+        <div class="lrow">
+          <select aria-label={s.linkPlatform}><option value="">{s.linkPlatform}</option>{linkPlatforms.map(([v, n]) => <option value={v}>{n}</option>)}</select>
+          <input type="url" maxlength="180" placeholder="https://" aria-label={s.linkUrl} />
+          <button class="lx" type="button" aria-label={s.removeLink} title={s.removeLink}>×</button>
+        </div>
+      </template>
+      <p><button class="pill sec2" type="button" id="st-link-add">{s.addLink}</button></p>
+    </div>
   </fieldset>
 
   <fieldset><legend>{s.h.event}</legend>
@@ -40,7 +53,8 @@ const test = !SITE.streamathonEndpoint;
 
     {STREAMATHON.questions.map((q) => (
       <div class="q" hidden data-id={q.id} data-type={q.type} data-label={q.label[k]} data-required={q.required ? '1' : ''}
-        data-countries={(q.countries || []).join(' ')} data-venues={(q.venues || []).join(' ')} data-mode={q.mode || ''}>
+        data-countries={(q.countries || []).join(' ')} data-venues={(q.venues || []).join(' ')} data-mode={q.mode || ''}
+        data-showif={q.showIf ? `${q.showIf.id}=${q.showIf.value}` : ''}>
         {q.type === 'radio' || q.type === 'checkbox' ? (
           <div class="opts"><span class="lab">{q.label[k]}</span>
             {q.options?.map((o) => <label class="chk"><input type={q.type} name={`q-${q.id}`} value={o.value} /> <span>{o.label[k]}</span></label>)}
@@ -103,8 +117,22 @@ const test = !SITE.streamathonEndpoint;
     if (!c || !m) return false;
     if (cs.length && cs.indexOf(c) < 0) return false;
     if (vs.length && vs.indexOf(venueNow()) < 0) return false;
-    return !q.dataset.mode || q.dataset.mode === m;
+    if (q.dataset.mode && q.dataset.mode !== m) return false;
+    // showIf : affichée seulement si une autre question (visible) a la réponse attendue
+    if (q.dataset.showif) {
+      var p = q.dataset.showif.split('='), dep = form.querySelector('.q[data-id="' + p[0] + '"]');
+      if (!dep || !visible(dep) || checked('q-' + p[0]) !== p[1]) return false;
+    }
+    return true;
   }
+  // Autres liens : lignes ajoutées à la demande (5 au maximum)
+  var rows = document.getElementById('st-link-rows'), tpl = document.getElementById('st-link-row'), add = document.getElementById('st-link-add');
+  function addRow() {
+    rows.appendChild(tpl.content.cloneNode(true));
+    var r = rows.lastElementChild; r.querySelector('.lx').addEventListener('click', function () { r.remove(); add.hidden = false; });
+    add.hidden = rows.children.length >= 5; r.querySelector('select').focus();
+  }
+  add.addEventListener('click', addRow);
   var picked = false, lastC = '';
   form.querySelectorAll('input[name=mode]').forEach(function (i) { i.addEventListener('change', function () { picked = true; }); });
   function sync() {
@@ -133,6 +161,13 @@ const test = !SITE.streamathonEndpoint;
     if (email !== $('email2').value.trim().toLowerCase()) return show(E.email);
     var plats = [].map.call(form.querySelectorAll('input[name=platforms]:checked'), function (i) { return i.value; });
     if (!plats.length) return show(E.platform);
+    var links = [];
+    for (var j = 0; j < rows.children.length; j++) {
+      var lp = rows.children[j].querySelector('select').value, lu = rows.children[j].querySelector('input').value.trim();
+      if (!lp && !lu) continue;
+      if (!lp || !/^https:\/\/\S{4,170}$/.test(lu)) return show(E.link);
+      links.push(rows.children[j].querySelector('select').selectedOptions[0].textContent + ' : ' + lu);
+    }
     var c = $('country').value;
     if (!checked('mode')) return show(E.mode);
     var answers = {};
@@ -142,6 +177,7 @@ const test = !SITE.streamathonEndpoint;
       if (q.dataset.required && (!a || !a.length)) return show(E.required.replace('{q}', q.dataset.label));
       answers[q.dataset.id] = a;
     }
+    if (links.length) answers.links = links;
     var age = checked('age');
     if (age === 'under13') return show(E.under13);
     var parent = age !== '18+' ? $('parentEmail').value.trim().toLowerCase() : null;

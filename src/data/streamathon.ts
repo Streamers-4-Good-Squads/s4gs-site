@@ -10,6 +10,7 @@
 //    - venues : événements sur place choisis (clés de onSite) où la question est posée. Absent = tous.
 //    - mode : 'onsite' (seulement sur place), 'online' (seulement en ligne). Absent = les deux.
 //    - required : réponse obligatoire quand la question est affichée.
+//    - showIf : la question n'apparaît que si la question { id } a la réponse { value } (ex. détail des allergies).
 //    Les réponses arrivent dans le champ « answers » des données envoyées, sous l'identifiant (id).
 
 type L = { fr: string; en: string };
@@ -23,6 +24,7 @@ export type StreamQuestion = {
   countries?: string[];
   venues?: string[];
   mode?: 'onsite' | 'online';
+  showIf?: { id: string; value: string };
 };
 
 export const STREAMATHON = {
@@ -50,9 +52,11 @@ export const STREAMATHON = {
       ],
     },
     {
+      // Philippines. En Belgique, la question « loan » la remplace (Allan, 14 déc. 2026).
       id: 'gear',
       type: 'radio',
       required: true,
+      venues: ['PH'],
       mode: 'onsite',
       label: { fr: 'Tu viens avec ton matériel ?', en: 'Will you bring your own gear?' },
       options: [
@@ -60,6 +64,59 @@ export const STREAMATHON = {
         { value: 'part', label: { fr: 'En partie', en: 'Some of it' } },
         { value: 'none', label: { fr: 'Non, j’aurai besoin d’un poste', en: 'No, I will need a setup' } },
       ],
+    },
+    {
+      // Belgique : prêt d'une tour de PC et d'un écran au maximum, rien d'autre (Allan, 14 déc. 2026)
+      id: 'loan',
+      type: 'checkbox',
+      venues: ['BE'],
+      mode: 'onsite',
+      label: { fr: 'Matériel à emprunter sur place (facultatif)', en: 'Gear to borrow on site (optional)' },
+      help: {
+        fr: 'Tu peux emprunter au maximum une tour de PC et un écran. Clavier, souris, casque, micro, webcam et câbles ne sont pas fournis : pense à apporter les tiens. Si tu ne coches rien, on considère que tu viens avec tout ton matériel.',
+        en: 'You can borrow at most one PC tower and one screen. Keyboard, mouse, headset, microphone, webcam and cables are not provided: remember to bring your own. If you tick nothing, we assume you bring all your gear.',
+      },
+      options: [
+        { value: 'pc-tower', label: { fr: 'Une tour de PC', en: 'A PC tower' } },
+        { value: 'screen', label: { fr: 'Un écran', en: 'A screen' } },
+      ],
+    },
+    {
+      // Belgique : les streamers sont nourris sur place (Allan, 14 déc. 2026). Pas de repas vegan.
+      id: 'diet',
+      type: 'radio',
+      required: true,
+      venues: ['BE'],
+      mode: 'onsite',
+      label: { fr: 'Repas : quel est ton régime alimentaire ?', en: 'Meals: what is your diet?' },
+      help: { fr: 'Les repas sont offerts aux streamers pendant l’événement. Nous ne pouvons pas proposer de repas vegan.', en: 'Meals are provided to streamers during the event. We cannot offer vegan meals.' },
+      options: [
+        { value: 'all', label: { fr: 'Je mange de tout', en: 'I eat everything' } },
+        { value: 'vegetarian', label: { fr: 'Végétarien (ni viande ni poisson)', en: 'Vegetarian (no meat or fish)' } },
+        { value: 'no-pork', label: { fr: 'Sans porc', en: 'No pork' } },
+      ],
+    },
+    {
+      id: 'allergy',
+      type: 'radio',
+      required: true,
+      venues: ['BE'],
+      mode: 'onsite',
+      label: { fr: 'As-tu des allergies ou intolérances alimentaires ?', en: 'Do you have any food allergies or intolerances?' },
+      options: [
+        { value: 'no', label: { fr: 'Non', en: 'No' } },
+        { value: 'yes', label: { fr: 'Oui', en: 'Yes' } },
+      ],
+    },
+    {
+      id: 'allergyDetails',
+      type: 'text',
+      required: true,
+      venues: ['BE'],
+      mode: 'onsite',
+      showIf: { id: 'allergy', value: 'yes' },
+      label: { fr: 'Lesquelles ?', en: 'Which ones?' },
+      help: { fr: 'Précise-les (par exemple arachides, gluten, lactose) pour que l’équipe prévoie des repas adaptés.', en: 'Please list them (for example peanuts, gluten, lactose) so the team can plan suitable meals.' },
     },
     {
       // Acompte : seulement pour l'événement sur place aux Philippines (Allan, 11 déc. 2026)

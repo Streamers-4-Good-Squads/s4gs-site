@@ -14,6 +14,7 @@ const fr = {
   language: 'Langue des e-mails',
   platforms: 'Où streames-tu ?', other: 'Autre',
   channel: 'Lien vers ta chaîne principale', channelHelp: 'Par exemple https://twitch.tv/tonpseudo',
+  links: 'Autres liens (facultatif)', linksHelp: 'Tes autres réseaux, pour qu’on puisse te présenter et partager tes contenus.', addLink: '+ Ajouter un lien', removeLink: 'Retirer ce lien', linkPlatform: 'Plateforme', linkUrl: 'Lien',
   mode: 'À quel événement veux-tu participer ?', onsite: 'Sur place', online: 'En ligne, depuis chez moi',
   modeHelp: 'Nous présélectionnons l’événement de ton pays quand il y en a un, mais tu peux en choisir un autre.',
   under13: 'Moins de 13 ans', a1315: '13 à 15 ans', a1617: '16 à 17 ans', a18: '18 ans et plus',
@@ -29,6 +30,7 @@ const fr = {
   err: {
     email: 'Les deux adresses e-mail ne correspondent pas.',
     platform: 'Indique au moins une plateforme.',
+    link: 'Un des autres liens n’est pas valide : choisis la plateforme et colle un lien qui commence par https://',
     mode: 'Choisis l’événement auquel tu veux participer.',
     under13: 'Le Streamathon est ouvert à partir de 13 ans.',
     parent: 'L’e-mail du parent doit être différent du tien.',
@@ -52,6 +54,7 @@ const en: typeof fr = {
   language: 'Email language',
   platforms: 'Where do you stream?', other: 'Other',
   channel: 'Link to your main channel', channelHelp: 'For example https://twitch.tv/yourname',
+  links: 'Other links (optional)', linksHelp: 'Your other social accounts, so we can introduce you and share your content.', addLink: '+ Add a link', removeLink: 'Remove this link', linkPlatform: 'Platform', linkUrl: 'Link',
   mode: 'Which event do you want to join?', onsite: 'On site', online: 'Online, from home',
   modeHelp: 'We preselect the event in your country when there is one, but you can choose another.',
   under13: 'Under 13', a1315: '13 to 15', a1617: '16 to 17', a18: '18 and over',
@@ -67,6 +70,7 @@ const en: typeof fr = {
   err: {
     email: 'The two email addresses do not match.',
     platform: 'Pick at least one platform.',
+    link: 'One of the other links is not valid: choose the platform and paste a link starting with https://',
     mode: 'Choose the event you want to join.',
     under13: 'The Streamathon is open from age 13.',
     parent: 'The parent’s email must be different from yours.',
