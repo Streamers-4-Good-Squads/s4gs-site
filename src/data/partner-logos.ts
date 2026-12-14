@@ -11,7 +11,7 @@ export const PARTNERS: Record<string, PartnerInfo> = {
   "CIIT College": { logo: "/img/partners/ciit-college.webp", url: "https://www.ciit.edu.ph/" },
   "Top Gaming": { logo: "/img/partners/top-gaming.webp", url: "https://www.topgaming.be/" },
   "Manila MeetUps": { logo: "/img/partners/manila-meetups.webp", url: "https://discord.com/servers/twitch-philippines-and-manila-meetups-705123157438234734" },
-  "The Komu TV": { logo: "/img/partners/the-komu-tv.webp" },
+  "The Komu TV": { logo: "/img/partners/the-komu-tv.webp", url: "https://www.thekomu.tv/" },
   "Maxbeat Philippines": { logo: "/img/partners/maxbeat-philippines.webp" },
   "Indie Games Group PH": { logo: "/img/partners/indie-games-group-ph.webp", url: "https://indiegamesphilippines.itch.io/" },
   "Red Cloud Interactive": { logo: "/img/partners/red-cloud-interactive.webp" },
