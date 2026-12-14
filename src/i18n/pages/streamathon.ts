@@ -24,7 +24,15 @@ const fr = {
   image: 'J’accepte que mes streams pendant l’événement soient relayés par S4Gs',
   newsletter: 'Je veux recevoir la newsletter de S4Gs (facultatif)',
   submit: 'Je m’inscris', sending: 'Envoi…',
-  done: 'Merci, ton inscription est enregistrée ! Nous te recontactons dès que les dates et les lieux sont confirmés.',
+  done: 'Merci, ton inscription est enregistrée ! Rendez-vous du 30 avril au 2 mai 2027. Nous te recontactons dès que les lieux sont confirmés.',
+  dc: {
+    h2: 'Rejoins-nous sur Discord',
+    text: 'C’est là que l’équipe partage les informations pratiques et que les streamers se retrouvent avant l’événement.',
+    s4gs: 'Serveur Discord S4Gs',
+    eu: 'Serveur du Streamathon Europe',
+    later: 'Plus tard',
+    close: 'Fermer',
+  },
   doneMinor: 'Merci, ton inscription est enregistrée ! Ton parent ou tuteur légal va recevoir un e-mail pour donner son accord : sans cet accord, tu ne pourras pas participer. Pense à le prévenir.',
   testBanner: 'Mode test : les réponses ne sont envoyées nulle part tant que le CRM n’est pas branché.',
   err: {
@@ -64,7 +72,15 @@ const en: typeof fr = {
   image: 'I agree that S4Gs may share my streams during the event',
   newsletter: 'I want to receive the S4Gs newsletter (optional)',
   submit: 'Register', sending: 'Sending…',
-  done: 'Thank you, your registration is saved! We will get back to you as soon as dates and venues are confirmed.',
+  done: 'Thank you, your registration is saved! See you from 30 April to 2 May 2027. We will get back to you as soon as the venues are confirmed.',
+  dc: {
+    h2: 'Join us on Discord',
+    text: 'This is where the team shares practical information and where streamers meet before the event.',
+    s4gs: 'S4Gs Discord server',
+    eu: 'Streamathon Europe server',
+    later: 'Later',
+    close: 'Close',
+  },
   doneMinor: 'Thank you, your registration is saved! Your parent or legal guardian will receive an email to give their consent: without it, you cannot take part. Remember to tell them.',
   testBanner: 'Test mode: answers are not sent anywhere until the CRM is connected.',
   err: {
