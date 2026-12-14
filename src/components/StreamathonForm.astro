@@ -62,7 +62,7 @@ const test = !SITE.streamathonEndpoint;
           </div>
         ) : (
           <label>{q.label[k]}
-            {q.type === 'textarea' ? <textarea name={`q-${q.id}`} rows="3" maxlength="1000"></textarea> : <input name={`q-${q.id}`} maxlength="200" />}
+            {q.type === 'textarea' ? <textarea name={`q-${q.id}`} rows="3" maxlength="1000"></textarea> : <input name={`q-${q.id}`} maxlength="200" {...(q.tel ? { type: 'tel', autocomplete: 'tel', inputmode: 'tel' } : {})} />}
             {q.help && <small>{q.help[k]}</small>}
           </label>
         )}

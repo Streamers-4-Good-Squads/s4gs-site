@@ -11,6 +11,7 @@
 //    - mode : 'onsite' (seulement sur place), 'online' (seulement en ligne). Absent = les deux.
 //    - required : réponse obligatoire quand la question est affichée.
 //    - showIf : la question n'apparaît que si la question { id } a la réponse { value } (ex. détail des allergies).
+//    - tel : champ texte pour un numéro de téléphone.
 //    Les réponses arrivent dans le champ « answers » des données envoyées, sous l'identifiant (id).
 
 type L = { fr: string; en: string };
@@ -25,6 +26,7 @@ export type StreamQuestion = {
   venues?: string[];
   mode?: 'onsite' | 'online';
   showIf?: { id: string; value: string };
+  tel?: boolean; // champ texte de numéro de téléphone (clavier numérique sur mobile)
 };
 
 export const STREAMATHON = {
@@ -37,6 +39,44 @@ export const STREAMATHON = {
   } as Record<string, L>,
 
   questions: [
+    {
+      // Belgique : présence sur le week-end, pour les repas et le planning (Allan, 14 déc. 2026).
+      // Jours repris de l'édition 2026 (vendredi au dimanche) : à ajuster quand les dates 2027 seront fixées.
+      id: 'days',
+      type: 'checkbox',
+      required: true,
+      venues: ['BE'],
+      mode: 'onsite',
+      label: { fr: 'Quels jours seras-tu présente ou présent ?', en: 'Which days will you be there?' },
+      options: [
+        { value: 'fri', label: { fr: 'Vendredi', en: 'Friday' } },
+        { value: 'sat', label: { fr: 'Samedi', en: 'Saturday' } },
+        { value: 'sun', label: { fr: 'Dimanche', en: 'Sunday' } },
+      ],
+    },
+    {
+      id: 'arrival',
+      type: 'text',
+      required: true,
+      venues: ['BE'],
+      mode: 'onsite',
+      label: { fr: 'Heures d’arrivée et de départ prévues', en: 'Planned arrival and departure times' },
+      help: { fr: 'Même approximatives, par exemple « samedi 10 h - dimanche 18 h ». Tu pourras les préciser plus tard.', en: 'Even rough ones, for example “Saturday 10 am - Sunday 6 pm”. You can update them later.' },
+    },
+    {
+      id: 'transport',
+      type: 'radio',
+      required: true,
+      venues: ['BE'],
+      mode: 'onsite',
+      label: { fr: 'Comment viendras-tu ?', en: 'How will you get there?' },
+      options: [
+        { value: 'car', label: { fr: 'En voiture (besoin d’une place de parking)', en: 'By car (parking space needed)' } },
+        { value: 'public', label: { fr: 'En transports en commun', en: 'By public transport' } },
+        { value: 'dropoff', label: { fr: 'Quelqu’un me dépose', en: 'Someone drops me off' } },
+        { value: 'other', label: { fr: 'Autre', en: 'Other' } },
+      ],
+    },
     {
       id: 'room',
       type: 'radio',
@@ -73,8 +113,8 @@ export const STREAMATHON = {
       mode: 'onsite',
       label: { fr: 'Matériel à emprunter sur place (facultatif)', en: 'Gear to borrow on site (optional)' },
       help: {
-        fr: 'Tu peux emprunter au maximum une tour de PC et un écran. Clavier, souris, casque, micro, webcam et câbles ne sont pas fournis : pense à apporter les tiens. Si tu ne coches rien, on considère que tu viens avec tout ton matériel.',
-        en: 'You can borrow at most one PC tower and one screen. Keyboard, mouse, headset, microphone, webcam and cables are not provided: remember to bring your own. If you tick nothing, we assume you bring all your gear.',
+        fr: 'Tu peux emprunter au maximum une tour de PC et un écran. Clavier, souris, casque, micro et webcam ne sont pas fournis : pense à apporter les tiens. Les multiprises, câbles réseau et autres câbles de branchement sont prévus sur place. Si tu ne coches rien, on considère que tu viens avec tout ton matériel.',
+        en: 'You can borrow at most one PC tower and one screen. Keyboard, mouse, headset, microphone and webcam are not provided: remember to bring your own. Power strips, network cables and other connection cables are provided on site. If you tick nothing, we assume you bring all your gear.',
       },
       options: [
         { value: 'pc-tower', label: { fr: 'Une tour de PC', en: 'A PC tower' } },
@@ -119,6 +159,43 @@ export const STREAMATHON = {
       help: { fr: 'Précise-les (par exemple arachides, gluten, lactose) pour que l’équipe prévoie des repas adaptés.', en: 'Please list them (for example peanuts, gluten, lactose) so the team can plan suitable meals.' },
     },
     {
+      id: 'tshirt',
+      type: 'radio',
+      required: true,
+      venues: ['BE'],
+      mode: 'onsite',
+      label: { fr: 'Taille de t-shirt', en: 'T-shirt size' },
+      options: ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'].map((t) => ({ value: t.toLowerCase(), label: { fr: t, en: t } })),
+    },
+    {
+      // Contact d'urgence : important pour les personnes mineures (Allan, 14 déc. 2026)
+      id: 'emergencyName',
+      type: 'text',
+      required: true,
+      venues: ['BE'],
+      mode: 'onsite',
+      label: { fr: 'Contact d’urgence : nom et lien avec toi', en: 'Emergency contact: name and relationship' },
+      help: { fr: 'Une personne que l’équipe peut joindre pendant l’événement, par exemple « Marie Dupont, mère ».', en: 'Someone the team can reach during the event, for example “Mary Smith, mother”.' },
+    },
+    {
+      id: 'emergencyPhone',
+      type: 'text',
+      tel: true,
+      required: true,
+      venues: ['BE'],
+      mode: 'onsite',
+      label: { fr: 'Contact d’urgence : téléphone', en: 'Emergency contact: phone' },
+    },
+    {
+      id: 'phone',
+      type: 'text',
+      tel: true,
+      venues: ['BE'],
+      mode: 'onsite',
+      label: { fr: 'Ton numéro de téléphone (facultatif)', en: 'Your phone number (optional)' },
+      help: { fr: 'Pour te joindre le jour même.', en: 'So we can reach you on the day.' },
+    },
+    {
       // Acompte : seulement pour l'événement sur place aux Philippines (Allan, 11 déc. 2026)
       id: 'retainer',
       type: 'checkbox',
@@ -138,6 +215,59 @@ export const STREAMATHON = {
       mode: 'onsite',
       label: { fr: 'Besoins particuliers sur place (facultatif)', en: 'Specific needs on site (optional)' },
       help: { fr: 'Accessibilité, alimentation, horaires… pour qu’on puisse s’organiser.', en: 'Accessibility, food, timing… so we can plan ahead.' },
+    },
+    // Questions pour tout le monde, sur place et en ligne (Allan, 14 déc. 2026)
+    {
+      id: 'discord',
+      type: 'text',
+      required: true,
+      label: { fr: 'Ton pseudo Discord', en: 'Your Discord username' },
+      help: { fr: 'Pour la coordination avec l’équipe et les autres streamers.', en: 'For coordination with the team and the other streamers.' },
+    },
+    {
+      id: 'streamLang',
+      type: 'checkbox',
+      label: { fr: 'Langue de tes streams (facultatif)', en: 'Language of your streams (optional)' },
+      options: [
+        { value: 'fr', label: { fr: 'Français', en: 'French' } },
+        { value: 'nl', label: { fr: 'Néerlandais', en: 'Dutch' } },
+        { value: 'en', label: { fr: 'Anglais', en: 'English' } },
+        { value: 'other', label: { fr: 'Autre', en: 'Other' } },
+      ],
+    },
+    {
+      id: 'firstTime',
+      type: 'radio',
+      label: { fr: 'Est-ce ta première participation à un Streamathon S4Gs ? (facultatif)', en: 'Is this your first S4Gs Streamathon? (optional)' },
+      options: [
+        { value: 'yes', label: { fr: 'Oui', en: 'Yes' } },
+        { value: 'no', label: { fr: 'Non, j’ai déjà participé', en: 'No, I have taken part before' } },
+      ],
+    },
+    {
+      id: 'collab',
+      type: 'radio',
+      label: { fr: 'Aimerais-tu faire des streams communs avec d’autres streamers ? (facultatif)', en: 'Would you like to do joint streams with other streamers? (optional)' },
+      options: [
+        { value: 'yes', label: { fr: 'Oui', en: 'Yes' } },
+        { value: 'maybe', label: { fr: 'Peut-être', en: 'Maybe' } },
+        { value: 'no', label: { fr: 'Non', en: 'No' } },
+      ],
+    },
+    {
+      id: 'shared',
+      type: 'radio',
+      label: { fr: 'Streames-tu à plusieurs sur ta chaîne ? (facultatif)', en: 'Do several people stream on your channel? (optional)' },
+      options: [
+        { value: 'no', label: { fr: 'Non, je streame seule ou seul', en: 'No, I stream alone' } },
+        { value: 'yes', label: { fr: 'Oui, nous sommes plusieurs', en: 'Yes, there are several of us' } },
+      ],
+    },
+    {
+      id: 'sharedDetails',
+      type: 'text',
+      showIf: { id: 'shared', value: 'yes' },
+      label: { fr: 'Combien êtes-vous, et qui participera au Streamathon ? (facultatif)', en: 'How many of you are there, and who will take part in the Streamathon? (optional)' },
     },
   ] as StreamQuestion[],
 };
