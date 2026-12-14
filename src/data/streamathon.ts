@@ -12,6 +12,7 @@
 //    - required : réponse obligatoire quand la question est affichée.
 //    - showIf : la question n'apparaît que si la question { id } a la réponse { value } (ex. détail des allergies).
 //    - tel : champ texte pour un numéro de téléphone.
+//    - notice : texte d'aide mis en évidence (ex. acompte aux Philippines, retour de Nico du 14 déc. 2026).
 //    Les réponses arrivent dans le champ « answers » des données envoyées, sous l'identifiant (id).
 
 type L = { fr: string; en: string };
@@ -27,6 +28,7 @@ export type StreamQuestion = {
   mode?: 'onsite' | 'online';
   showIf?: { id: string; value: string };
   tel?: boolean; // champ texte de numéro de téléphone (clavier numérique sur mobile)
+  notice?: boolean; // texte d'aide mis en évidence (plus grand, encadré), pour une information à ne pas manquer
 };
 
 export const STREAMATHON = {
@@ -196,18 +198,34 @@ export const STREAMATHON = {
       help: { fr: 'Pour te joindre le jour même.', en: 'So we can reach you on the day.' },
     },
     {
-      // Acompte : seulement pour l'événement sur place aux Philippines (Allan, 11 déc. 2026)
+      // Acompte : seulement pour l'événement sur place aux Philippines (Allan, 11 déc. 2026).
+      // En anglais « retainer » et texte mis en évidence (retour de Nico, 14 déc. 2026).
       id: 'retainer',
       type: 'checkbox',
       required: true,
+      notice: true,
       venues: ['PH'],
       mode: 'onsite',
-      label: { fr: 'Acompte pour participer sur place aux Philippines', en: 'Deposit to take part on site in the Philippines' },
+      label: { fr: 'Acompte pour participer sur place aux Philippines', en: 'Retainer to take part on site in the Philippines' },
       help: {
         fr: 'Pour confirmer ta place sur place, un acompte de l’équivalent de 3 € est demandé, payé en pesos philippins. Ce n’est pas un don. L’équipe te communiquera le montant exact et comment le payer.',
-        en: 'To confirm your on-site spot, a deposit equivalent to €3 is required, paid in Philippine pesos. It is not a donation. The team will tell you the exact amount and how to pay.',
+        en: 'To confirm your on-site spot, a retainer equivalent to €3 is required, paid in Philippine pesos. It is not a donation. The team will tell you the exact amount and how to pay.',
       },
-      options: [{ value: 'accepted', label: { fr: 'J’accepte de payer cet acompte', en: 'I agree to pay this deposit' } }],
+      options: [{ value: 'accepted', label: { fr: 'J’accepte de payer cet acompte', en: 'I agree to pay this retainer' } }],
+    },
+    {
+      // Philippines : repas sur place au choix (retour de Nico, 14 déc. 2026). Rien de coché = pas de repas.
+      id: 'mealsPH',
+      type: 'checkbox',
+      venues: ['PH'],
+      mode: 'onsite',
+      label: { fr: 'Coche les repas que tu souhaites prendre sur place', en: 'Tick the meals you wish to have on site' },
+      options: [
+        { value: 'sat-lunch', label: { fr: 'Déjeuner du samedi', en: 'Saturday lunch' } },
+        { value: 'sun-lunch', label: { fr: 'Déjeuner du dimanche', en: 'Sunday lunch' } },
+        { value: 'sat-snack', label: { fr: 'Collation du samedi', en: 'Saturday snack' } },
+        { value: 'sun-snack', label: { fr: 'Collation du dimanche', en: 'Sunday snack' } },
+      ],
     },
     {
       id: 'needs',

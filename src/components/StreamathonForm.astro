@@ -58,7 +58,7 @@ const test = !SITE.streamathonEndpoint;
         {q.type === 'radio' || q.type === 'checkbox' ? (
           <div class="opts"><span class="lab">{q.label[k]}</span>
             {q.options?.map((o) => <label class="chk"><input type={q.type} name={`q-${q.id}`} value={o.value} /> <span>{o.label[k]}</span></label>)}
-            {q.help && <small>{q.help[k]}</small>}
+            {q.help && <small class={q.notice ? 'note' : undefined}>{q.help[k]}</small>}
           </div>
         ) : (
           <label>{q.label[k]}
