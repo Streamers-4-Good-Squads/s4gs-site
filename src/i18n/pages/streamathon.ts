@@ -3,8 +3,8 @@ const fr = {
   title: 'Streamathon 2027 : inscription des streamers | Streamers 4 Good Squads',
   description: 'Inscris-toi comme streamer au S4Gs Streamathon 2027, sur place ou en ligne.',
   h1: 'Streamathon 2027 : stream avec nous',
-  when: 'Avril 2027',
-  lead: 'Un week-end de 48 heures de stream pour la mission de S4Gs, en avril 2027. Dates exactes et lieux à confirmer : ton inscription nous aide à préparer l’édition.',
+  when: '30 avril - 2 mai 2027',
+  lead: 'Un week-end de 48 heures de stream pour la mission de S4Gs, du 30 avril au 2 mai 2027. Lieux à confirmer : ton inscription nous aide à préparer l’édition.',
   intro: [
     'Le Streamathon est ouvert aux streamers de toutes les plateformes. Selon ton pays, tu pourras nous rejoindre sur place ou participer en ligne depuis chez toi.',
     'Nous te recontacterons dès que les dates et les lieux seront confirmés.',
@@ -43,8 +43,8 @@ const en: typeof fr = {
   title: 'Streamathon 2027: streamer registration | Streamers 4 Good Squads',
   description: 'Register as a streamer for the S4Gs Streamathon 2027, on site or online.',
   h1: 'Streamathon 2027: stream with us',
-  when: 'April 2027',
-  lead: 'A 48-hour stream weekend for the S4Gs mission, in April 2027. Exact dates and venues to be confirmed: your registration helps us prepare the edition.',
+  when: '30 April - 2 May 2027',
+  lead: 'A 48-hour stream weekend for the S4Gs mission, from 30 April to 2 May 2027. Venues to be confirmed: your registration helps us prepare the edition.',
   intro: [
     'The Streamathon is open to streamers from every platform. Depending on your country, you can join us on site or take part online from home.',
     'We will get back to you as soon as dates and venues are confirmed.',

@@ -36,7 +36,7 @@ export const assocEn: AssocStrings = {
       kick: 'Calendar', h2: 'Upcoming and archive', upcoming: 'Upcoming', past: 'Archive',
       items: [
         { iso: '2026-12-27', end: '2027-01-31', t: 'S4Gs Mobile Cup 2027', p: 'Free online mobile tournament: Clash Royale and Brawl Stars.', link: 'mobile-cup' },
-        { label: 'April 2027', t: 'S4Gs Streamathon 2027', p: 'Exact weekend and venue to be confirmed.' },
+        { label: '30 April - 2 May 2027', t: 'S4Gs Streamathon 2027', p: 'In Belgium, the Philippines and online. Venues to be confirmed.' },
         { iso: '2026-11-20', end: '2026-11-22', t: 'S4Gs Streamathon 2026', p: 'A 48-hour stream weekend, in Namur at Pixiels’ premises, in Manila at CIIT College and online, for Aid for Youth Philippines.', past: true },
       ],
     },

@@ -216,19 +216,19 @@
       "past": false
     },
     {
-      "iso": "",
-      "end": "",
+      "iso": "2027-04-30",
+      "end": "2027-05-02",
       "label": {
-        "fr": "Avril 2027",
-        "en": "April 2027"
+        "fr": "",
+        "en": ""
       },
       "t": {
         "fr": "S4Gs Streamathon 2027",
         "en": "S4Gs Streamathon 2027"
       },
       "p": {
-        "fr": "Week-end exact et lieu à confirmer.",
-        "en": "Exact weekend and venue to be confirmed."
+        "fr": "En Belgique, aux Philippines et en ligne. Lieux à confirmer.",
+        "en": "In Belgium, the Philippines and online. Venues to be confirmed."
       },
       "link": "streamathon",
       "past": false

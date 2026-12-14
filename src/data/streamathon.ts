@@ -41,7 +41,7 @@ export const STREAMATHON = {
   questions: [
     {
       // Belgique : présence sur le week-end, pour les repas et le planning (Allan, 14 déc. 2026).
-      // Jours repris de l'édition 2026 (vendredi au dimanche) : à ajuster quand les dates 2027 seront fixées.
+      // Édition 2027 : du vendredi 30 avril au dimanche 2 mai 2027 (Allan, 14 déc. 2026).
       id: 'days',
       type: 'checkbox',
       required: true,
@@ -49,9 +49,9 @@ export const STREAMATHON = {
       mode: 'onsite',
       label: { fr: 'Quels jours seras-tu présente ou présent ?', en: 'Which days will you be there?' },
       options: [
-        { value: 'fri', label: { fr: 'Vendredi', en: 'Friday' } },
-        { value: 'sat', label: { fr: 'Samedi', en: 'Saturday' } },
-        { value: 'sun', label: { fr: 'Dimanche', en: 'Sunday' } },
+        { value: 'fri', label: { fr: 'Vendredi 30 avril', en: 'Friday 30 April' } },
+        { value: 'sat', label: { fr: 'Samedi 1er mai', en: 'Saturday 1 May' } },
+        { value: 'sun', label: { fr: 'Dimanche 2 mai', en: 'Sunday 2 May' } },
       ],
     },
     {

@@ -36,7 +36,7 @@ export const assocFr: AssocStrings = {
       kick: 'Calendrier', h2: 'À venir et archives', upcoming: 'À venir', past: 'Archives',
       items: [
         { iso: '2026-12-27', end: '2027-01-31', t: 'S4Gs Mobile Cup 2027', p: 'Tournoi mobile gratuit en ligne : Clash Royale et Brawl Stars.', link: 'mobile-cup' },
-        { label: 'Avril 2027', t: 'S4Gs Streamathon 2027', p: 'Week-end exact et lieu à confirmer.' },
+        { label: '30 avril - 2 mai 2027', t: 'S4Gs Streamathon 2027', p: 'En Belgique, aux Philippines et en ligne. Lieux à confirmer.' },
         { iso: '2026-11-20', end: '2026-11-22', t: 'S4Gs Streamathon 2026', p: 'Un week-end de 48 heures de stream, à Namur dans les locaux de Pixiels, à Manille au CIIT College et en ligne, au profit d’Aid for Youth Philippines.', past: true },
       ],
     },
