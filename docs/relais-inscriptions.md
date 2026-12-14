@@ -68,3 +68,10 @@ Valeurs en place : application `S4Gs relais e-mails`, ID d'application `375915b0
 - Rappels aux joueuses et joueurs avant chaque week-end (J-7, J-1, H-1) : à ajouter quand la plateforme de tournoi et les horaires de check-in seront connus.
 - Rapprochement automatique des équipes Brawl Stars (trois inscriptions qui se citent) : visible pour l'instant dans le CRM via le nom d'équipe.
 - Alerte au staff en cas d'échec : l'onglet « Inscriptions » affiche les e-mails non envoyés.
+
+
+## Import automatique dans le CRM (14 déc. 2026)
+- Route `GET /export?since=<date ISO>` du Worker, protégée par l'en-tête `X-Export-Key` (secret Cloudflare `EXPORT_KEY`, au moins 32 caractères). Même format que `/registrations`. Sans `EXPORT_KEY`, la route répond 503.
+- Une tâche planifiée Claude (toutes les 4 heures, en permanence) lit les inscriptions modifiées depuis le dernier passage et dépose le lot dans la base du CRM (collection `imports_site`). La date du dernier export lu est gardée dans le document `config/import_site` du CRM.
+- Le CRM importe chaque lot dès qu'une personne qui peut modifier l'ouvre, avec la même logique que le bouton « Importer les inscriptions du site », puis supprime le lot. Le bouton manuel reste disponible.
+- La clé n'est jamais écrite dans le dépôt ni dans un message : seulement dans Cloudflare et dans le coffre de l'environnement Claude (en-tête injecté par le proxy).

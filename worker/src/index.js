@@ -173,6 +173,7 @@ function checkLayout(c) {
 //   GET  /count        nombre d'inscriptions Mobile Cup { count }
 // Route réservée à l'équipe (connexion Microsoft @s4gs.org) :
 //   GET  /registrations  liste complète, pour l'espace équipe et l'import dans le CRM
+//   GET  /export     même liste, avec ?since=, protégée par la clé X-Export-Key (secret EXPORT_KEY) : import automatique dans le CRM
 // Réglages : liaison D1 « DB » ; e-mails par Microsoft Graph depuis MAIL_FROM (contact@s4gs.org) avec
 // MAIL_CLIENT_ID et le secret MAIL_CLIENT_SECRET (application Entra limitée à cette boîte) ; MAIL_REPLY_TO = adresse de réponse
 // (contact@s4gs.org) ; SITE_URL = adresse du site.
@@ -474,6 +475,20 @@ async function listRegistrations(env, url, json) {
   return json({ version: 1, exportedAt: nowIso(), count: items.length, items });
 }
 
+// ---------- Export automatique vers le CRM (tâche planifiée toutes les 4 heures, Allan, 14 déc. 2026) ----------
+// GET /export?since=AAAA-MM-JJ... avec l'en-tête X-Export-Key = secret EXPORT_KEY (Cloudflare). Pas de connexion Microsoft :
+// appelé par la tâche planifiée, jamais par un navigateur (pas de CORS). Même format que /registrations.
+async function exportRegs(req, env, url) {
+  const out = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+  if (req.method !== 'GET') return out({ error: 'Méthode non autorisée' }, 405);
+  if (!env.EXPORT_KEY || env.EXPORT_KEY.length < 32) return out({ error: 'Export non configuré (secret EXPORT_KEY)' }, 503);
+  const enc = new TextEncoder(), a = enc.encode(req.headers.get('X-Export-Key') || ''), b = enc.encode(env.EXPORT_KEY);
+  let diff = a.length ^ b.length;
+  for (let i = 0; i < b.length; i++) diff |= (a[i] || 0) ^ b[i];
+  if (diff) return out({ error: 'Clé refusée' }, 401);
+  return listRegistrations(env, url, out);
+}
+
 // ---------- Relances (déclencheur planifié, une fois par jour) ----------
 // Parent sans réponse : relance à J+3 et J+7, puis 48 heures avant le premier check-in de l'événement
 async function reminders(env) {
@@ -492,6 +507,9 @@ async function reminders(env) {
 export default {
   async fetch(req, env) {
     // Réglage manquant : message clair plutôt qu'une erreur technique
+    if (new URL(req.url).pathname === '/export') {
+      try { return await exportRegs(req, env, new URL(req.url)); } catch (e) { return new Response(JSON.stringify({ error: e.message || 'Erreur' }), { status: 500, headers: { 'Content-Type': 'application/json' } }); }
+    }
     const missing = ['TENANT_ID', 'CLIENT_ID', 'EMAIL_DOMAIN', 'ALLOWED_ORIGINS', 'GH_REPO', 'GH_BRANCH', 'GH_TOKEN'].filter((k) => !env[k]);
     if (missing.length) return new Response(JSON.stringify({ error: 'Réglage manquant dans Cloudflare : ' + missing.join(', ') }), { status: 500, headers: { 'Content-Type': 'application/json' } });
     const origin = req.headers.get('Origin') || '';
