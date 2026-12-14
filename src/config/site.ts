@@ -17,6 +17,8 @@ export const SITE = {
     tiktok: 'https://www.tiktok.com/@s4gsquads_',
   },
   discordUrl: 'https://discord.gg/ry5AaASSy4',
+  // Serveur Discord du Streamathon Europe (Allan, 14 déc. 2026), proposé après l'inscription au Streamathon
+  discordStreamathonEU: 'https://discord.gg/GsvTKSM3GW',
   // Adresse unique de l'association (contact, tournois, e-mails envoyés par le relais d'inscriptions)
   contactEmail: 'contact@s4gs.org',
   // Siège de l'ASBL : 4130 = commune d'Esneux (Tilff en fait partie)

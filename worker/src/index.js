@@ -181,6 +181,7 @@ function checkLayout(c) {
 // Sans réglage e-mail, les inscriptions sont quand même enregistrées et l'échec est noté (mail_error).
 // =====================================================================
 const MC = 'mobile-cup-2027', ST = 'streamathon-2027';
+const DISCORD_ST_EU = 'https://discord.gg/GsvTKSM3GW';
 const ZONES = {
   europe: 'AD AL AT BA BE BG CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM UA'.split(' '),
   americas: 'US CA MX AR BB BO BR BS BZ CL CO CR DO EC GT GY HN JM NI PA PE PR PY SR SV TT UY VE'.split(' '),
@@ -387,10 +388,12 @@ function mailPlayer(env, d, kind) {
   ], env) };
   const parts = [fr ? `Bonjour ${h(d.nickname)},` : `Hi ${h(d.nickname)},`,
     // Inscription directe pour la Mobile Cup et le Streamathon (Allan, 11 déc. 2026)
-    fr ? `Ton inscription à la ${ev} est bien enregistrée.` : `Your registration for the ${ev} is confirmed.`, summary(d, lang)];
+    fr ? `Ton inscription ${d.event === MC ? 'à la' : 'au'} ${ev} est bien enregistrée.` : `Your registration for the ${ev} is confirmed.`, summary(d, lang)];
   if (d.event === MC) parts.push((fr ? 'Rejoins le Discord S4Gs pour recevoir les informations des matchs : ' : 'Join the S4Gs Discord to receive match information: ') + link(discord),
     fr ? 'Le lien vers la plateforme du tournoi t’est envoyé avant les qualifications.' : 'The link to the tournament platform will be sent to you before the qualifiers.');
-  else parts.push(fr ? 'Date et lieu à confirmer : l’équipe te recontacte avec les détails.' : 'Date and venue to be confirmed: the team will contact you with the details.');
+  // Streamathon 2027 : du 30 avril au 2 mai 2027, serveurs Discord S4Gs et Streamathon Europe (Allan, 14 déc. 2026)
+  else parts.push(fr ? 'Rendez-vous du 30 avril au 2 mai 2027. Lieux à confirmer : l’équipe te recontacte avec les détails.' : 'See you from 30 April to 2 May 2027. Venues to be confirmed: the team will contact you with the details.',
+    (fr ? 'Rejoins le Discord S4Gs : ' : 'Join the S4Gs Discord: ') + link(discord) + (d.venue === 'PH' ? '' : (fr ? '<br>et le serveur du Streamathon Europe : ' : '<br>and the Streamathon Europe server: ') + link(DISCORD_ST_EU)));
   if (d.minor) parts.push(fr ? 'Tu as moins de 18 ans : nous avons envoyé une demande d’accord à la personne responsable de toi. Sans son accord avant le check-in, tu ne pourras pas participer.' : 'You are under 18: we have sent a consent request to your parent or guardian. Without their consent before check-in, you cannot take part.');
   // Ukraine (décision d'Éric, 3 déc. 2026) : aucune demande de don ni compétition de collecte
   else if (d.country !== 'UA') parts.push(MISSION[lang] + ' ' + (fr ? 'Si tu le souhaites, tu peux soutenir la mission : ' : 'If you wish, you can support the mission: ') + link(`${site}/${lang}/donate/`) + (fr ? '. Un don ne donne aucun avantage dans la compétition.' : '. A donation gives no advantage in the competition.'));
@@ -401,10 +404,10 @@ function mailPlayer(env, d, kind) {
 function mailParent(env, d, token, reminder) {
   const lang = langOf(d.emailLang), fr = lang === 'fr', site = (env.SITE_URL || 'https://s4gs.org').replace(/\/$/, ''), ev = evName(d.event, lang);
   const u = `${site}/${lang}/parents/?t=${encodeURIComponent(token)}` + (d.event === ST ? '&e=streamathon' : '');
-  const what = d.event === MC ? (fr ? 'un tournoi mobile gratuit et en ligne (Clash Royale, Brawl Stars)' : 'a free online mobile tournament (Clash Royale, Brawl Stars)') : (fr ? 'un événement de stream solidaire' : 'a fundraising streaming event');
+  const what = d.event === MC ? (fr ? 'un tournoi mobile gratuit et en ligne (Clash Royale, Brawl Stars)' : 'a free online mobile tournament (Clash Royale, Brawl Stars)') : (fr ? 'un marathon de stream solidaire du 30 avril au 2 mai 2027' : 'a fundraising stream marathon from 30 April to 2 May 2027');
   return { subject: (reminder ? (fr ? 'Rappel : ' : 'Reminder: ') : '') + (fr ? `Accord parental demandé : ${ev}` : `Parental consent requested: ${ev}`), html: layout(lang, ev, [
     fr ? 'Bonjour,' : 'Hello,',
-    fr ? `${h(d.nickname)} demande à participer à la ${ev}, ${what}, organisé par Streamers 4 Good Squads ASBL, association belge. Votre adresse a été indiquée comme celle d’un parent ou de la personne responsable légale.` : `${h(d.nickname)} has asked to take part in the ${ev}, ${what}, run by Streamers 4 Good Squads ASBL, a Belgian non-profit. Your address was given as that of a parent or legal guardian.`,
+    fr ? `${h(d.nickname)} demande à participer ${d.event === MC ? 'à la' : 'au'} ${ev}, ${what}, organisé par Streamers 4 Good Squads ASBL, association belge. Votre adresse a été indiquée comme celle d’un parent ou de la personne responsable légale.` : `${h(d.nickname)} has asked to take part in the ${ev}, ${what}, run by Streamers 4 Good Squads ASBL, a Belgian non-profit. Your address was given as that of a parent or legal guardian.`,
     fr ? 'Pour une personne de 13 à 17 ans, votre accord est nécessaire avant le check-in. Donner ou refuser votre accord : ' : 'For a person aged 13 to 17, your consent is required before check-in. Give or refuse consent: ',
     link(u, fr ? 'Répondre à la demande' : 'Answer the request'),
     fr ? 'Vous pourrez retirer votre accord à tout moment : ' + link(u + '&withdraw=1', 'retirer l’accord') + '. Si vous ne connaissez pas cette personne, ignorez cet e-mail : aucune participation n’est validée sans accord.' : 'You can withdraw your consent at any time: ' + link(u + '&withdraw=1', 'withdraw consent') + '. If you do not know this person, ignore this email: no participation is confirmed without consent.',
@@ -416,7 +419,7 @@ function mailParentConfirm(env, d) {
   const lang = langOf(d.emailLang), fr = lang === 'fr', ev = evName(d.event, lang);
   return { subject: fr ? `Accord enregistré : ${ev}` : `Consent recorded: ${ev}`, html: layout(lang, ev, [
     fr ? 'Bonjour,' : 'Hello,',
-    fr ? `Votre accord pour la participation de ${h(d.nickname)} à la ${ev} est enregistré. Merci.` : `Your consent for ${h(d.nickname)} to take part in the ${ev} has been recorded. Thank you.`,
+    fr ? `Votre accord pour la participation de ${h(d.nickname)} ${d.event === MC ? 'à la' : 'au'} ${ev} est enregistré. Merci.` : `Your consent for ${h(d.nickname)} to take part in the ${ev} has been recorded. Thank you.`,
     fr ? 'Vous pouvez le retirer à tout moment depuis le lien reçu dans le premier e-mail, ou en écrivant à l’équipe.' : 'You can withdraw it at any time from the link in the first email, or by writing to the team.',
   ], env) };
 }
