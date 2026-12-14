@@ -158,7 +158,7 @@ export const STREAMATHON = {
       mode: 'onsite',
       showIf: { id: 'allergy', value: 'yes' },
       label: { fr: 'Lesquelles ?', en: 'Which ones?' },
-      help: { fr: 'Précise-les (par exemple arachides, gluten, lactose) pour que l’équipe prévoie des repas adaptés.', en: 'Please list them (for example peanuts, gluten, lactose) so the team can plan suitable meals.' },
+      help: { fr: 'Précise-les (par exemple arachides, gluten, lactose). En les indiquant, tu acceptes que l’équipe utilise cette information uniquement pour préparer tes repas.', en: 'Please list them (for example peanuts, gluten, lactose). By providing them, you agree that the team uses this information only to prepare your meals.' },
     },
     {
       id: 'tshirt',
