@@ -64,6 +64,12 @@ Valeurs en place : application `S4Gs relais e-mails`, ID d'application `375915b0
 - **Compteur** : `GET /count` renvoie `{ "count": n }` (inscriptions Mobile Cup non refusées ni retirées), utilisable plus tard par la page Mobile Cup.
 - **Données personnelles** : la base est sur le compte Cloudflare de l'association. Après l'événement, vider la table (Console D1 : `DELETE FROM registrations WHERE event = 'mobile-cup-2027';`) dans le délai annoncé par la politique de confidentialité, qui doit citer Cloudflare (relais et base), Microsoft (e-mails) et le CRM (claude.ai).
 
+## Candidatures de bénévoles (route `/volunteer`, 14 déc. 2026)
+- Page `/fr/volunteer/` et `/en/volunteer/`. Contrôles : pseudo, e-mail, pays, tranche d'âge `16-17` ou `18+` (moins de 16 ans refusé, **proposition à valider**), au moins une mission (`referee`, `moderation`, `cast`, `content`, `onsite`, `translation`, `other`), consentement de confidentialité.
+- Même table D1 (`event = 'volunteer-2027'`, numéro `BV27-…`, statut `validated`), même limite de débit. Aucun changement de schéma.
+- E-mails : confirmation à la personne, copie à l'équipe sur `MAIL_REPLY_TO` (contact@s4gs.org). Les candidatures apparaissent dans l'onglet « Inscriptions » de l'espace équipe ; l'import du CRM les ignore (événement inconnu du CRM).
+- **Branchement** : recopier `worker/src/index.js` dans Cloudflare (Edit code, Deploy), faire un envoi de test depuis `/fr/volunteer/?test=1` après avoir renseigné l'adresse, puis renseigner `volunteerEndpoint` (`https://s4gs-admin.s4gsquads.workers.dev/volunteer`) dans `src/config/site.ts`. Avant cela, la page invite à écrire à contact@s4gs.org et n'est pas indexée.
+
 ## 6. Pas encore fait
 - Rappels aux joueuses et joueurs avant chaque week-end (J-7, J-1, H-1) : à ajouter quand la plateforme de tournoi et les horaires de check-in seront connus.
 - Rapprochement automatique des équipes Brawl Stars (trois inscriptions qui se citent) : visible pour l'instant dans le CRM via le nom d'équipe.

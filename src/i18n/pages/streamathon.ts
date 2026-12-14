@@ -33,6 +33,8 @@ const fr = {
     later: 'Plus tard',
     close: 'Fermer',
   },
+  // Page de remerciement /streamathon/merci/ (adresse propre, pour mesurer les inscriptions venues des annonces)
+  thanks: { title: 'Inscription enregistrée : Streamathon 2027 | Streamers 4 Good Squads', h1: 'Merci, à bientôt au Streamathon !', back: 'Retour au Streamathon' },
   doneMinor: 'Merci, ton inscription est enregistrée ! Ton parent ou tuteur légal va recevoir un e-mail pour donner son accord : sans cet accord, tu ne pourras pas participer. Pense à le prévenir.',
   testBanner: 'Mode test : les réponses ne sont envoyées nulle part tant que le CRM n’est pas branché.',
   err: {
@@ -81,6 +83,7 @@ const en: typeof fr = {
     later: 'Later',
     close: 'Close',
   },
+  thanks: { title: 'Registration saved: Streamathon 2027 | Streamers 4 Good Squads', h1: 'Thank you, see you at the Streamathon!', back: 'Back to the Streamathon' },
   doneMinor: 'Thank you, your registration is saved! Your parent or legal guardian will receive an email to give their consent: without it, you cannot take part. Remember to tell them.',
   testBanner: 'Test mode: answers are not sent anywhere until the CRM is connected.',
   err: {

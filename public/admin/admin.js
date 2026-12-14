@@ -100,7 +100,7 @@
     if (tab === 'stats') h = '<h2>Chiffres clés</h2><button class="add" type="button" data-add="stats">+ Ajouter un chiffre</button>' + data.stats.map(function (s, i) {
       return '<div class="it"><div class="r2">' + F('Valeur', 'stats.' + i + '.v') + '<span></span></div>' + FB('Libellé', 'stats.' + i + '.l') + DEL('stats', i) + '</div>';
     }).join('');
-    if (tab === 'regs') h = '<h2>Inscriptions reçues par le site</h2><p class="small">Mobile Cup et Streamathon, enregistrées par le relais (base Cloudflare). Lecture seule : les statuts changent avec les accords parentaux. « Fichier pour le CRM » se charge ensuite dans le CRM S4Gs avec « Importer les inscriptions du site ».</p><div id="regs"><p class="small">Chargement…</p></div>';
+    if (tab === 'regs') h = '<h2>Inscriptions reçues par le site</h2><p class="small">Mobile Cup, Streamathon et candidatures de bénévoles, enregistrées par le relais (base Cloudflare). Lecture seule : les statuts changent avec les accords parentaux. « Fichier pour le CRM » se charge ensuite dans le CRM S4Gs avec « Importer les inscriptions du site ».</p><div id="regs"><p class="small">Chargement…</p></div>';
     return h;
   }
 
@@ -113,7 +113,7 @@
     api('/registrations').then(function (j) {
       regs = j; var by = {};
       j.items.forEach(function (x) { var k = x.event + '|' + x.status; by[k] = (by[k] || 0) + 1; });
-      var ev = { 'mobile-cup-2027': 'Mobile Cup 2027', 'streamathon-2027': 'Streamathon 2027' };
+      var ev = { 'mobile-cup-2027': 'Mobile Cup 2027', 'streamathon-2027': 'Streamathon 2027', 'volunteer-2027': 'Bénévoles' };
       var counts = Object.keys(by).sort().map(function (k) { var p = k.split('|'); return '<li>' + esc(ev[p[0]] || p[0]) + ' : ' + esc(ST_FR[p[1]] || p[1]) + ' <strong>' + by[k] + '</strong></li>'; }).join('');
       var errs = j.items.filter(function (x) { return x.mailError; }).length;
       var rows = j.items.slice().reverse().slice(0, 200).map(function (x) {

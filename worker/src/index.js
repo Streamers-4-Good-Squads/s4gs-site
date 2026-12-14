@@ -170,6 +170,7 @@ function checkLayout(c) {
 // Routes publiques (origine du site obligatoire, sans connexion) :
 //   POST /register     inscription Mobile Cup (docs/specification-crm-inscriptions.md, sections 2 et 3)
 //   POST /streamathon  inscription Streamathon (section 6)
+//   POST /volunteer    candidature de bénévole (section 7)
 //   POST /consent      accord parental (section 5)
 //   GET  /count        nombre d'inscriptions Mobile Cup { count }
 // Route réservée à l'équipe (connexion Microsoft @s4gs.org) :
@@ -180,7 +181,8 @@ function checkLayout(c) {
 // (contact@s4gs.org) ; SITE_URL = adresse du site.
 // Sans réglage e-mail, les inscriptions sont quand même enregistrées et l'échec est noté (mail_error).
 // =====================================================================
-const MC = 'mobile-cup-2027', ST = 'streamathon-2027';
+const MC = 'mobile-cup-2027', ST = 'streamathon-2027', BV = 'volunteer-2027';
+const PREFIX = { [MC]: 'MC27-', [ST]: 'ST27-', [BV]: 'BV27-' };
 const DISCORD_ST_EU = 'https://discord.gg/GsvTKSM3GW';
 const ZONES = {
   europe: 'AD AL AT BA BE BG CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM UA'.split(' '),
@@ -287,6 +289,30 @@ function checkStreamathon(d) {
   return out;
 }
 
+// Candidature de bénévole (page /volunteer/) : pas d'accord parental, 16 ans minimum (proposition, à valider)
+const VOL_ROLES = ['referee', 'moderation', 'cast', 'content', 'onsite', 'translation', 'other'];
+const VOL_EVENTS = ['mobile-cup', 'streamathon', 'year-round'];
+function checkVolunteer(d) {
+  if (!d || d.version !== 1 || d.type !== 'volunteer-application') bad('Version inconnue');
+  const email = String(d.email || '').trim().toLowerCase();
+  if (!EMAIL.test(email)) bad('E-mail invalide');
+  if (!str(d.nickname, 1, 40) || !/^[A-Z]{2}$/.test(d.country || '')) bad('Pseudo ou pays invalide');
+  if (!['16-17', '18+'].includes(d.ageBracket)) bad('Tranche d’âge invalide');
+  const roles = Array.isArray(d.roles) ? [...new Set(d.roles)].filter((r) => VOL_ROLES.includes(r)) : [];
+  if (!roles.length) bad('Mission manquante');
+  const events = Array.isArray(d.events) ? [...new Set(d.events)].filter((r) => VOL_EVENTS.includes(r)) : [];
+  const txt = (x, n) => (str(x, 0, n) ? clean(x) : '');
+  const c = d.consents || {};
+  if (c.privacy !== true) bad('Consentement manquant');
+  return {
+    version: 1, type: 'volunteer-application', event: BV, submittedAt: str(d.submittedAt, 10, 40) ? d.submittedAt : nowIso(), receivedAt: nowIso(),
+    pageLang: str(d.pageLang, 2, 5) ? d.pageLang : 'en', emailLang: langOf(d.pageLang), source: source(d.source),
+    nickname: clean(d.nickname), email, country: d.country, discord: txt(d.discord, 40), ageBracket: d.ageBracket, minor: false, parentEmail: null,
+    roles, events, languages: txt(d.languages, 200), availability: txt(d.availability, 1000), message: txt(d.message, 1500),
+    consents: { privacy: true, newsletter: c.newsletter === true },
+  };
+}
+
 // Limite de débit : 8 envois par tranche de 10 minutes et par adresse IP (seule une empreinte est gardée)
 async function rateLimit(req, env) {
   const ip = req.headers.get('CF-Connecting-IP') || 'inconnue';
@@ -313,7 +339,7 @@ async function saveRegistration(env, d) {
     token = ex && ex.token && ex.parent_email === d.parentEmail ? ex.token : randomToken();
     newParent = !ex || ex.parent_email !== d.parentEmail || ['refused', 'withdrawn'].includes(ex.status);
   }
-  const id = ex ? ex.id : (d.event === MC ? 'MC27-' : 'ST27-') + randomId(8);
+  const id = ex ? ex.id : PREFIX[d.event] + randomId(8);
   if (ex) await env.DB.prepare('UPDATE registrations SET status = ?, minor = ?, parent_email = ?, token = ?, data = ?, email_lang = ?, reminders = CASE WHEN ? THEN 0 ELSE reminders END, consent = CASE WHEN ? THEN NULL ELSE consent END, updated_at = ? WHERE id = ?')
     .bind(status, d.minor ? 1 : 0, d.parentEmail, token, JSON.stringify(d), d.emailLang, newParent ? 1 : 0, newParent ? 1 : 0, t, id).run();
   else await env.DB.prepare('INSERT INTO registrations (id, event, email, status, minor, parent_email, token, data, email_lang, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
@@ -424,6 +450,30 @@ function mailParentConfirm(env, d) {
   ], env) };
 }
 
+const VOL_LABELS = {
+  fr: { referee: 'Arbitrage des tournois', moderation: 'Modération du Discord et des chats', cast: 'Commentaire des matchs', content: 'Réseaux sociaux et création de contenu', onsite: 'Aide sur place au Streamathon', translation: 'Traduction', other: 'Autre', 'mobile-cup': 'S4Gs Mobile Cup 2027', streamathon: 'Streamathon 2027', 'year-round': 'Toute l’année' },
+  en: { referee: 'Tournament refereeing', moderation: 'Discord and chat moderation', cast: 'Match commentary', content: 'Social media and content creation', onsite: 'On-site help at the Streamathon', translation: 'Translation', other: 'Other', 'mobile-cup': 'S4Gs Mobile Cup 2027', streamathon: 'Streamathon 2027', 'year-round': 'All year round' },
+};
+function mailVolunteer(env, d) {
+  const lang = langOf(d.emailLang), fr = lang === 'fr', L = VOL_LABELS[lang], discord = env.DISCORD_URL || 'https://discord.gg/ry5AaASSy4';
+  return { subject: fr ? 'Candidature de bénévole reçue : S4Gs' : 'Volunteer application received: S4Gs', html: layout(lang, fr ? 'Merci pour ta candidature' : 'Thank you for applying', [
+    fr ? `Bonjour ${h(d.nickname)},` : `Hi ${h(d.nickname)},`,
+    fr ? 'Nous avons bien reçu ta candidature de bénévole. L’équipe la lit et te recontacte par e-mail ou sur Discord.' : 'We have received your volunteer application. The team will read it and get back to you by email or on Discord.',
+    (fr ? 'Missions choisies : ' : 'Roles chosen: ') + d.roles.map((r) => h(L[r])).join(', '),
+    (fr ? 'En attendant, rejoins le Discord S4Gs : ' : 'In the meantime, join the S4Gs Discord: ') + link(discord),
+    MISSION[lang],
+  ], env) };
+}
+function mailVolunteerTeam(env, d, id) {
+  const L = VOL_LABELS.fr, row = (k, v) => (v ? `<b>${k}</b> : ${h(v)}<br>` : '');
+  return { subject: `Nouvelle candidature de bénévole : ${d.nickname} (${id})`, html: layout('fr', 'Candidature de bénévole', [
+    row('Pseudo', d.nickname) + row('E-mail', d.email) + row('Pays', d.country) + row('Âge', d.ageBracket) + row('Discord', d.discord) +
+    row('Missions', d.roles.map((r) => L[r]).join(', ')) + row('Événements', d.events.map((r) => L[r]).join(', ')) + row('Langues', d.languages) +
+    row('Disponibilités', d.availability) + row('Message', d.message) + row('Lettre d’information', d.consents.newsletter ? 'oui' : 'non'),
+    'Liste complète : onglet « Inscriptions » de l’espace équipe.',
+  ], env) };
+}
+
 // ---------- Routes publiques ----------
 async function relay(req, env, url, json) {
   if (!env.DB) return json({ error: 'Base D1 non reliée (liaison DB)' }, 500);
@@ -439,6 +489,15 @@ async function relay(req, env, url, json) {
     const r = await saveRegistration(env, d);
     await mailSafe(env, r.id, d.email, mailPlayer(env, d));
     if (r.askParent) await mailSafe(env, r.id, d.parentEmail, mailParent(env, d, r.token, false));
+    return json({ ok: true });
+  }
+  if (path === '/volunteer') {
+    await rateLimit(req, env);
+    const d = checkVolunteer(await readBody(req));
+    const r = await saveRegistration(env, d);
+    await mailSafe(env, r.id, d.email, mailVolunteer(env, d));
+    // Copie à l'équipe (adresse de réponse, contact@s4gs.org) : les candidatures n'entrent pas dans l'import automatique du CRM
+    if (env.MAIL_REPLY_TO) await mailSafe(env, r.id, env.MAIL_REPLY_TO, mailVolunteerTeam(env, d, r.id));
     return json({ ok: true });
   }
   if (path === '/consent') {
@@ -524,7 +583,7 @@ export default {
     if (!okOrigin) return json({ error: 'Origine non autorisée' }, 403);
     const url = new URL(req.url);
     // Relais d'inscriptions : routes publiques, sans connexion (origine du site obligatoire)
-    if (['/register', '/streamathon', '/consent', '/count'].includes(url.pathname)) {
+    if (['/register', '/streamathon', '/volunteer', '/consent', '/count'].includes(url.pathname)) {
       try { const r = await relay(req, env, url, json); if (r) return r; return json({ error: 'Introuvable' }, 404); }
       catch (e) { return json({ error: e.message || 'Erreur' }, e.code || 500); }
     }

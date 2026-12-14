@@ -166,13 +166,15 @@ const soon = f.soon.replace('{date}', fmtDate(SITE.registrationsOpen, lang, { da
     };
     var go = document.getElementById('go'); go.dataset.label = go.dataset.label || go.textContent; go.disabled = true; go.textContent = form.dataset.sending;
     var ep = form.dataset.endpoint;
-    if (!ep) { setTimeout(function () { location.href = thanks; }, 600); return; }
+    // Marque lue par la page de remerciement : la conversion n'est comptée qu'après un vrai envoi (docs/mesure-et-conversions.md)
+    var mark = function () { try { sessionStorage.setItem('s4gs-conv', 'mobileCup'); } catch (e) {} };
+    if (!ep) { mark(); setTimeout(function () { location.href = thanks; }, 600); return; }
     // text/plain évite la pré-requête CORS ; le relais autorise l'origine du site, la réponse est donc lisible :
     // un refus (400) ou une surcharge (429) s'affiche au lieu de rediriger vers la page de remerciement
     var fail = function (t) { go.disabled = false; go.textContent = go.dataset.label; show(t); };
     fetch(ep, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(data) })
       .then(function (r) {
-        if (r.ok) { location.href = thanks + (data.country === 'UA' ? (thanks.indexOf('?') > -1 ? '&' : '?') + 'c=UA' : ''); return; }
+        if (r.ok) { mark(); location.href = thanks + (data.country === 'UA' ? (thanks.indexOf('?') > -1 ? '&' : '?') + 'c=UA' : ''); return; }
         return r.json().catch(function () { return {}; }).then(function (j) { fail(r.status === 429 ? form.dataset.errBusy : r.status >= 500 ? form.dataset.errNetwork : form.dataset.errRefused.replace('{msg}', j.error || r.status)); });
       })
       .catch(function () { fail(form.dataset.errNetwork); });

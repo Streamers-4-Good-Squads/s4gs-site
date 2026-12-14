@@ -1,0 +1,24 @@
+# Mesure d'audience et conversions (annonces Google Ad Grants)
+
+Préparé le 14 décembre 2026 à partir du document d'Éric « Paramétrage des campagnes Google Ad Grants 2027 ». **Inactif** tant que les identifiants ne sont pas renseignés : aucun bandeau, aucun appel à Google.
+
+## Ce qui est en place
+- **Bandeau cookies** (`src/components/Consent.astro`) : « Accepter », « Refuser », « Réglages » (un choix par outil), même poids visuel pour accepter et refuser. Choix gardé six mois dans le navigateur (`localStorage` `s4gs-consent`), puis redemandé. Le lien « Cookies » du pied de page rouvre les réglages.
+- **Balise Google** avec **Consent Mode v2, mode de base** : tout est refusé par défaut et `gtag.js` n'est chargé qu'après un accord. GA4 seulement si « Mesure d'audience » est acceptée, Google Ads seulement si « Mesure des annonces » l'est. Publicité personnalisée (`ad_personalization`) toujours refusée. Cookies GA4 limités à 13 mois.
+- **Pages Cookies et Confidentialité** : leur variante « avec Google » (`cookies-tracking` et `_privacy-tracking` dans `src/i18n/pages/docs-fr.ts` et `docs-en.ts`) remplace automatiquement le texte actuel dès qu'un identifiant est renseigné. **Texte à faire valider par Éric avant l'activation.**
+
+## Événements envoyés
+| Événement (GA4) | Où | Conversion Google Ads (clé de `SITE.analytics.conversions`) |
+|---|---|---|
+| `sign_up` `{event: 'mobile-cup-2027'}` | `/fr/merci/`, juste après l'inscription | `mobileCup` |
+| `sign_up` `{event: 'streamathon-2027', venue}` | `/fr/streamathon/merci/`, juste après l'inscription | `streamathon` |
+| `sign_up` `{event: 'volunteer-2027'}` | `/fr/volunteer/`, après l'envoi de la candidature | `volunteer` |
+| `donate_click` `{method: streamlabs, card, paypal}` | tout clic vers un moyen de don, partout sur le site | `donateClick` |
+
+Les conversions d'inscription ne sont comptées qu'après un vrai envoi (marque `s4gs-conv` posée par le formulaire en `sessionStorage`) : ni une visite directe de la page de remerciement ni un rechargement ne comptent. Les dons eux-mêmes se font sur Streamlabs, Stripe et PayPal : seul le clic est mesurable depuis le site.
+
+## Pour activer (Allan ou Éric)
+1. Créer la propriété GA4 et relier Google Ads à GA4. Créer dans Google Ads une conversion par ligne du tableau (catégorie « Inscription » ou « Autre », source « Site web », configuration manuelle avec la balise Google).
+2. Renseigner dans `src/config/site.ts` : `analytics.ga4` (`G-…`), `analytics.ads` (`AW-…`) et, dans `analytics.conversions`, la partie après `AW-…/` de chaque extrait d'événement de conversion.
+3. Faire valider par Éric le texte des pages Cookies et Confidentialité « avec Google » (voir plus haut).
+4. Après fusion : vérifier avec l'Assistant Google Tag ou l'onglet « Temps réel » de GA4, en acceptant puis en refusant le bandeau.

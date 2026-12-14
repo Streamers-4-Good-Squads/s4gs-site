@@ -30,6 +30,18 @@ export const SITE = {
   // Adresse qui reçoit les inscriptions des streamers au Streamathon 2027. Vide = mode test.
   // Questions selon le pays : src/data/streamathon.ts
   streamathonEndpoint: 'https://s4gs-admin.s4gsquads.workers.dev/streamathon',
+  // Adresse qui reçoit les candidatures de bénévoles (route /volunteer du relais). Vide = mode test, rien n'est envoyé.
+  // À renseigner seulement après la mise à jour du Worker et un test réel.
+  volunteerEndpoint: '',
+  // Mesure d'audience et conversions Google (annonces Google Ad Grants). Tant que ga4 et ads sont vides, rien n'est chargé
+  // et aucun bandeau cookies n'apparaît. Avec un identifiant, le bandeau demande l'accord (Consent Mode v2, mode de base :
+  // la balise Google n'est chargée qu'après « Accepter »). Détails : docs/mesure-et-conversions.md
+  analytics: {
+    ga4: '', // identifiant de mesure GA4 : G-XXXXXXXXXX
+    ads: '', // identifiant Google Ads : AW-XXXXXXXXX
+    // Libellés des conversions créées dans Google Ads (la partie après « AW-…/ »). Vide = conversion non envoyée.
+    conversions: { mobileCup: '', streamathon: '', volunteer: '', donateClick: '' },
+  },
   // Ouverture des inscriptions (heure de Bruxelles)
   registrationsOpen: '2026-12-11',
   // Compteur d'inscriptions : mis à jour à la main ou par un script quotidien
