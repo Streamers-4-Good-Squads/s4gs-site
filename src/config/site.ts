@@ -37,7 +37,7 @@ export const SITE = {
   // et aucun bandeau cookies n'apparaît. Avec un identifiant, le bandeau demande l'accord (Consent Mode v2, mode de base :
   // la balise Google n'est chargée qu'après « Accepter »). Détails : docs/mesure-et-conversions.md
   analytics: {
-    ga4: '', // identifiant de mesure GA4 : G-XXXXXXXXXX
+    ga4: 'G-2FW8HH9VGZ', // identifiant de mesure GA4 (propriété « www.s4gs.org », reçu le 14 déc. 2026)
     ads: '', // identifiant Google Ads : AW-XXXXXXXXX
     // Libellés des conversions créées dans Google Ads (la partie après « AW-…/ »). Vide = conversion non envoyée.
     conversions: { mobileCup: '', streamathon: '', volunteer: '', donateClick: '' },
