@@ -89,6 +89,8 @@ dialog.don[open]{animation:don-pop .35s ease-out}
 @keyframes don-pop{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){dialog.don[open]{animation:none}}
 dialog.don .cta{justify-content:center}
+dialog.don .ways-don{display:flex;flex-direction:column;align-items:stretch;gap:10px;max-width:340px;margin:20px auto 8px}
+dialog.don .ways-don .pill{text-align:center;justify-content:center}
 /* Bouton discret du mode édition des textes */
 /* Page Notre mission : présentations des partenaires humanitaires */
 .orgs .org{background:var(--card);border:1.5px solid var(--edge);border-radius:22px;padding:clamp(20px,4vw,36px);margin-top:22px;scroll-margin-top:110px}

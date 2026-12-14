@@ -3,9 +3,12 @@ import Base from '../../../layouts/Base.astro';
 import { READY_CODES } from '../../../i18n/locales';
 import { thanksPage } from '../../../i18n/pages';
 import { SITE } from '../../../config/site';
+import { extraPage } from '../../../i18n/pages/extra';
 export function getStaticPaths() { return READY_CODES.map((lang) => ({ params: { lang } })); }
 const { lang } = Astro.params as { lang: string };
 const c = thanksPage(lang);
+const ways = extraPage(lang).donate.ways.list;
+const nw = { target: '_blank', rel: 'noopener' };
 ---
 <Base lang={lang} slug="merci" title={c.title} description={c.lead} noindex>
   <section class="hero"><div class="wrap">
@@ -29,8 +32,13 @@ const c = thanksPage(lang);
     <div class="box">
       <button class="x" type="button" data-close aria-label={c.donate.close}>×</button>
       <h2 id="don-h">{c.donate.h2}</h2><p>{c.donate.text}</p>
-      <div class="amts">{[5, 10, 20].map((v) => <a href={`/${lang}/donate/?amount=${v}#donner`}>{v} €</a>)}<a href={`/${lang}/donate/#donner`}>{c.donate.free}</a></div>
-      <div class="cta"><a class="btn y" href={`/${lang}/donate/`}>{c.donate.cta}</a></div>
+      <!-- Directement vers les trois moyens de don (demande d'Allan, 14 déc.), sans passer par la page Faire un don -->
+      <div class="ways-don">
+        <a class="pill don" href={SITE.donationUrl} {...nw}>{ways[0].cta}</a>
+        <a class="pill pri" href={SITE.stripe.paymentLink || `/${lang}/donate/#donner`} {...(SITE.stripe.paymentLink ? nw : {})}>{ways[1].cta}</a>
+        <a class="pill pri" href={SITE.paypalUrl} {...nw}>{ways[2].cta}</a>
+      </div>
+      <p class="small">{c.donate.us}</p>
       <p class="small">{c.donate.fund} <a href={`/${lang}/mobile-cup/#guide-collecte`}>{c.donate.guide}</a></p>
       <p class="small">{c.donate.noAdvantage}</p>
       <p class="small"><button class="link" type="button" data-close>{c.donate.later}</button></p>
@@ -41,8 +49,8 @@ const c = thanksPage(lang);
   (function () {
     var q = new URLSearchParams(location.search), minor = q.get('a') === 'minor';
     // Ukraine (décision d'Éric, 3 déc. 2026) : aucune demande de don ni invitation à la compétition de collecte
-    if (q.get('c') === 'UA') { d.remove(); return; }
     var d = document.getElementById('don');
+    if (q.get('c') === 'UA') { d.remove(); return; }
     if (minor) { document.getElementById('minor-note').hidden = false; d.remove(); return; }
     document.getElementById('adult-cta').hidden = false;
     var open = function () { if (d.showModal) { if (!d.open) d.showModal(); } else { d.setAttribute('open', ''); } };
