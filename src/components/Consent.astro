@@ -38,11 +38,14 @@ const cfg = { ga4: A.ga4, ads: A.ads, conv: A.conversions };
         var lab = e[2] && C.conv[e[2]];
         if (lab && st.ad && C.ads) gtag('event', 'conversion', { send_to: C.ads + '/' + lab });
       }
+      // Adresse envoyée à Google sans les paramètres personnels : jeton d'accord parental (t), retrait, pseudo soutenu (joueur, player), âge (a)
+      function safe(u) { try { var x = new URL(u, location.href); ['t', 'withdraw', 'joueur', 'player', 'a'].forEach(function (k) { x.searchParams.delete(k); }); return x.href; } catch (e) { return ''; } }
+      var LOC = { page_location: safe(location.href), page_referrer: document.referrer ? safe(document.referrer) : '' };
       function apply() {
         // Publicité personnalisée (remarketing) toujours refusée : seule la mesure des conversions est demandée
         gtag('consent', 'update', { analytics_storage: st.a ? 'granted' : 'denied', ad_storage: st.ad ? 'granted' : 'denied', ad_user_data: st.ad ? 'granted' : 'denied', ad_personalization: 'denied' });
-        if (st.a && C.ga4 && !loaded.ga4) { load(); loaded.ga4 = 1; gtag('config', C.ga4, { cookie_expires: 33696000 }); } // 13 mois au plus (page Cookies)
-        if (st.ad && C.ads && !loaded.ads) { load(); loaded.ads = 1; gtag('config', C.ads); }
+        if (st.a && C.ga4 && !loaded.ga4) { load(); loaded.ga4 = 1; gtag('config', C.ga4, { cookie_expires: 33696000, page_location: LOC.page_location, page_referrer: LOC.page_referrer }); } // 13 mois au plus (page Cookies)
+        if (st.ad && C.ads && !loaded.ads) { load(); loaded.ads = 1; gtag('config', C.ads, LOC); }
         if (st.a || st.ad) { pend.forEach(send); pend = []; }
       }
       window.s4gsTrack = function (name, params, conv) { var e = [name, params, conv]; if (st && (st.a || st.ad)) send(e); else if (!st) pend.push(e); };

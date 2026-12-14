@@ -5,6 +5,7 @@ Préparé le 14 décembre 2026 à partir du document d'Éric « Paramétrage des
 ## Ce qui est en place
 - **Bandeau cookies** (`src/components/Consent.astro`) : « Accepter », « Refuser », « Réglages » (un choix par outil), même poids visuel pour accepter et refuser. Choix gardé six mois dans le navigateur (`localStorage` `s4gs-consent`), puis redemandé. Le lien « Cookies » du pied de page rouvre les réglages.
 - **Balise Google** avec **Consent Mode v2, mode de base** : tout est refusé par défaut et `gtag.js` n'est chargé qu'après un accord. GA4 seulement si « Mesure d'audience » est acceptée, Google Ads seulement si « Mesure des annonces » l'est. Publicité personnalisée (`ad_personalization`) toujours refusée. Cookies GA4 limités à 13 mois.
+- **Adresses envoyées à Google sans paramètres personnels** : `t` (jeton d'accord parental de `/parents/`), `withdraw`, `joueur`, `player` (pseudo soutenu sur `/donate/`) et `a` (personne mineure) sont retirés de `page_location` et `page_referrer`. Dans GA4, « Masquer les données » fait la même chose en second rideau (clés `t`, `joueur`, `player`).
 - **Pages Cookies et Confidentialité** : leur variante « avec Google » (`cookies-tracking` et `_privacy-tracking` dans `src/i18n/pages/docs-fr.ts` et `docs-en.ts`) remplace automatiquement le texte actuel dès qu'un identifiant est renseigné. **Texte à faire valider par Éric avant l'activation.**
 
 ## Événements envoyés
