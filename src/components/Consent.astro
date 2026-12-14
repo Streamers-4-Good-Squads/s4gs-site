@@ -1,0 +1,109 @@
+---
+// Bandeau cookies et balise Google (Consent Mode v2, mode de base).
+// Rien n'est affiché ni chargé tant que SITE.analytics.ga4 et SITE.analytics.ads sont vides.
+// Avec un identifiant : tout est refusé par défaut, la balise Google n'est chargée qu'après « Accepter » (ou un choix
+// équivalent dans les réglages), « Refuser » est aussi simple qu'« Accepter », le choix est gardé six mois dans le navigateur
+// (localStorage s4gs-consent) et le lien « Cookies » du pied de page rouvre les réglages.
+// window.s4gsTrack(nom, paramètres, conversion) : événement GA4 et, si son libellé est renseigné, conversion Google Ads.
+// Sans accord, les événements sont gardés en attente et envoyés seulement si la personne accepte sur la même page.
+// Procédure et liste des événements : docs/mesure-et-conversions.md
+import { SITE } from '../config/site';
+import { ui } from '../i18n/ui';
+import { path } from '../i18n/utils';
+interface Props { lang: string; part: 'head' | 'body' }
+const { lang, part } = Astro.props;
+const A = SITE.analytics;
+const on = !!(A.ga4 || A.ads);
+const t = ui(lang).consent;
+const cfg = { ga4: A.ga4, ads: A.ads, conv: A.conversions };
+---
+{part === 'head' && (on ? (
+  <script is:inline define:vars={{ cfg }}>
+    (function () {
+      var C = cfg, K = 's4gs-consent', loaded = {}, st = null, pend = [];
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+      try { st = JSON.parse(localStorage.getItem(K) || 'null'); } catch (e) {}
+      // Choix redemandé après six mois
+      if (!st || st.v !== 1 || !(Date.now() - st.t < 182 * 864e5)) st = null;
+      function load() {
+        if (loaded.js) return; loaded.js = 1;
+        var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + (C.ga4 || C.ads);
+        document.head.appendChild(s); gtag('js', new Date());
+      }
+      function send(e) {
+        if (st.a || st.ad) gtag('event', e[0], e[1] || {});
+        var lab = e[2] && C.conv[e[2]];
+        if (lab && st.ad && C.ads) gtag('event', 'conversion', { send_to: C.ads + '/' + lab });
+      }
+      function apply() {
+        // Publicité personnalisée (remarketing) toujours refusée : seule la mesure des conversions est demandée
+        gtag('consent', 'update', { analytics_storage: st.a ? 'granted' : 'denied', ad_storage: st.ad ? 'granted' : 'denied', ad_user_data: st.ad ? 'granted' : 'denied', ad_personalization: 'denied' });
+        if (st.a && C.ga4 && !loaded.ga4) { load(); loaded.ga4 = 1; gtag('config', C.ga4, { cookie_expires: 33696000 }); } // 13 mois au plus (page Cookies)
+        if (st.ad && C.ads && !loaded.ads) { load(); loaded.ads = 1; gtag('config', C.ads); }
+        if (st.a || st.ad) { pend.forEach(send); pend = []; }
+      }
+      window.s4gsTrack = function (name, params, conv) { var e = [name, params, conv]; if (st && (st.a || st.ad)) send(e); else if (!st) pend.push(e); };
+      window.s4gsConsent = {
+        get: function () { return st; },
+        set: function (a, ad) { st = { v: 1, t: Date.now(), a: !!a, ad: !!ad }; try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {} apply(); },
+        need: function () { return !st; }, ga4: !!C.ga4, ads: !!C.ads,
+      };
+      if (st) apply();
+    })();
+  </script>
+) : (
+  <script is:inline>window.s4gsTrack = function () {};</script>
+))}
+
+{part === 'body' && on && (
+  <div class="cookie" id="s4c" role="region" aria-labelledby="s4c-h" hidden>
+    <h2 id="s4c-h">{t.h2}</h2>
+    <p>{t.text + ' '}<a href={path(lang, 'cookies')}>{t.more}</a></p>
+    <div class="s4c-set" id="s4c-set" hidden>
+      {A.ga4 && <label class="chk"><input type="checkbox" id="s4c-a" /> <span><b>{t.analytics}</b><br /><small>{t.analyticsHelp}</small></span></label>}
+      {A.ads && <label class="chk"><input type="checkbox" id="s4c-ad" /> <span><b>{t.ads}</b><br /><small>{t.adsHelp}</small></span></label>}
+    </div>
+    <div class="s4c-btn">
+      <button class="pill pri" type="button" data-c="yes">{t.accept}</button>
+      <button class="pill pri" type="button" data-c="no">{t.refuse}</button>
+      <button class="pill sec2" type="button" data-c="set" aria-expanded="false" aria-controls="s4c-set">{t.settings}</button>
+      <button class="pill pri" type="button" data-c="save" hidden>{t.save}</button>
+    </div>
+    <p class="small" id="s4c-ok" role="status" hidden>{t.saved}</p>
+  </div>
+)}
+{part === 'body' && on && (
+  <script is:inline>
+    (function () {
+      var C = window.s4gsConsent, box = document.getElementById('s4c'); if (!C || !box) return;
+      var set = document.getElementById('s4c-set'), a = document.getElementById('s4c-a'), ad = document.getElementById('s4c-ad');
+      var b = function (k) { return box.querySelector('[data-c="' + k + '"]'); };
+      function open(settings) {
+        var s = C.get() || {}; if (a) a.checked = !!s.a; if (ad) ad.checked = !!s.ad;
+        set.hidden = !settings; b('save').hidden = !settings; b('set').hidden = !!settings; b('set').setAttribute('aria-expanded', !!settings);
+        document.getElementById('s4c-ok').hidden = true; box.hidden = false;
+      }
+      function done(x, y) { C.set(x, y); box.hidden = true; }
+      b('yes').addEventListener('click', function () { done(C.ga4, C.ads); });
+      b('no').addEventListener('click', function () { done(false, false); });
+      b('set').addEventListener('click', function () { open(true); (a || ad).focus(); });
+      b('save').addEventListener('click', function () { done(a && a.checked, ad && ad.checked); });
+      // Lien « Cookies » du pied de page : rouvre les réglages (la page Cookies reste accessible par « En savoir plus »)
+      document.querySelectorAll('[data-cookie-settings]').forEach(function (l) { l.addEventListener('click', function (e) { e.preventDefault(); open(true); box.scrollIntoView({ block: 'end' }); }); });
+      if (C.need()) open(false);
+    })();
+  </script>
+)}
+{part === 'body' && (
+  <script is:inline>
+    // Clics vers les moyens de don (Streamlabs, carte bancaire, PayPal), où qu'ils soient sur le site
+    document.addEventListener('click', function (e) {
+      var l = e.target.closest && e.target.closest('a[href]'); if (!l) return;
+      var h = l.href, m = /buy\.stripe\.com/.test(h) ? 'card' : /paypal\.com\/donate/.test(h) ? 'paypal' : /streamlabscharity\.com\/streamers-4-good-squads\/?(\?|$)/.test(h) ? 'streamlabs' : '';
+      if (m) window.s4gsTrack('donate_click', { method: m, page: location.pathname }, 'donateClick');
+    });
+  </script>
+)}

@@ -48,6 +48,9 @@ const nw = { target: '_blank', rel: 'noopener' };
   <script is:inline>
   (function () {
     var q = new URLSearchParams(location.search), minor = q.get('a') === 'minor';
+    // Conversion : seulement juste après un envoi du formulaire (marque posée par le formulaire), pas à chaque visite ou rechargement
+    var mark = null; try { mark = sessionStorage.getItem('s4gs-conv'); sessionStorage.removeItem('s4gs-conv'); } catch (e) {}
+    if (mark === 'mobileCup') window.s4gsTrack('sign_up', { event: 'mobile-cup-2027' }, 'mobileCup');
     // Ukraine (décision d'Éric, 3 déc. 2026) : aucune demande de don ni invitation à la compétition de collecte
     var d = document.getElementById('don');
     if (q.get('c') === 'UA') { d.remove(); return; }

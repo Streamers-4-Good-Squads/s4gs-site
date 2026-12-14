@@ -94,20 +94,8 @@ const test = !SITE.streamathonEndpoint;
   <p class="error" id="st-msg" role="alert" hidden></p>
   <button class="btn" type="submit" id="st-go">{s.submit}</button>
 </form>
-<p class="ok" id="st-ok" role="status" hidden data-minor={s.doneMinor}>{s.done}</p>
-
-<!-- Après l'inscription : serveurs Discord S4Gs et Streamathon Europe (Allan, 14 déc. 2026). Europe masqué pour l'événement aux Philippines. -->
-<dialog class="don" id="st-dc" aria-labelledby="st-dc-h">
-  <div class="box">
-    <button class="x" type="button" data-close aria-label={s.dc.close}>×</button>
-    <h2 id="st-dc-h">{s.dc.h2}</h2><p>{s.dc.text}</p>
-    <div class="ways-don">
-      <a class="pill pri" href={SITE.discordUrl} target="_blank" rel="noopener">{s.dc.s4gs}</a>
-      <a class="pill pri" id="st-dc-eu" href={SITE.discordStreamathonEU} target="_blank" rel="noopener">{s.dc.eu}</a>
-    </div>
-    <p class="small"><button class="link" type="button" data-close>{s.dc.later}</button></p>
-  </div>
-</dialog>
+<!-- Après l'envoi : page de remerciement /streamathon/merci/ (fenêtre Discord, mesure des inscriptions) -->
+<a id="st-thanks" href={`/${lang}/streamathon/merci/`} hidden>merci</a>
 
 <script is:inline>
 (function () {
@@ -195,15 +183,16 @@ const test = !SITE.streamathonEndpoint;
     if (age === 'under13') return show(E.under13);
     var parent = age !== '18+' ? $('parentEmail').value.trim().toLowerCase() : null;
     if (parent && parent === email) return show(E.parent);
-    var ok = function () { form.hidden = true; var d = document.getElementById('st-ok'); if (age !== '18+') d.textContent = d.dataset.minor; d.hidden = false; d.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      var dc = document.getElementById('st-dc');
-      if (checked('mode') === 'PH') document.getElementById('st-dc-eu').remove();
-      var shut = function () { if (dc.close) dc.close(); else dc.removeAttribute('open'); };
-      dc.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', shut); });
-      dc.addEventListener('click', function (e) { if (e.target === dc) shut(); });
-      setTimeout(function () { if (dc.showModal) dc.showModal(); else dc.setAttribute('open', ''); }, 700); };
+    var ok = function (bot) {
+      var u = document.getElementById('st-thanks').href, p = [];
+      if (venueNow()) p.push('v=' + venueNow());
+      if (age !== '18+') p.push('a=minor');
+      // Marque lue par la page de remerciement : la conversion n'est comptée qu'après un vrai envoi
+      if (!bot) try { sessionStorage.setItem('s4gs-conv', 'streamathon'); } catch (e) {}
+      location.href = u + (p.length ? '?' + p.join('&') : '');
+    };
     // Anti-robot : champ piège rempli ou envoi en moins de 4 secondes
-    if ($('website').value || Date.now() - started < 4000) return ok();
+    if ($('website').value || Date.now() - started < 4000) return ok(true);
     var q2 = new URLSearchParams(location.search), src = {};
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'ref'].forEach(function (k) { if (q2.get(k)) src[k] = q2.get(k); });
     var data = {

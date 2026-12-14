@@ -3,7 +3,19 @@ export const cupPage = (l: string) => (l === 'fr' ? cupFr : cupEn);
 export const thanksPage = (l: string) => (l === 'fr' ? thanksFr : thanksEn);
 import { docsFr } from './docs-fr'; import { docsEn } from './docs-en';
 export const DOC_SLUGS = ['mission', 'rules', 'faq', 'privacy', 'terms', 'prizes', 'cookies', 'football-cup'];
-export const docPage = (l: string, s: string) => (l === 'fr' ? docsFr : docsEn)[s];
+import { SITE } from '../../config/site';
+// Avec un identifiant Google (SITE.analytics), les pages Cookies et Confidentialité passent à leur variante « avec mesure »
+const TRACKING = !!(SITE.analytics.ga4 || SITE.analytics.ads);
+export const docPage = (l: string, s: string) => {
+  const D = l === 'fr' ? docsFr : docsEn;
+  if (!TRACKING) return D[s];
+  if (s === 'cookies') return D['cookies-tracking'];
+  if (s !== 'privacy') return D[s];
+  const [where, cookies] = D['_privacy-tracking'].blocks;
+  const p = D.privacy, last = p.blocks.length - 1;
+  // Google ajouté avant la dernière ligne de « Où vont ces données » (transferts hors UE), bloc Cookies remplacé
+  return { ...p, blocks: p.blocks.map((b, i) => i === last ? cookies : b.h2 === where.h2 && b.items ? { ...b, items: [...b.items.slice(0, -1), ...where.items!, b.items[b.items.length - 1]] } : b) };
+};
 import { homeFr, homeEn } from './home'; export const homePage = (l: string) => (l === 'fr' ? homeFr : homeEn);
 import { formFr, formEn } from './form'; export const formStrings = (l: string) => (l === 'fr' ? formFr : formEn);
 import { assocFr } from './assoc-fr'; import { assocEn } from './assoc-en';

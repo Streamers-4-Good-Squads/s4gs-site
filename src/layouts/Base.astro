@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import DonateStrip from '../components/DonateStrip.astro';
 import Videos from '../components/Videos.astro';
+import Consent from '../components/Consent.astro';
 import { BUILD } from '../config/build';
 import { READY } from '../i18n/locales';
 import { ui } from '../i18n/ui';
@@ -39,6 +40,7 @@ const p = (l: string) => `${SITE.url}/${l}/${slug ? slug + '/' : ''}`;
   <script is:inline>
     (function(){try{var s=localStorage.getItem('s4gs-theme');var d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=d?'dark':'light'}catch(e){}})();
   </script>
+  <Consent lang={lang} part="head" />
   {Astro.url.pathname.startsWith(`/${lang}/`) && <script is:inline define:vars={{ lang }}>try{localStorage.setItem('s4gs-lang',lang)}catch(e){}</script>}
 </head>
 <body>
@@ -46,9 +48,10 @@ const p = (l: string) => `${SITE.url}/${l}/${slug ? slug + '/' : ''}`;
   <div class="site">
   <Header lang={lang} slug={slug} />
   <main id="main"><slot />{!noVideos && <Videos lang={lang} slug={slug} />}</main>
-  {!['mission', 'merci', 'parents'].includes(slug) && <DonateStrip lang={lang} />}
+  {!['mission', 'merci', 'parents', 'streamathon/merci'].includes(slug) && <DonateStrip lang={lang} />}
   <Footer lang={lang} />
   </div>
+  <Consent lang={lang} part="body" />
   <script is:inline define:vars={{ opens: `${SITE.registrationsOpen}T00:00:00+01:00` }}>
     // Avant l'ouverture des inscriptions Mobile Cup (minuit, heure de Bruxelles), les boutons « Je m’inscris » annoncent la date
     if (Date.now() < Date.parse(opens)) document.querySelectorAll('[data-soon]').forEach(function (a) { a.textContent = a.dataset.soon; });
