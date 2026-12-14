@@ -85,7 +85,7 @@
     if (tab === 'home') h = '<h2>Page d’accueil</h2>' + FB('Titre', 'home.h1') + FB('Présentation', 'home.lead', 4);
     if (tab === 'sections') h = '<h2>Rubriques visibles</h2><p class="small">Activez une rubrique seulement quand son contenu est prêt : elle apparaît alors dans le menu et sur le site.</p>' + SECTIONS.map(function (s) { return '<label class="tg"><input type="checkbox" data-sec="' + s[0] + '"' + (data.sections[s[0]] ? ' checked' : '') + '><span>' + s[1] + '<small>' + s[2] + '</small></span></label>'; }).join('');
     if (tab === 'news') h = '<h2>Actualités</h2><button class="add" type="button" data-add="news">+ Ajouter une actualité</button>' + data.news.map(function (n, i) {
-      return '<div class="it">' + F('Date', 'news.' + i + '.date', 'date') + FB('Titre', 'news.' + i + '.t') + FB('Résumé', 'news.' + i + '.p', 3) +
+      return '<div class="it">' + F('Date', 'news.' + i + '.date', 'date') + FB('Titre', 'news.' + i + '.t') + FB('Résumé', 'news.' + i + '.p', 3) + F('Page liée (facultatif, ex. mobile-cup#inscription)', 'news.' + i + '.link') +
         '<div class="imgrow">' + (n.img ? '<img src="' + esc(n.img) + '" alt="">' : '') + '<label class="mini" style="cursor:pointer">' + (n.img ? 'Changer l’image' : 'Ajouter une image') + '<input type="file" accept="image/*" hidden data-img="' + i + '"></label>' + (n.img ? '<button class="mini" type="button" data-noimg="' + i + '">Retirer</button>' : '') + '</div>' + DEL('news', i) + '</div>';
     }).join('');
     if (tab === 'events') h = '<h2>Événements</h2><p class="small">Date de début et de fin, ou un texte libre (ex. « Avril 2027 ») si la date n’est pas fixée. « Page liée » : mobile-cup, ou vide.</p><button class="add" type="button" data-add="events">+ Ajouter un événement</button>' + data.events.map(function (e, i) {
@@ -142,7 +142,7 @@
   }
 
   var BLANK = {
-    news: function () { return { date: new Date().toISOString().slice(0, 10), img: '', t: bi(), p: bi() }; },
+    news: function () { return { date: new Date().toISOString().slice(0, 10), img: '', link: '', t: bi(), p: bi() }; },
     events: function () { return { iso: '', end: '', label: bi(), t: bi(), p: bi(), link: '', past: false }; },
     streamers: function () { return { n: '', role: bi(), region: bi() }; },
     partners: function () { return { h2: bi(), names: [] }; },

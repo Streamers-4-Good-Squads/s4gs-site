@@ -1,6 +1,6 @@
 {
   "sections": {
-    "news": false,
+    "news": true,
     "streamers": true,
     "partners": true,
     "transparency": false,
@@ -41,39 +41,16 @@
   ],
   "news": [
     {
-      "date": "2026-12-01",
+      "date": "2026-12-11",
       "img": "",
+      "link": "mobile-cup#inscription",
       "t": {
-        "fr": "Titre d’actualité, exemple 1",
-        "en": "News headline, example 1"
+        "fr": "Les inscriptions à la S4Gs Mobile Cup 2027 sont ouvertes",
+        "en": "Registration for the S4Gs Mobile Cup 2027 is open"
       },
       "p": {
-        "fr": "Deux lignes de résumé pour donner envie de lire l’article.",
-        "en": "Two lines of summary to make people want to read the article."
-      }
-    },
-    {
-      "date": "2026-12-08",
-      "img": "",
-      "t": {
-        "fr": "Titre d’actualité, exemple 2",
-        "en": "News headline, example 2"
-      },
-      "p": {
-        "fr": "Deux lignes de résumé pour donner envie de lire l’article.",
-        "en": "Two lines of summary to make people want to read the article."
-      }
-    },
-    {
-      "date": "2026-12-16",
-      "img": "",
-      "t": {
-        "fr": "Titre d’actualité, exemple 3",
-        "en": "News headline, example 3"
-      },
-      "p": {
-        "fr": "Deux lignes de résumé pour donner envie de lire l’article.",
-        "en": "Two lines of summary to make people want to read the article."
+        "fr": "Le tournoi mobile gratuit et en ligne de S4Gs, sur Clash Royale et Brawl Stars, accueille ses premières joueuses et ses premiers joueurs, dès 13 ans, en Europe, dans les Amériques et en Asie-Pacifique. Mini-coupe les 27 et 28 décembre, qualifications en janvier, finales les 30 et 31 janvier 2027. Chaque continent collecte aussi des dons pour les enfants que soutient S4Gs.",
+        "en": "S4Gs’ free online mobile tournament, on Clash Royale and Brawl Stars, welcomes its first players, aged 13 and over, in Europe, the Americas and Asia-Pacific. Mini cup on 27 and 28 December, qualifiers in January, finals on 30 and 31 January 2027. Each continent also raises donations for the children S4Gs supports."
       }
     }
   ],
