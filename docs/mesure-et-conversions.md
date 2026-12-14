@@ -23,3 +23,18 @@ Les conversions d'inscription ne sont comptées qu'après un vrai envoi (marque 
 2. Renseigner dans `src/config/site.ts` : `analytics.ga4` (`G-…`), `analytics.ads` (`AW-…`) et, dans `analytics.conversions`, la partie après `AW-…/` de chaque extrait d'événement de conversion.
 3. Faire valider par Éric le texte des pages Cookies et Confidentialité « avec Google » (voir plus haut).
 4. Après fusion : vérifier avec l'Assistant Google Tag ou l'onglet « Temps réel » de GA4, en acceptant puis en refusant le bandeau.
+
+## Configuration en place (14 déc. 2026)
+
+- GA4 : propriété « www.s4gs.org » (560785320), flux « s4gs.org », ID de mesure `G-2FW8HH9VGZ`. Devise EUR, conservation 14 mois, Signals désactivé, interactions avec les formulaires désactivées, paramètres masqués : t, withdraw, joueur, player, a.
+- Google Ads : balise `AW-18283209740`. Conversions manuelles (valeur fixe 1 €, comptabilisation « Une », suivi avancé des conversions désactivé) :
+
+| Conversion Google Ads | Catégorie | Optimisation | Clé | Libellé |
+|---|---|---|---|---|
+| Inscription Mobile Cup | Inscription | Principale | `mobileCup` | `A_eBCNH1pcwdEIzIjo5E` |
+| Inscription Streamathon | Inscription | Principale | `streamathon` | `ifdpCNT1pcwdEIzIjo5E` |
+| Candidature bénévole | Envoi de formulaire de lead | Principale | `volunteer` | `vscgCNf1pcwdEIzIjo5E` |
+| Clic vers un don | Clic sortant | Secondaire | `donateClick` | `cDmSCNr1pcwdEIzIjo5E` |
+
+- Ne pas coller sur le site le code `GTM-PWWTPGLW` proposé par Google Ads : la balise est chargée par `Consent.astro`, seulement après accord.
+- Le compte Ads est encore lié à l'ancienne propriété GA4 « s4gs web » (534840828) ; ses 3 conversions importées (Donation Link Click, OUTBOUND_CLICK, PAGE_VIEW) sont à passer en secondaire. Associer la propriété « www.s4gs.org » (Outils > Gestionnaire de données).
