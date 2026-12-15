@@ -2378,16 +2378,18 @@
       2,
       "c2nag0",
       3,
+      "64oeij",
       "87tf3v",
       4,
-      "8hzz02"
+      "8hzz02",
+      "0ksn7h"
     ],
     "hide": [],
     "size": {},
     "photos": {
       "w3mdqc": {
         "layout": "banner",
-        "size": "l",
+        "size": "m",
         "imgs": [
           {
             "src": "/img/uploads/photo-streamathon-mxg0mcuh.webp",
@@ -2395,7 +2397,7 @@
             "w": 1600,
             "h": 1066,
             "fx": 57,
-            "fy": 92,
+            "fy": 80,
             "alt": {
               "fr": "Toni Streaming",
               "en": "Toni Streaming"
@@ -2416,7 +2418,7 @@
         }
       },
       "c2nag0": {
-        "layout": "banner",
+        "layout": "gallery",
         "size": "l",
         "imgs": [
           {
@@ -2426,6 +2428,30 @@
             "h": 1067,
             "fx": 49,
             "fy": 38,
+            "alt": {
+              "fr": "Streamathon EU",
+              "en": "Streamathon EU"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-streamathon-mxoiisee.webp",
+            "srcS": "/img/uploads/photo-streamathon-s-mxoiitxt.webp",
+            "w": 1600,
+            "h": 1066,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "Streamathon Asia",
+              "en": "Streamathon Asia"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-streamathon-mxoiivgi.webp",
+            "srcS": "/img/uploads/photo-streamathon-s-mxoiix57.webp",
+            "w": 1600,
+            "h": 1067,
+            "fx": 50,
+            "fy": 50,
             "alt": {
               "fr": "Streamathon EU",
               "en": "Streamathon EU"
@@ -2537,6 +2563,66 @@
             "alt": {
               "fr": "Streamathon Asia",
               "en": "Streamathon Asia"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "0ksn7h": {
+        "layout": "banner",
+        "size": "m",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-streamathon-mxoij27y.webp",
+            "srcS": "/img/uploads/photo-streamathon-s-mxoij4pj.webp",
+            "w": 1600,
+            "h": 1067,
+            "fx": 55,
+            "fy": 67,
+            "alt": {
+              "fr": "Game Playtest",
+              "en": "Game Playtest"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "64oeij": {
+        "layout": "banner",
+        "size": "m",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-streamathon-mxoiiyxz.webp",
+            "srcS": "/img/uploads/photo-streamathon-s-mxoij0sr.webp",
+            "w": 1600,
+            "h": 1067,
+            "fx": 96,
+            "fy": 45,
+            "alt": {
+              "fr": "Game Playtest",
+              "en": "Game Playtest"
             }
           }
         ],
