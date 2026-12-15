@@ -338,6 +338,10 @@ a.card:hover::before{opacity:1}
 .site .logos .pnm{position:absolute;inset:0;display:grid;place-items:center;padding:8px;background:rgba(14,10,40,.85);color:#fff;font-weight:700;font-size:15px;opacity:0;transition:opacity .2s}
 .site .logos .pl:hover .pnm,.site .logos a.pl:focus-visible .pnm{opacity:1}
 @media (prefers-reduced-motion:reduce){.site .logos .pnm{transition:none}}
+/* Accueil : les 6 partenaires sur des rangées complètes (2, 3 ou 6 par rangée) */
+.site .logos.hlogos{grid-template-columns:repeat(2,1fr)}
+@media (min-width:700px){.site .logos.hlogos{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1200px){.site .logos.hlogos{grid-template-columns:repeat(6,1fr)}}
 .site h3.evp{margin:22px 0 10px}
 /* Cartes empilées de l'accueil.
    1. Marge sous chaque carte réduite de son décalage d'empilement (24 px par carte) : les trois cartes se décrochent ensemble.
