@@ -1460,10 +1460,10 @@
         "size": "l",
         "imgs": [
           {
-            "src": "/img/uploads/photo-donate-mx7muwe5.webp",
-            "srcS": "/img/uploads/photo-donate-s-mx7muy3h.webp",
-            "w": 1920,
-            "h": 1440,
+            "src": "/img/uploads/photo-donate-mxoi4ngo.webp",
+            "srcS": "/img/uploads/photo-donate-s-mxoi4p03.webp",
+            "w": 1200,
+            "h": 1600,
             "fx": 50,
             "fy": 50,
             "alt": {
@@ -1472,10 +1472,10 @@
             }
           },
           {
-            "src": "/img/uploads/photo-donate-mx7muzlo.webp",
-            "srcS": "/img/uploads/photo-donate-s-mx7mv1h1.webp",
-            "w": 1920,
-            "h": 1280,
+            "src": "/img/uploads/photo-donate-mxoi4qia.webp",
+            "srcS": "/img/uploads/photo-donate-s-mxoi4s6i.webp",
+            "w": 1600,
+            "h": 1066,
             "fx": 50,
             "fy": 50,
             "alt": {
@@ -1484,12 +1484,12 @@
             }
           },
           {
-            "src": "/img/uploads/photo-donate-mx7mv41j.webp",
-            "srcS": "/img/uploads/photo-donate-s-mx7mv7co.webp",
-            "w": 1920,
-            "h": 2560,
-            "fx": 50,
-            "fy": 50,
+            "src": "/img/uploads/photo-donate-mxoi4tpe.webp",
+            "srcS": "/img/uploads/photo-donate-s-mxoi4v6i.webp",
+            "w": 1110,
+            "h": 1600,
+            "fx": 57,
+            "fy": 68,
             "alt": {
               "fr": "Stream EU Today",
               "en": "Stream EU Today"
