@@ -27,6 +27,7 @@ import { existsSync } from 'node:fs';
 const MIMG = [1, 2, 3].map((n) => (existsSync(`public/img/home/mission-${n}.webp`) ? `/img/home/mission-${n}.webp` : ''));
 const TILES = ['events', 'association', 'mission'].map((slug, i) => ({ slug, ...h.tiles.items[i], img: existsSync(`public/img/home/${slug}.webp`) ? `/img/home/${slug}.webp` : '' }));
 const orgId = (n: string) => missions(lang).orgs.find((o) => o.name === n)?.id;
+import PartnerTile from '../../components/PartnerTile.astro';
 ---
 <Base lang={lang} title={h.title} description={h.description}>
   <section class="hero"><div class="wrap sec"><div class="in">
@@ -76,7 +77,7 @@ const orgId = (n: string) => missions(lang).orgs.find((o) => o.name === n)?.id;
   </section>}
   {on.partners && <section class="alt sec wrap">
     <div class="head"><div><h2>{ah.partners.h2}</h2></div><a class="pill sec2" href={path(lang, 'partners')}>{ah.partners.all}</a></div>
-    <div class="logos">{[...new Set(a.partners.groups.filter((g) => !g.event).flatMap((g) => g.names))].slice(0, 6).map((n) => (orgId(n) ? <a href={path(lang, 'mission') + '#' + orgId(n)}>{n}</a> : <div class="pn">{n}</div>))}</div>
+    <div class="logos hlogos">{[...new Set(a.partners.groups.filter((g) => !g.event).flatMap((g) => g.names))].slice(0, 6).map((n) => <PartnerTile name={n} lang={lang} href={orgId(n) ? path(lang, 'mission') + '#' + orgId(n) : undefined} />)}</div>
   </section>}
   <section class="sec wrap">
     <div class="head"><div><h2>{h.help.h2}</h2></div></div>
