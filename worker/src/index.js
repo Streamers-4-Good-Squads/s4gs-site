@@ -229,7 +229,8 @@ function checkCup(d) {
   const games = Array.isArray(d.games) ? [...new Set(d.games)] : [];
   if (!games.length || games.some((g) => !['clash-royale', 'brawl-stars'].includes(g))) bad('Jeu invalide');
   const divisions = { 'clash-royale': null, 'brawl-stars': null };
-  for (const g of games) { const v = d.divisions && d.divisions[g]; if (!['open', 'discovery'].includes(v)) bad('Division manquante'); divisions[g] = v; }
+  // Un seul tableau par jeu depuis le 16 déc. 2026 : division facultative, « open » par défaut
+  for (const g of games) { const v = (d.divisions && d.divisions[g]) || 'open'; if (!['open', 'discovery'].includes(v)) bad('Division invalide'); divisions[g] = v; }
   let brawlStars = null;
   if (games.includes('brawl-stars')) {
     const b = d.brawlStars || {};
@@ -394,10 +395,10 @@ function evName(ev, lang) { return ev === MC ? 'S4Gs Mobile Cup 2027' : (lang ==
 function summary(d, lang) {
   const fr = lang === 'fr';
   if (d.event === ST) return (fr ? 'Participation : ' : 'Participation: ') + (d.participation === 'onsite' ? (fr ? 'sur place' : 'on site') + (d.venue === 'BE' ? (fr ? ', Belgique' : ', Belgium') : d.venue === 'PH' ? ', Philippines' : '') : (fr ? 'en ligne' : 'online')) + '<br>' + (fr ? 'Chaîne : ' : 'Channel: ') + h(d.channel);
-  const G = { 'clash-royale': 'Clash Royale', 'brawl-stars': 'Brawl Stars' }, D = { open: 'Open', discovery: fr ? 'Découverte' : 'Discovery' };
+  const G = { 'clash-royale': 'Clash Royale', 'brawl-stars': 'Brawl Stars' };
   const Z = { europe: fr ? 'Europe (15 h-18 h, heure de Bruxelles)' : 'Europe (3-6 pm Brussels time)', americas: fr ? 'Amériques (18 h-21 h, heure de Bruxelles)' : 'Americas (6-9 pm Brussels time)', oceania: fr ? 'Asie-Pacifique (9 h-12 h, heure de Bruxelles)' : 'Asia-Pacific (9 am-12 pm Brussels time)' };
   const W = { q1: fr ? '16-17 janvier' : 'January 16-17', q2: fr ? '23-24 janvier' : 'January 23-24', either: fr ? 'les deux week-ends possibles' : 'either weekend' };
-  return d.games.map((g) => G[g] + ' : ' + D[d.divisions[g]]).join('<br>') + '<br>' + (fr ? 'Zone : ' : 'Zone: ') + Z[d.zone] + '<br>' + (fr ? 'Qualifications : ' : 'Qualifiers: ') + W[d.weekend] +
+  return (fr ? 'Jeux : ' : 'Games: ') + d.games.map((g) => G[g]).join(', ') + '<br>' + (fr ? 'Zone : ' : 'Zone: ') + Z[d.zone] + '<br>' + (fr ? 'Qualifications : ' : 'Qualifiers: ') + W[d.weekend] +
     (d.brawlStars && d.brawlStars.mode === 'team' ? '<br>' + (fr ? 'Équipe Brawl Stars : ' : 'Brawl Stars team: ') + h(d.brawlStars.teamName) : '');
 }
 function mailPlayer(env, d, kind) {
