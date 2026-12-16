@@ -48,16 +48,7 @@ const soon = f.soon.replace('{date}', fmtDate(SITE.registrationsOpen, lang, { da
       <label class="chk"><input type="checkbox" name="games" value="clash-royale" id="cr" /> Clash Royale</label>
       <label class="chk"><input type="checkbox" name="games" value="brawl-stars" id="bs" /> Brawl Stars</label>
     </div>
-    <!-- Une division par jeu (annexe 1) : Open sur un jeu, Découverte sur l'autre est possible -->
-    <div class="opts" id="crdiv" hidden><span class="lab">{f.division} Clash Royale</span>
-      <label class="chk"><input type="radio" name="divCR" value="open" checked /> {f.open}</label>
-      <label class="chk"><input type="radio" name="divCR" value="discovery" /> {f.discovery}</label>
-    </div>
     <div id="bsbox" class="grp" hidden>
-      <div class="opts"><span class="lab">{f.division} Brawl Stars</span>
-        <label class="chk"><input type="radio" name="divBS" value="open" checked /> {f.open}</label>
-        <label class="chk"><input type="radio" name="divBS" value="discovery" /> {f.discovery}</label>
-      </div>
       <div class="opts"><span class="lab">{f.bsMode}</span>
         <label class="chk"><input type="radio" name="bsMode" value="solo" checked /> {f.solo}</label>
         <label class="chk"><input type="radio" name="bsMode" value="team" id="bsteam" /> {f.team}</label>
@@ -74,7 +65,6 @@ const soon = f.soon.replace('{date}', fmtDate(SITE.registrationsOpen, lang, { da
         </div>
       </div>
     </div>
-    <label class="chk"><input type="checkbox" name="mixed" value="yes" /> {f.mixed}</label>
     <div class="opts"><span class="lab">{f.weekend}</span>
       <label class="chk"><input type="radio" name="weekend" value="q1" /> {f.q1}</label>
       <label class="chk"><input type="radio" name="weekend" value="q2" /> {f.q2}</label>
@@ -120,7 +110,6 @@ const soon = f.soon.replace('{date}', fmtDate(SITE.registrationsOpen, lang, { da
   // Affichages conditionnels
   var cr = document.getElementById('cr'), bs = document.getElementById('bs'), bsbox = document.getElementById('bsbox'), team = document.getElementById('teamname');
   function sync() {
-    document.getElementById('crdiv').hidden = !cr.checked;
     bsbox.hidden = !bs.checked;
     team.hidden = !(bs.checked && form.querySelector('input[name=bsMode]:checked').value === 'team');
     var age = (form.querySelector('input[name=age]:checked') || {}).value;
@@ -158,9 +147,10 @@ const soon = f.soon.replace('{date}', fmtDate(SITE.registrationsOpen, lang, { da
       nickname: $('nickname').value.trim(), tag: $('tag').value.trim().toUpperCase(), discord: $('discord').value.trim(),
       email: $('email').value.trim().toLowerCase(), country: $('country').value, zone: $('zone').value,
       games: games,
-      divisions: { 'clash-royale': games.indexOf('clash-royale') > -1 ? form.querySelector('input[name=divCR]:checked').value : null, 'brawl-stars': bsOn ? form.querySelector('input[name=divBS]:checked').value : null },
+      // Un seul tableau par jeu depuis le 16 déc. 2026 : « open » envoyé pour rester compatible avec le relais et le CRM
+      divisions: { 'clash-royale': games.indexOf('clash-royale') > -1 ? 'open' : null, 'brawl-stars': bsOn ? 'open' : null },
       brawlStars: bsOn ? { mode: bsMode, teamName: bsMode === 'team' ? $('teamName').value.trim() : null, teammates: mates } : null,
-      mixedCup: $('mixed').checked, weekend: form.querySelector('input[name=weekend]:checked').value,
+      mixedCup: false, weekend: form.querySelector('input[name=weekend]:checked').value,
       ageBracket: age, parentEmail: age !== '18+' ? $('parentEmail').value.trim().toLowerCase() : null,
       consents: { rules: true, privacy: true, image: true, newsletter: $('newsletter').checked }
     };
