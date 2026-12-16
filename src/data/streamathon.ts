@@ -139,12 +139,13 @@ export const STREAMATHON = {
       ],
     },
     {
+      // Allergies : réponse facultative et accord donné par une case dédiée (consentement explicite, art. 9.2.a RGPD ;
+      // dossier RGPD de Killyan, 16 déc. 2026). Données effacées 30 jours après l'événement.
       id: 'allergy',
       type: 'radio',
-      required: true,
       venues: ['BE'],
       mode: 'onsite',
-      label: { fr: 'As-tu des allergies ou intolérances alimentaires ?', en: 'Do you have any food allergies or intolerances?' },
+      label: { fr: 'As-tu des allergies ou intolérances alimentaires ? (facultatif)', en: 'Do you have any food allergies or intolerances? (optional)' },
       options: [
         { value: 'no', label: { fr: 'Non', en: 'No' } },
         { value: 'yes', label: { fr: 'Oui', en: 'Yes' } },
@@ -158,7 +159,18 @@ export const STREAMATHON = {
       mode: 'onsite',
       showIf: { id: 'allergy', value: 'yes' },
       label: { fr: 'Lesquelles ?', en: 'Which ones?' },
-      help: { fr: 'Précise-les (par exemple arachides, gluten, lactose). En les indiquant, tu acceptes que l’équipe utilise cette information uniquement pour préparer tes repas.', en: 'Please list them (for example peanuts, gluten, lactose). By providing them, you agree that the team uses this information only to prepare your meals.' },
+      help: { fr: 'Précise-les (par exemple arachides, gluten, lactose).', en: 'Please list them (for example peanuts, gluten, lactose).' },
+    },
+    {
+      id: 'allergyConsent',
+      type: 'checkbox',
+      required: true,
+      venues: ['BE'],
+      mode: 'onsite',
+      showIf: { id: 'allergy', value: 'yes' },
+      label: { fr: 'Ton accord pour tes allergies', en: 'Your consent for your allergies' },
+      options: [{ value: 'yes', label: { fr: 'J’accepte que l’équipe S4Gs utilise ces informations sur ma santé uniquement pour préparer mes repas sur place. Elles sont effacées 30 jours après l’événement.', en: 'I agree that the S4Gs team uses this health information only to prepare my meals on site. It is deleted 30 days after the event.' } }],
+      help: { fr: 'Sans cet accord, ne remplis pas la question sur les allergies : tu pourras en parler directement à l’équipe.', en: 'Without this consent, leave the allergy question blank: you can talk to the team directly.' },
     },
     {
       id: 'tshirt',
