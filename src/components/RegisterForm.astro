@@ -74,7 +74,6 @@ const soon = f.soon.replace('{date}', fmtDate(SITE.registrationsOpen, lang, { da
         </div>
       </div>
     </div>
-    <label class="chk"><input type="checkbox" name="mixed" value="yes" /> {f.mixed}</label>
     <div class="opts"><span class="lab">{f.weekend}</span>
       <label class="chk"><input type="radio" name="weekend" value="q1" /> {f.q1}</label>
       <label class="chk"><input type="radio" name="weekend" value="q2" /> {f.q2}</label>
@@ -160,7 +159,7 @@ const soon = f.soon.replace('{date}', fmtDate(SITE.registrationsOpen, lang, { da
       games: games,
       divisions: { 'clash-royale': games.indexOf('clash-royale') > -1 ? form.querySelector('input[name=divCR]:checked').value : null, 'brawl-stars': bsOn ? form.querySelector('input[name=divBS]:checked').value : null },
       brawlStars: bsOn ? { mode: bsMode, teamName: bsMode === 'team' ? $('teamName').value.trim() : null, teammates: mates } : null,
-      mixedCup: $('mixed').checked, weekend: form.querySelector('input[name=weekend]:checked').value,
+      mixedCup: false, weekend: form.querySelector('input[name=weekend]:checked').value,
       ageBracket: age, parentEmail: age !== '18+' ? $('parentEmail').value.trim().toLowerCase() : null,
       consents: { rules: true, privacy: true, image: true, newsletter: $('newsletter').checked }
     };
