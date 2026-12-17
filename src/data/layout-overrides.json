@@ -16,8 +16,7 @@
       "mibd17",
       8,
       "9xmo95",
-      9,
-      "6w34ve"
+      9
     ],
     "hide": [],
     "size": {
@@ -29,36 +28,6 @@
       }
     },
     "photos": {
-      "6w34ve": {
-        "layout": "full",
-        "size": "l",
-        "imgs": [
-          {
-            "src": "/img/uploads/photo-index-mx662pp1.webp",
-            "srcS": "/img/uploads/photo-index-s-mx662rye.webp",
-            "w": 1720,
-            "h": 964,
-            "fx": 50,
-            "fy": 50,
-            "alt": {
-              "fr": "2026 Event",
-              "en": "2026 Event"
-            }
-          }
-        ],
-        "title": {
-          "fr": "",
-          "en": ""
-        },
-        "text": {
-          "fr": "",
-          "en": ""
-        },
-        "cap": {
-          "fr": "",
-          "en": ""
-        }
-      },
       "fok3qy": {
         "layout": "gallery",
         "size": "l",
