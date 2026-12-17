@@ -7,8 +7,6 @@
       "ge6xuj",
       3,
       "ikx3xy",
-      "ehoudc",
-      "7542x7",
       4,
       "khxgtr",
       5,
@@ -262,8 +260,8 @@
             "srcS": "/img/uploads/photo-index-s-mx62o73j.webp",
             "w": 1920,
             "h": 1280,
-            "fx": 45,
-            "fy": 61,
+            "fx": 44,
+            "fy": 63,
             "alt": {
               "fr": "Cool Console",
               "en": "Cool Console"
@@ -321,90 +319,6 @@
             "alt": {
               "fr": "Streamers EU",
               "en": "Streamers EU"
-            }
-          }
-        ],
-        "title": {
-          "fr": "",
-          "en": ""
-        },
-        "text": {
-          "fr": "",
-          "en": ""
-        },
-        "cap": {
-          "fr": "",
-          "en": ""
-        }
-      },
-      "7542x7": {
-        "layout": "gallery",
-        "size": "l",
-        "imgs": [
-          {
-            "src": "/img/uploads/photo-index-mx635g34.webp",
-            "srcS": "/img/uploads/photo-index-s-mx635im0.webp",
-            "w": 1920,
-            "h": 1080,
-            "fx": 50,
-            "fy": 50,
-            "alt": {
-              "fr": "Mission Bags",
-              "en": "Mission Bags"
-            }
-          },
-          {
-            "src": "/img/uploads/photo-index-mx635kt9.webp",
-            "srcS": "/img/uploads/photo-index-s-mx635mh8.webp",
-            "w": 1080,
-            "h": 1350,
-            "fx": 50,
-            "fy": 43,
-            "alt": {
-              "fr": "Mission Kids",
-              "en": "Mission Kids"
-            }
-          },
-          {
-            "src": "/img/uploads/photo-index-mx635o5c.webp",
-            "srcS": "/img/uploads/photo-index-s-mx635q98.webp",
-            "w": 1920,
-            "h": 1078,
-            "fx": 50,
-            "fy": 50,
-            "alt": {
-              "fr": "Mission Meals",
-              "en": "Mission Meals"
-            }
-          }
-        ],
-        "title": {
-          "fr": "",
-          "en": ""
-        },
-        "text": {
-          "fr": "",
-          "en": ""
-        },
-        "cap": {
-          "fr": "",
-          "en": ""
-        }
-      },
-      "ehoudc": {
-        "layout": "banner",
-        "size": "m",
-        "imgs": [
-          {
-            "src": "/img/uploads/photo-index-mxafeger.webp",
-            "srcS": "/img/uploads/photo-index-s-mxafej7w.webp",
-            "w": 1600,
-            "h": 1067,
-            "fx": 54,
-            "fy": 40,
-            "alt": {
-              "fr": "Controllers game",
-              "en": "Controllers game"
             }
           }
         ],
