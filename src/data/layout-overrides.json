@@ -371,7 +371,6 @@
   "association": {
     "order": [
       1,
-      "1zqvv3",
       2,
       "wuuwop",
       3,
@@ -389,48 +388,6 @@
       }
     },
     "photos": {
-      "1zqvv3": {
-        "layout": "gallery",
-        "size": "l",
-        "imgs": [
-          {
-            "src": "/img/uploads/photo-association-mx7eek3n.webp",
-            "srcS": "/img/uploads/photo-association-s-mx7eemcr.webp",
-            "w": 1920,
-            "h": 1080,
-            "fx": 50,
-            "fy": 42,
-            "alt": {
-              "fr": "Holiday Giving",
-              "en": "Holiday Giving"
-            }
-          },
-          {
-            "src": "/img/uploads/photo-association-mx7eeo0x.webp",
-            "srcS": "/img/uploads/photo-association-s-mx7eeq3h.webp",
-            "w": 1920,
-            "h": 1440,
-            "fx": 50,
-            "fy": 50,
-            "alt": {
-              "fr": "Kuya Center",
-              "en": "Kuya Center"
-            }
-          }
-        ],
-        "title": {
-          "fr": "",
-          "en": ""
-        },
-        "text": {
-          "fr": "",
-          "en": ""
-        },
-        "cap": {
-          "fr": "",
-          "en": ""
-        }
-      },
       "wuuwop": {
         "layout": "gallery",
         "size": "l",
