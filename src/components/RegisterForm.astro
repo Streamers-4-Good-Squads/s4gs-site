@@ -4,7 +4,7 @@ import { SITE } from '../config/site';
 import { fmtDate } from '../i18n/utils';
 const { lang, zones } = Astro.props as { lang: string; zones: Record<string, string> };
 const f = formStrings(lang);
-const langs = [['fr', 'Français'], ['en', 'English'], ['de', 'Deutsch'], ['es', 'Español'], ['it', 'Italiano'], ['pl', 'Polski'], ['ro', 'Română'], ['cs', 'Čeština'], ['pt', 'Português']];
+const langs = [['fr', 'Français'], ['en', 'English']]; // seulement les langues dans lesquelles le relais envoie les e-mails
 const test = !SITE.formEndpoint;
 // Avant l'ouverture (minuit, heure de Bruxelles), le formulaire est remplacé par l'annonce de la date.
 // L'équipe peut le tester avec ?test=1 dans l'adresse.
