@@ -2329,7 +2329,6 @@
       "64oeij",
       "87tf3v",
       4,
-      "8hzz02",
       "0ksn7h"
     ],
     "hide": [],
@@ -2457,60 +2456,6 @@
             "alt": {
               "fr": "Streamathon Europe",
               "en": "Streamathon Europe"
-            }
-          }
-        ],
-        "title": {
-          "fr": "",
-          "en": ""
-        },
-        "text": {
-          "fr": "",
-          "en": ""
-        },
-        "cap": {
-          "fr": "",
-          "en": ""
-        }
-      },
-      "8hzz02": {
-        "layout": "gallery",
-        "size": "l",
-        "imgs": [
-          {
-            "src": "/img/uploads/photo-streamathon-mxg0mv6h.webp",
-            "srcS": "/img/uploads/photo-streamathon-s-mxg0mwoj.webp",
-            "w": 1600,
-            "h": 1066,
-            "fx": 50,
-            "fy": 50,
-            "alt": {
-              "fr": "Streamathon Asia",
-              "en": "Streamathon Asia"
-            }
-          },
-          {
-            "src": "/img/uploads/photo-streamathon-mxg0myeo.webp",
-            "srcS": "/img/uploads/photo-streamathon-s-mxg0n02s.webp",
-            "w": 1600,
-            "h": 1066,
-            "fx": 50,
-            "fy": 50,
-            "alt": {
-              "fr": "Streamathon Asia",
-              "en": "Streamathon Asia"
-            }
-          },
-          {
-            "src": "/img/uploads/photo-streamathon-mxg0n1w8.webp",
-            "srcS": "/img/uploads/photo-streamathon-s-mxg0n3m2.webp",
-            "w": 1600,
-            "h": 1066,
-            "fx": 50,
-            "fy": 50,
-            "alt": {
-              "fr": "Streamathon Asia",
-              "en": "Streamathon Asia"
             }
           }
         ],
