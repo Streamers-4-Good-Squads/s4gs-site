@@ -371,6 +371,7 @@
   "association": {
     "order": [
       1,
+      "2wc7lb",
       2,
       "wuuwop",
       3,
@@ -540,6 +541,60 @@
             "alt": {
               "fr": "Payatas kid",
               "en": "Payats kid"
+            }
+          }
+        ],
+        "title": {
+          "fr": "",
+          "en": ""
+        },
+        "text": {
+          "fr": "",
+          "en": ""
+        },
+        "cap": {
+          "fr": "",
+          "en": ""
+        }
+      },
+      "2wc7lb": {
+        "layout": "gallery",
+        "size": "l",
+        "imgs": [
+          {
+            "src": "/img/uploads/photo-association-mxrgkcqn.webp",
+            "srcS": "/img/uploads/photo-association-s-mxrgke40.webp",
+            "w": 1600,
+            "h": 2400,
+            "fx": 50,
+            "fy": 89,
+            "alt": {
+              "fr": "t-shirt de stream-e",
+              "en": "stream-e t-shirt"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-association-mxrgkfct.webp",
+            "srcS": "/img/uploads/photo-association-s-mxrgkgiu.webp",
+            "w": 1600,
+            "h": 1200,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "cosplayers aux philippines",
+              "en": "cosplayers in the pilippines"
+            }
+          },
+          {
+            "src": "/img/uploads/photo-association-mxrgkhtt.webp",
+            "srcS": "/img/uploads/photo-association-s-mxrgkj9v.webp",
+            "w": 1600,
+            "h": 2133,
+            "fx": 50,
+            "fy": 50,
+            "alt": {
+              "fr": "confettis de fin d'évent",
+              "en": "End of event confettis"
             }
           }
         ],
