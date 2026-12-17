@@ -5,7 +5,7 @@
 //    un nouveau double clic retire le flou. Un double clic ailleurs, ou un glisser, ajoute une zone floutée
 //    (visage que l'outil n'a pas vu). Le contrôle à l'œil reste obligatoire : la détection rate des visages.
 // 3. « Appliquer » incruste le flou dans la photo (pixellisation forte puis lissage : impossible à retirer),
-//    et renvoie la grande taille (1600 px) et la petite (800 px), envoyées ensuite comme de nouvelles photos.
+//    et renvoie la grande taille (jusqu'à 2400 px) et la petite (800 px), envoyées ensuite comme de nouvelles photos.
 (function () {
   var ORT = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/';
   var me = document.currentScript && document.currentScript.src;
@@ -78,12 +78,13 @@
       g.restore();
     });
   }
+  // Réencodage en qualité élevée (0,9) pour limiter la perte d'une deuxième compression ; réduction par étapes (editor.js)
   function encode(c, maxW) {
-    var k = Math.min(1, maxW / c.width), o = c;
-    if (k < 1) { o = document.createElement('canvas'); o.width = Math.round(c.width * k); o.height = Math.round(c.height * k); o.getContext('2d').drawImage(c, 0, 0, o.width, o.height); }
+    var o = c.width > maxW ? (window.S4Shrink ? window.S4Shrink(c, c.width, c.height, maxW) : c) : c;
     var mk = function (type, q) { return new Promise(function (r) { o.toBlob(r, type, q); }); };
-    return mk('image/webp', maxW > 1000 ? 0.75 : 0.8).then(function (b) {
-      return b && b.type === 'image/webp' ? b : mk('image/jpeg', maxW > 1000 ? 0.8 : 0.8);
+    return mk('image/webp', 0.9).then(function (b) {
+      if (b && b.type !== 'image/webp') return mk('image/jpeg', 0.9);
+      return b && b.size > 1400000 ? mk('image/webp', 0.8) : b;
     }).then(function (b) { return { b: b, w: o.width, h: o.height }; });
   }
 
@@ -191,7 +192,7 @@
         a.disabled = true; say(L('Application du flou…', 'Applying the blur…'));
         var c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height;
         var cg = c.getContext('2d'); cg.drawImage(img, 0, 0); blurBoxes(cg, img, boxes, c.width, c.height);
-        encode(c, 1600).then(function (Lg) {
+        encode(c, 2400).then(function (Lg) {
           return (c.width > 800 ? encode(c, 800) : Promise.resolve(null)).then(function (S) {
             if (!Lg.b) throw new Error('encode');
             close({ action: 'apply', L: Lg.b, S: S && S.b, w: Lg.w, h: Lg.h });

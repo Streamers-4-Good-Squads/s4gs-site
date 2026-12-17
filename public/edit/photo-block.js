@@ -91,7 +91,8 @@ var S4Photo = (function () {
   function insideHtml(p, lang, srcOf) {
     srcOf = srcOf || function (m) { return { src: m.src, srcS: m.srcS }; };
     var m = p.imgs[0], side = p.pos === 'left' || p.pos === 'right', cap = pick(p.cap, lang);
-    var sizes = side ? '(max-width: 700px) 100vw, ' + { s: 360, m: 480, l: 640 }[p.size] + 'px' : '(max-width: 700px) 100vw, 1200px';
+    // Sur le côté, la photo occupe 30, 40 ou 50 % du bloc, qui peut être en pleine largeur : taille annoncée en % de l'écran
+    var sizes = side ? '(max-width: 700px) 100vw, ' + { s: 30, m: 40, l: 50 }[p.size] + 'vw' : '(max-width: 700px) 100vw, 1200px';
     return '<figure class="s4i" data-s4e-skip>' + imgTag(m, srcOf(m), sizes, lang) + (cap ? '<figcaption>' + esc(cap) + '</figcaption>' : '') + '</figure>';
   }
 
@@ -104,7 +105,11 @@ var S4Photo = (function () {
     var cap = pick(p.cap, lang), title = pick(p.title, lang), text = pick(p.text, lang);
     var capH = cap ? '<figcaption>' + esc(cap) + '</figcaption>' : '';
     var body;
-    if (p.layout === 'gallery') body = '<figure class="s4p-gal">' + p.imgs.map(function (m) { return '<div>' + img(m) + '</div>'; }).join('') + capH + '</figure>';
+    // Galerie sur téléphone : deux colonnes, mais la dernière photo d'un nombre impair prend toute la largeur (global.css)
+    if (p.layout === 'gallery') body = '<figure class="s4p-gal">' + p.imgs.map(function (m, i) {
+      var full = p.imgs.length % 2 === 1 && i === p.imgs.length - 1;
+      return '<div>' + (full ? imgTag(m, srcOf(m), '(max-width: 700px) 100vw, ' + Math.round(big / 2) + 'px', lang) : img(m)) + '</div>';
+    }).join('') + capH + '</figure>';
     else if (side) body = '<figure>' + img(p.imgs[0]) + capH + '</figure>' + (title || text ? '<div class="s4p-txt">' + (title ? '<h2>' + esc(title) + '</h2>' : '') + (text ? '<p>' + esc(text) + '</p>' : '') + '</div>' : '');
     else body = '<figure>' + img(p.imgs[0]) + capH + '</figure>';
     var inner = p.layout === 'banner' ? body : '<div class="wrap s4p-in">' + body + '</div>';
