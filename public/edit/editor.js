@@ -433,10 +433,46 @@
     inp.onchange = function () {
       var files = [].slice.call(inp.files, 0, 4); if (!files.length) return;
       msg(L('Préparation des photos…', 'Preparing photos…'));
-      Promise.all(files.map(prep)).then(function (imgs) { msg(''); done(imgs); }).catch(function (e) { msg((e && e.message) || L('Photo illisible.', 'Unreadable photo.'), true); });
+      Promise.all(files.map(prep)).then(function (imgs) {
+        msg('');
+        // Chaque nouvelle photo passe par l'outil des visages (repérés, floutés seulement au double clic)
+        return imgs.reduce(function (ch, m, i) {
+          return ch.then(function () { return faceReview(m, imgs.length > 1 ? L('Photo ' + (i + 1) + ' sur ' + imgs.length, 'Photo ' + (i + 1) + ' of ' + imgs.length) : ''); });
+        }, Promise.resolve()).then(function () { done(imgs); });
+      }).catch(function (e) { msg((e && e.message) || L('Photo illisible.', 'Unreadable photo.'), true); });
     };
     inp.click();
   }
+  // Outil des visages (public/edit/faces.js) : photo nouvelle ou déjà publiée. Si un flou est appliqué, la photo devient
+  // une nouvelle image (envoyée à la publication, la description est gardée) ; sinon rien ne change.
+  function faceTool() { return window.S4Faces ? Promise.resolve() : loadScript(base + '/edit/faces.js?' + ver); }
+  function faceReview(m, step, review) {
+    return faceTool().then(function () { return window.S4Faces.review(srcOf(m).src, { step: step, review: review }); }).then(function (res) {
+      if (res.action === 'apply') {
+        if (m.k && blobs[m.k]) URL.revokeObjectURL(blobs[m.k].url);
+        var k = 'i' + Math.random().toString(36).slice(2, 9);
+        blobs[k] = { L: res.L, S: res.S, url: URL.createObjectURL(res.L) };
+        m.k = k; m.src = ''; m.srcS = ''; m.w = res.w; m.h = res.h;
+      }
+      return res.action;
+    }, function () { msg(L('Impossible d’ouvrir l’outil des visages.', 'Could not open the face tool.'), true); return 'keep'; });
+  }
+  // Revue de toutes les photos de la page, dans l'ordre des blocs
+  function faceAll() {
+    var list = [];
+    lay.order.forEach(function (x) { var p = lay.photos[x] || (typeof x === 'number' && wrapOf[x] && lay.inside[x]); if (p) p.imgs.forEach(function (m) { list.push(m); }); });
+    var i = 0, n = 0;
+    (function next() {
+      if (i >= list.length) { changed(); return msg(n ? L(n + ' photo(s) floutée(s) : clique sur « Publier » pour les mettre en ligne.', n + ' photo(s) blurred: click “Publish” to put them online.') : L('Revue terminée, aucune photo modifiée.', 'Review finished, no photo changed.')); }
+      var m = list[i++];
+      faceReview(m, L('Photo ' + i + ' sur ' + list.length, 'Photo ' + i + ' of ' + list.length), true).then(function (a) {
+        if (a === 'apply') { n++; changed(); }
+        if (a === 'stop') { i = list.length; }
+        next();
+      });
+    })();
+  }
+  function photoCount() { var c = 0; lay.order.forEach(function (x) { var p = lay.photos[x] || (typeof x === 'number' && wrapOf[x] && lay.inside[x]); if (p) c += p.imgs.length; }); return c; }
   // Placement intelligent : plusieurs photos = galerie, photo très large = bandeau,
   // photo en hauteur = à côté du texte (en alternant le côté avec la photo précédente), sinon pleine largeur
   function smart(imgs, before) {
@@ -493,7 +529,8 @@
     var k = selKey, i = lay.order.indexOf(k);
     if (k === null || i < 0) {
       pal.innerHTML = '<h4>' + L('Mise en page', 'Layout') + '</h4><span class="s4e-what">' + L('Clique sur un bloc de la page pour le déplacer, changer sa largeur ou son espacement, ou le masquer.', 'Click a block on the page to move it, change its width or spacing, or hide it.') +
-        L(' Les boutons « + Photo ici » entre les blocs ajoutent une ou plusieurs photos.', ' The “+ Photo here” buttons between blocks add one or more photos.') + (matchMedia('(pointer:fine)').matches ? L(' Tu peux aussi glisser un bloc avec la souris.', ' You can also drag a block with the mouse.') : '') + '</span>';
+        L(' Les boutons « + Photo ici » entre les blocs ajoutent une ou plusieurs photos.', ' The “+ Photo here” buttons between blocks add one or more photos.') + (matchMedia('(pointer:fine)').matches ? L(' Tu peux aussi glisser un bloc avec la souris.', ' You can also drag a block with the mouse.') : '') + '</span>' +
+        (photoCount() ? '<h4>' + L('Visages', 'Faces') + '</h4><span class="s4e-ok">' + L('Ouvre chaque photo de la page avec les visages repérés : double-clique sur ceux à flouter.', 'Opens each photo on the page with the faces found: double-click the ones to blur.') + '</span><div class="s4e-row"><button type="button" data-l="faces-all">' + L('Vérifier les visages (' + photoCount() + ' photo' + (photoCount() > 1 ? 's' : '') + ')', 'Check faces (' + photoCount() + ' photo' + (photoCount() > 1 ? 's' : '') + ')') + '</button></div>' : '');
       return;
     }
     var first = typeof lay.order[0] === 'number' && hasH1(blocks[lay.order[0]]) ? 1 : 0;
@@ -518,7 +555,7 @@
             '<div class="s4e-img"><div class="s4e-thumb" data-l="in-focus"><img src="' + esc(srcOf(im).src) + '" alt="" /><span class="s4e-dot" style="left:' + im.fx + '%;top:' + im.fy + '%"></span></div>' +
             biInputs('ialt', L('Description de la photo (obligatoire, non affichée)', 'Photo description (required, not displayed)'), im.alt, undefined, false, true) +
             biInputs('icap', L('Légende affichée sous la photo (facultative)', 'Caption shown under the photo (optional)'), ip.cap) + '<span class="s4e-ok">' + L('Laisse vide pour ne rien afficher sous la photo : seule la description est obligatoire (elle ne s’affiche pas, elle est lue aux personnes malvoyantes).', 'Leave empty to show nothing under the photo: only the description is required (it is not displayed, it is read to visually impaired people).') + '</span>' +
-            '<div class="s4e-row"><button type="button" data-l="in-replace">' + L('Remplacer', 'Replace') + '</button><button type="button" class="s4e-del" data-l="in-del">' + L('Retirer la photo', 'Remove the photo') + '</button></div></div>';
+            '<div class="s4e-row"><button type="button" data-l="in-faces">' + L('Flouter des visages', 'Blur faces') + '</button><button type="button" data-l="in-replace">' + L('Remplacer', 'Replace') + '</button><button type="button" class="s4e-del" data-l="in-del">' + L('Retirer la photo', 'Remove the photo') + '</button></div></div>';
         }
       }
       if (hasForm(el)) out += '<p class="s4e-ok">' + L('Ce bloc contient un formulaire : il ne peut pas être masqué.', 'This block contains a form: it cannot be hidden.') + '</p>';
@@ -532,7 +569,7 @@
         (crop ? '<span class="s4e-ok">' + L('Clique sur la photo pour choisir la partie à garder visible au recadrage.', 'Click the photo to choose the part to keep visible when cropping.') + '</span>' : '') +
         (m.w < needW(p) ? '<p class="s4e-warn">' + L('Photo trop petite pour cette disposition (' + m.w + ' px de large, ' + needW(p) + ' px conseillés) : elle risque d’être floue. Choisis une photo plus grande, ou une taille ou une disposition plus petite.', 'Photo too small for this layout (' + m.w + ' px wide, ' + needW(p) + ' px recommended): it may look blurry. Pick a larger photo, or a smaller size or layout.') + '</p>' : '') +
         biInputs('alt', L('Description de la photo (obligatoire, non affichée)', 'Photo description (required, not displayed)'), m.alt, j, false, true) +
-        '<div class="s4e-row"><button type="button" data-l="replace" data-i="' + j + '">' + L('Remplacer', 'Replace') + '</button>' + (p.imgs.length > 1 ? '<button type="button" data-l="rmimg" data-i="' + j + '">' + L('Retirer', 'Remove') + '</button>' : '') + '</div></div>';
+        '<div class="s4e-row"><button type="button" data-l="faces" data-i="' + j + '">' + L('Flouter des visages', 'Blur faces') + '</button><button type="button" data-l="replace" data-i="' + j + '">' + L('Remplacer', 'Replace') + '</button>' + (p.imgs.length > 1 ? '<button type="button" data-l="rmimg" data-i="' + j + '">' + L('Retirer', 'Remove') + '</button>' : '') + '</div></div>';
     }).join('');
     pal.innerHTML = '<h4>' + L('Bloc photo', 'Photo block') + '</h4>' + moves +
       '<h4>Disposition</h4>' + seg('layout', LAYOUTS, p.layout) +
@@ -547,6 +584,7 @@
     var b = ev.target.closest('[data-l]'); if (!b || b.disabled) return;
     var l = b.dataset.l, k = selKey, p = lay.photos[k], j = +b.dataset.i;
     if (l === 'close') { selKey = null; return changed(); }
+    if (l === 'faces-all') return faceAll();
     if (l === 'up' || l === 'down') return move(k, l === 'up' ? -1 : 1);
     if (l === 'w' || l === 'sp') {
       var s = lay.size[k] || {}; if (b.dataset.v) s[l] = b.dataset.v; else delete s[l];
@@ -565,6 +603,7 @@
       if (l === 'in-pos') ip.pos = b.dataset.v;
       if (l === 'in-size') ip.size = b.dataset.v;
       if (l === 'in-del') { if (!confirm(L('Retirer cette photo ?', 'Remove this photo?'))) return; delete lay.inside[k]; }
+      if (l === 'in-faces') return faceReview(ip.imgs[0]).then(function () { changed(); });
       if (l === 'in-replace') return choose(false, function (imgs) { imgs[0].alt = ip.imgs[0].alt; ip.imgs = [imgs[0]]; changed(); });
       if (l === 'in-focus') {
         var rr = b.getBoundingClientRect();
@@ -583,6 +622,7 @@
     }
     if (l === 'psize') { p.size = b.dataset.v; return changed(); }
     if (l === 'addimg') return choose(true, function (imgs) { p.imgs = p.imgs.concat(imgs).slice(0, 4); if (p.imgs.length > 1) p.layout = 'gallery'; changed(); });
+    if (l === 'faces') return faceReview(p.imgs[j]).then(function () { changed(); });
     if (l === 'replace') return choose(false, function (imgs) { var m = imgs[0]; m.alt = p.imgs[j].alt; p.imgs[j] = m; changed(); });
     if (l === 'rmimg') { p.imgs.splice(j, 1); if (p.imgs.length < 2 && p.layout === 'gallery') p.layout = 'full'; return changed(); }
     if (l === 'focus') {
@@ -610,7 +650,7 @@
   // Glisser un bloc (souris) : une ligne montre où il sera déposé
   function dragStart(ev) {
     if (mode !== 'layout' || ev.button !== 0 || ev.pointerType !== 'mouse') return;
-    if (ev.target.closest('#s4e-ui,#s4e-pal,#s4e-login,.s4e-ins,input,textarea,select')) return;
+    if (ev.target.closest('#s4e-ui,#s4e-pal,#s4e-login,#s4f,.s4e-ins,input,textarea,select')) return;
     var top = topBlock(ev.target), k = top && keyOf(top);
     if (k === null || k === undefined || (typeof k === 'number' && hasH1(blocks[k]))) return;
     drag = { k: k, y: ev.clientY, on: false, to: -1, line: null };
@@ -674,7 +714,7 @@
     bar(); setMode('text');
   }
   function block(ev) {
-    if (ev.target.closest && ev.target.closest('#s4e-ui,#s4e-pal,#s4e-login')) return;
+    if (ev.target.closest && ev.target.closest('#s4e-ui,#s4e-pal,#s4e-login,#s4f')) return;
     if (mode === 'color') { ev.preventDefault(); ev.stopPropagation(); if (pathOf(ev.target)) pick(ev.target); return; }
     if (mode === 'layout') {
       ev.preventDefault(); ev.stopPropagation();

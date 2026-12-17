@@ -5,7 +5,7 @@ import { SITE } from '../config/site';
 const { lang } = Astro.props as { lang: 'fr' | 'en' | string };
 const s = streamathonStrings(lang);
 const k = (lang === 'fr' ? 'fr' : 'en') as 'fr' | 'en';
-const langs = [['fr', 'Français'], ['en', 'English'], ['de', 'Deutsch'], ['es', 'Español'], ['it', 'Italiano'], ['pl', 'Polski'], ['ro', 'Română'], ['cs', 'Čeština'], ['pt', 'Português'], ['tl', 'Filipino']];
+const langs = [['fr', 'Français'], ['en', 'English']]; // seulement les langues dans lesquelles le relais envoie les e-mails
 // Autres liens (Allan, 14 déc. 2026) : plateforme au choix dans une liste, envoyés dans answers.links
 const linkPlatforms = [['youtube', 'YouTube'], ['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['facebook', 'Facebook']];
 const platforms = [['twitch', 'Twitch'], ['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['facebook', 'Facebook'], ['other', s.other]];
