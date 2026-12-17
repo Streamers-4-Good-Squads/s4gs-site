@@ -77,7 +77,7 @@ Pages non reprises de l'ancienne maquette : article d'actualité, Live, galerie 
 - Pages en `<Base>` + `<PageHead>`, sections `.sec`, `.wrap`, `.head`, `.kick`, `.pill`.
 - Effet au survol **seulement sur ce qui est cliquable** (liens, boutons) : pas de survol sur les cartes, chiffres, lignes d'événements ou logos qui ne sont pas des liens (retour de Dorian).
 - Image de partage `public/img/og.png` (1200x630, générée depuis la charte), icônes PNG `favicon-32.png` et `apple-touch-icon.png`, données structurées (NGO sur chaque page, Event sur Mobile Cup, FAQPage sur la FAQ) via la prop `jsonld` de `Base.astro`. Menu des langues : seulement les langues prêtes. Avant `registrationsOpen`, les liens `[data-soon]` (barre du haut, bouton de l'accueil) annoncent la date.
-- Photos envoyées par l'éditeur : 1600 px maximum, WebP qualité 0,75 (+ version 800 px) ; description d'au moins deux mots exigée en fr et en.
+- Photos envoyées par l'éditeur (17 déc.) : 2400 px maximum, réduction par étapes en lissage de qualité maximale, WebP qualité 0,82 (plus compressée ou 1920 px si plus de 1,4 Mo, limite d'envoi du Worker 1,5 Mo) (+ version 800 px) ; photos plus anciennes en 1600 px ; description d'au moins deux mots exigée en fr et en.
 - Respecter `prefers-reduced-motion`, lisibilité avant tout, pas de photos de remplissage en public. En français, espaces insécables avant `:` `?` `!` et dans les guillemets dans les titres et textes longs.
 - Si Allan ne retrouve pas « le rendu de la première version », comparer avec l'artefact claude.ai « Simulateur Site S4GS ». Allan veut un aperçu (captures) avant intégration.
 

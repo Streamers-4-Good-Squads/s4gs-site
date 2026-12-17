@@ -395,7 +395,21 @@
   function nLayout() { return lay && canon(lay) !== canon(lay0) ? 1 : 0; }
   function changed() { renderLayout(); panelLayout(); count(); }
 
-  // Photos : conversion dans le navigateur (WebP, sinon JPEG), grande taille 1920 px et petite 800 px
+  // Photos : conversion dans le navigateur (WebP, sinon JPEG), grande taille 2400 px et petite 800 px.
+  // Réduction par étapes (moitié par moitié, lissage de qualité maximale) : une réduction d'un seul coup
+  // depuis une photo de 4000 px perdait les détails fins (photos peu nettes sur le site).
+  function shrink(src, W, H, maxW) {
+    var k = Math.min(1, maxW / W), tw = Math.round(W * k), th = Math.round(H * k), cur = src, cw = W, ch = H;
+    while (cw / 2 >= tw) {
+      var t = document.createElement('canvas'); t.width = Math.round(cw / 2); t.height = Math.round(ch / 2);
+      var g = t.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(cur, 0, 0, t.width, t.height);
+      cur = t; cw = t.width; ch = t.height;
+    }
+    var c = document.createElement('canvas'); c.width = tw; c.height = th;
+    var cg = c.getContext('2d'); cg.imageSmoothingEnabled = true; cg.imageSmoothingQuality = 'high'; cg.drawImage(cur, 0, 0, tw, th);
+    return c;
+  }
+  window.S4Shrink = shrink;
   function prep(file) {
     return new Promise(function (ok, ko) {
       var url = URL.createObjectURL(file), im = new Image();
@@ -403,24 +417,23 @@
       im.onload = function () {
         var W = im.naturalWidth, H = im.naturalHeight;
         var mk = function (maxW, type, q) {
-          return new Promise(function (r) {
-            var k = Math.min(1, maxW / W), c = document.createElement('canvas');
-            c.width = Math.round(W * k); c.height = Math.round(H * k);
-            c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-            c.toBlob(function (b) { r({ b: b, w: c.width, h: c.height }); }, type, q);
-          });
+          return new Promise(function (r) { var c = shrink(im, W, H, maxW); c.toBlob(function (b) { r({ b: b, w: c.width, h: c.height }); }, type, q); });
         };
-        mk(1600, 'image/webp', 0.75).then(function (L) {
-          var type = L.b && L.b.type === 'image/webp' ? 'image/webp' : 'image/jpeg';
-          return (type === 'image/webp' ? Promise.resolve(L) : mk(1600, type, 0.8)).then(function (L2) {
-            return L2.b && L2.b.size > 1400000 ? mk(1600, type, 0.7) : L2;
+        // Grande taille : qualité 0,82, puis plus compressée ou plus petite si le fichier dépasse la limite d'envoi (1,5 Mo)
+        var LIM = 1400000;
+        mk(2400, 'image/webp', 0.82).then(function (L1) {
+          var type = L1.b && L1.b.type === 'image/webp' ? 'image/webp' : 'image/jpeg';
+          return (type === 'image/webp' ? Promise.resolve(L1) : mk(2400, type, 0.85)).then(function (L2) {
+            return L2.b && L2.b.size > LIM ? mk(2400, type, 0.72) : L2;
           }).then(function (L3) {
-            return (W > 800 ? mk(800, type, 0.8) : Promise.resolve(null)).then(function (S) {
-              if (!L3.b) throw new Error(L('Conversion de la photo impossible.', 'Could not convert the photo.'));
+            return L3.b && L3.b.size > LIM ? mk(1920, type, 0.72) : L3;
+          }).then(function (L4) {
+            return (W > 800 ? mk(800, type, 0.82) : Promise.resolve(null)).then(function (S) {
+              if (!L4.b || L4.b.size > LIM) throw new Error(L('Conversion de la photo impossible.', 'Could not convert the photo.'));
               var k = 'i' + Math.random().toString(36).slice(2, 9);
-              blobs[k] = { L: L3.b, S: S && S.b, url: URL.createObjectURL(L3.b) };
+              blobs[k] = { L: L4.b, S: S && S.b, url: URL.createObjectURL(L4.b) };
               URL.revokeObjectURL(url);
-              ok({ k: k, src: '', srcS: '', w: L3.w, h: L3.h, fx: 50, fy: 50, alt: { fr: '', en: '' } });
+              ok({ k: k, src: '', srcS: '', w: L4.w, h: L4.h, fx: 50, fy: 50, alt: { fr: '', en: '' } });
             });
           });
         }).catch(ko);
