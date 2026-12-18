@@ -1,4 +1,5 @@
 ---
+import FormNotice from './FormNotice.astro';
 import { streamathonStrings } from '../i18n/pages/streamathon';
 import { STREAMATHON } from '../data/streamathon';
 import { SITE } from '../config/site';
@@ -88,8 +89,10 @@ const test = !SITE.streamathonEndpoint;
   <fieldset><legend>{s.h.consents}</legend>
     <label class="chk"><input type="checkbox" name="consentPrivacy" required /> <span>{s.privacy} (<a href={`/${lang}/privacy/`} target="_blank" rel="noopener">{s.privacyLink}</a>)</span></label>
     <label class="chk"><input type="checkbox" name="consentImage" required /> <span>{s.image}</span></label>
+    <label class="chk" id="st-photo" hidden><input type="checkbox" name="consentPhoto" /> <span>{s.photo}</span></label>
     <label class="chk"><input type="checkbox" name="newsletter" value="yes" /> <span>{s.newsletter}</span></label>
   </fieldset>
+  <FormNotice lang={lang} text={s.notice} />
 
   <p class="error" id="st-msg" role="alert" hidden></p>
   <button class="btn" type="submit" id="st-go">{s.submit}</button>
@@ -112,6 +115,8 @@ const test = !SITE.streamathonEndpoint;
   function checked(n) { return (form.querySelector('input[name="' + n + '"]:checked') || {}).value; }
   // Événement : présélectionné selon le pays de résidence tant que la personne n'a pas choisi elle-même
   function venueNow() { var v = checked('mode') || ''; return V[v] ? v : ''; }
+  // Accord image et voix : demandé seulement pour l'événement sur place (null en ligne)
+  function onsitePhoto() { return modeNow() === 'onsite' ? $('consentPhoto').checked : null; }
   function modeNow() { var v = checked('mode'); return !v ? '' : v === 'online' ? 'online' : 'onsite'; }
   function visible(q) {
     var c = $('country').value, m = modeNow(), cs = q.dataset.countries ? q.dataset.countries.split(' ') : [], vs = q.dataset.venues ? q.dataset.venues.split(' ') : [];
@@ -143,6 +148,7 @@ const test = !SITE.streamathonEndpoint;
       form.querySelectorAll('input[name=mode]').forEach(function (i) { i.checked = !!V[c] && i.value === c; });
     }
     qs.forEach(function (q) { q.hidden = !visible(q); });
+    document.getElementById('st-photo').hidden = modeNow() !== 'onsite';
     var age = checked('age'), minor = age === '13-15' || age === '16-17';
     document.getElementById('st-parent').hidden = !minor; $('parentEmail').required = minor;
   }
@@ -201,7 +207,8 @@ const test = !SITE.streamathonEndpoint;
       nickname: $('nickname').value.trim(), email: email, country: c, platforms: plats, channel: $('channel').value.trim(),
       participation: modeNow(), venue: venueNow() || null, ageBracket: age, parentEmail: parent,
       answers: answers, idea: $('idea').value.trim(),
-      consents: { privacy: true, image: true, newsletter: $('newsletter').checked }
+      // streams : relais des streams (objet de la participation) ; image : image et voix sur place, facultatif (dossier RGPD, action 22)
+      consents: { privacy: true, streams: true, image: onsitePhoto(), newsletter: $('newsletter').checked }
     };
     var ep = form.dataset.endpoint, go = document.getElementById('st-go');
     if (!ep) { console.info('Streamathon (mode test)', data); return ok(); }

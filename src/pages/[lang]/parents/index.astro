@@ -13,6 +13,7 @@ const test = !SITE.consentEndpoint;
   <section class="alt"><div class="wrap prose">
     <div data-cup>{p.intro.map((x) => <p>{x}</p>)}</div>
     <div data-st hidden>{p.st.intro.map((x) => <p>{x}</p>)}</div>
+    <p>{p.keep}</p>
     <p><span data-cup><a href={`/${lang}/rules/`} target="_blank" rel="noopener">{p.rules}</a> | </span><a href={`/${lang}/privacy/`} target="_blank" rel="noopener">{p.privacy}</a></p>
   </div></section>
   <section><div class="wrap prose">
@@ -34,6 +35,10 @@ const test = !SITE.consentEndpoint;
           <label class="chk"><input type="checkbox" name="image" required /> <span data-cup>{p.c.image}</span><span data-st hidden>{p.st.c.image}</span></label>
           <label class="chk" data-cup><input type="checkbox" name="prizes" required /> <span>{p.c.prizes}</span></label>
           <label class="chk"><input type="checkbox" name="fundraising" required /> <span data-cup>{p.c.fundraising}</span><span data-st hidden>{p.st.c.fundraising}</span></label>
+          <div class="opts"><span class="lab">{p.photo.legend}</span>
+            <label class="chk"><input type="radio" name="photo" value="yes" required /> <span>{p.photo.yes}</span></label>
+            <label class="chk"><input type="radio" name="photo" value="no" /> <span>{p.photo.no}</span></label>
+          </div>
         </fieldset>
         <div class="cta" style="margin-top:20px"><button class="btn" type="submit" id="accept">{p.accept}</button><button class="btn ghost" type="button" id="refuse">{p.refuse}</button></div>
       </div>
@@ -65,7 +70,9 @@ const test = !SITE.consentEndpoint;
         if (!form.reportValidity()) return;
         data.parentName = form.elements.parentName.value.trim(); data.relation = form.querySelector('input[name=relation]:checked').value;
         data.contactEmail = form.elements.contactEmail.value.trim().toLowerCase();
-        data.consents = st ? { participation: true, data: true, image: true, fundraising: true } : { participation: true, data: true, image: true, prizes: true, fundraising: true };
+        // broadcast : diffusion des matchs ou relais des streams ; image : image de l'enfant, au choix du parent (dossier RGPD, action 22)
+        var img = form.querySelector('input[name=photo]:checked').value === 'yes';
+        data.consents = st ? { participation: true, data: true, broadcast: true, image: img, fundraising: true } : { participation: true, data: true, broadcast: true, image: img, prizes: true, fundraising: true };
       }
       var done = function () { ok.textContent = (st && decision === 'refused') ? form.dataset.doneRefusedSt : form.dataset['done' + decision.charAt(0).toUpperCase() + decision.slice(1)]; ok.hidden = false;
         document.getElementById('main-form').hidden = true; document.getElementById('withdraw-box').hidden = true; ok.scrollIntoView({ block: 'center', behavior: 'smooth' }); };

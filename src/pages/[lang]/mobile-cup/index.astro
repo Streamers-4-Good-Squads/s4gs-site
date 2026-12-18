@@ -1,4 +1,5 @@
 ---
+import ThankCard from '../../../components/ThankCard.astro';
 import Base from '../../../layouts/Base.astro';
 import DonateBlock from '../../../components/DonateBlock.astro';
 import { READY_CODES } from '../../../i18n/locales';
@@ -90,6 +91,12 @@ const DATE_HUE: Record<string, string> = { open: 'y', mini: 'b', q1: 'g', q2: 'g
     </div>
     <h3 style="margin-top:28px">{c.guide.tips.h3}</h3>
     <ul class="list">{c.guide.tips.items.map((i) => <li>{i}</li>)}</ul>
+    <div class="ev" style="margin-top:26px">
+      <div class="card"><h3>{c.guide.banner.h3}</h3><p>{c.guide.banner.text}</p>
+        <img src="/img/mobile-cup/banniere-apercu.webp" alt="" width="960" height="540" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin:0 0 12px" />
+        <p style="margin:0"><a class="btn ghost" href="/img/mobile-cup/banniere-mobile-cup-2027.png" download="S4Gs-Mobile-Cup-2027-banniere-1920x1080.png">{c.guide.banner.cta}</a></p></div>
+    </div>
+    <ThankCard lang={lang} />
   </div></section>
 
   <section><div class="wrap"><p class="small">{c.disclaimer}</p></div></section>

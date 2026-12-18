@@ -1,0 +1,100 @@
+---
+// Carte de remerciement de la S4Gs Mobile Cup 2027 (Allan, 18 déc. 2026) : dessinée dans le navigateur à partir des PSD
+// de l'équipe (fond, bannière et logo dans public/img/mobile-cup/carte-*.webp, textes posés aux mêmes coordonnées que
+// dans les PSD, 1080x1080). Le pseudo est prérempli après l'inscription (sessionStorage, jamais envoyé au serveur).
+const { lang } = Astro.props as { lang: string };
+const fr = lang === 'fr';
+const t = fr
+  ? { h: 'Ta carte de remerciement', intro: 'Envoie-la à chaque personne qui donne sur ta page : ton pseudo est ajouté automatiquement. L’image se crée sur ton appareil, rien n’est envoyé.', nick: 'Ton pseudo (celui de ton inscription)', style: 'Style', neon: 'Néon (fond sombre)', pastel: 'Pastel (fond clair)', dl: 'Télécharger la carte (PNG)', alt: 'Aperçu de la carte de remerciement' }
+  : { h: 'Your thank-you card', intro: 'Send it to everyone who donates on your page: your nickname is added automatically. The image is made on your device, nothing is sent.', nick: 'Your nickname (the one you registered with)', style: 'Style', neon: 'Neon (dark background)', pastel: 'Pastel (light background)', dl: 'Download the card (PNG)', alt: 'Thank-you card preview' };
+// Textes de la carte : version anglaise des PSD, version française des maquettes de l'équipe
+const card = fr
+  ? { title: 'MERCI !', sub: 'pour ton don à la S4Gs Mobile Cup 2027', body: 'Tu soutiens nos missions humanitaires\u00a0: les enfants des rues et les jeunes mères isolées et mineures aux Philippines, ainsi que les enfants victimes de violences dans le monde. Chaque don compte.', from: 'De la part de', def: 'TonPseudo', file: 'S4Gs-Mobile-Cup-2027-merci' }
+  : { title: 'THANK YOU!', sub: 'for your donation to the S4Gs Mobile Cup 2027', body: 'You are supporting our humanitarian missions: street children and young single mothers who are minors in the Philippines, and children who are victims of abuse around the world. Every donation counts.', from: 'From', def: 'YourNickname', file: 'S4Gs-Mobile-Cup-2027-thank-you' };
+---
+<div class="tcard" id="carte" data-card={JSON.stringify(card)}>
+  <div class="tcard-form form">
+    <h3>{t.h}</h3>
+    <p>{t.intro}</p>
+    <label>{t.nick}<input id="tc-nick" maxlength="40" autocomplete="nickname" placeholder={card.def} /></label>
+    <fieldset><legend>{t.style}</legend>
+      <div class="opts">
+        <label class="chk"><input type="radio" name="tc-style" value="neon" checked /> {t.neon}</label>
+        <label class="chk"><input type="radio" name="tc-style" value="pastel" /> {t.pastel}</label>
+      </div>
+    </fieldset>
+    <button class="btn y" type="button" id="tc-dl">{t.dl}</button>
+  </div>
+  <canvas id="tc-canvas" width="1080" height="1080" role="img" aria-label={t.alt}></canvas>
+</div>
+
+<style>
+  .tcard{display:grid;gap:22px;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:26px 0 0}
+  .tcard h3{margin:0 0 6px}.tcard p{margin:0 0 14px}
+  .tcard fieldset{border:0;padding:0;margin:14px 0}.tcard .opts{display:flex;flex-wrap:wrap;gap:8px 18px}
+  .tcard canvas{width:100%;height:auto;border-radius:18px;box-shadow:var(--shadow);background:#0A0D1E}
+  @media (max-width:700px){.tcard{grid-template-columns:1fr}}
+</style>
+
+<script is:inline>
+(function () {
+  var box = document.getElementById('carte'); if (!box) return;
+  var C = JSON.parse(box.dataset.card), cv = document.getElementById('tc-canvas'), ctx = cv.getContext('2d');
+  var nick = document.getElementById('tc-nick'), imgs = {};
+  try { var n = sessionStorage.getItem('s4gs-nick'); if (n) nick.value = n; } catch (e) {}
+  // Lien de l'e-mail de confirmation : …/mobile-cup/#carte=Pseudo (ancre jamais envoyée au serveur)
+  var m = /^#carte=(.+)$/.exec(location.hash);
+  if (m) { try { nick.value = decodeURIComponent(m[1]).slice(0, 40); } catch (e) {} var go = function () { setTimeout(function () { box.scrollIntoView({ block: 'center' }); }, 200); }; if (document.readyState === 'complete') go(); else addEventListener('load', go); }
+  // Coordonnées et couleurs relevées dans les PSD (ligne de base des textes, 1080x1080)
+  var S = {
+    neon: { dy: 8, shadow: '#5C2D91', title: '#FFFFFF', sub: '#FFFFD4', body: '#BAC2E6', from: '#BAC2E6', nick: '#47D69A', tag: '#A47CF5', url: '#BAC2E6' },
+    pastel: { dy: 0, shadow: '#D2C3F6', title: '#2B2452', sub: '#6B3FC4', body: '#2B2452', from: '#5E5A86', nick: '#2E7A56', tag: '#5C2D91', url: '#5E5A86' }
+  };
+  var D = '"S4GS Display","BankGothic Md BT",sans-serif', B = '"S4GS Body","Zen Maru Gothic",sans-serif';
+  function style() { var r = box.querySelector('input[name=tc-style]:checked'); return r ? r.value : 'neon'; }
+  function load(k) {
+    if (!imgs[k]) imgs[k] = new Promise(function (ok, ko) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = ko; i.src = '/img/mobile-cup/carte-' + k + '.webp'; });
+    return imgs[k];
+  }
+  function fit(txt, size, font, max) { var s = size; do { ctx.font = font.replace('{s}', s); if (ctx.measureText(txt).width <= max) break; s -= 1; } while (s > 12); return s; }
+  function wrap(txt, max) {
+    var out = [], line = '';
+    txt.split(' ').forEach(function (w) { var t = line ? line + ' ' + w : w; if (line && ctx.measureText(t).width > max) { out.push(line); line = w; } else line = t; });
+    if (line) out.push(line); return out;
+  }
+  var busy = 0;
+  function draw() {
+    var k = style(), s = S[k], me = ++busy;
+    return Promise.all([load(k), document.fonts ? Promise.all([document.fonts.load('120px "S4GS Display"'), document.fonts.load('27px "S4GS Body"'), document.fonts.load('bold 38px "S4GS Body"')]) : null]).then(function (r) {
+      if (me !== busy) return;
+      var y = s.dy, name = nick.value.trim() || C.def;
+      ctx.clearRect(0, 0, 1080, 1080); ctx.drawImage(r[0], 0, 0, 1080, 1080);
+      ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+      var ts = fit(C.title, 120, '{s}px ' + D, 920);
+      ctx.font = ts + 'px ' + D; ctx.fillStyle = s.shadow; ctx.fillText(C.title, 79, 585 + y); ctx.fillStyle = s.title; ctx.fillText(C.title, 72, 578 + y);
+      ctx.font = 'bold ' + fit(C.sub, 38, 'bold {s}px ' + B, 936) + 'px ' + B; ctx.fillStyle = s.sub; ctx.fillText(C.sub, 72, 672 + y);
+      // graisse « Bold » des PSD : la police du site s'arrête au demi-gras, un léger contour la complète
+      ctx.strokeStyle = s.sub; ctx.lineWidth = 1.1; ctx.strokeText(C.sub, 72, 672 + y);
+      ctx.font = '27px ' + B; ctx.fillStyle = s.body;
+      wrap(C.body, 900).forEach(function (l, i) { ctx.fillText(l, 72, 730 + y + i * 40); });
+      ctx.font = '20px ' + B; ctx.fillStyle = s.from; ctx.fillText(C.from, 72, 972);
+      ctx.font = fit(name, 40, '{s}px ' + D, 520) + 'px ' + D; ctx.fillStyle = s.nick; ctx.fillText(name, 72, 1013);
+      ctx.textAlign = 'right';
+      ctx.font = '18px ' + D; ctx.fillStyle = s.tag; ctx.fillText('WE CONNECT 4 IMPACT', 872, 958);
+      ctx.font = '18px ' + B; ctx.fillStyle = s.url; ctx.fillText('s4gs.org', 872, 990);
+    });
+  }
+  nick.addEventListener('input', draw);
+  box.querySelectorAll('input[name=tc-style]').forEach(function (r) { r.addEventListener('change', draw); });
+  document.getElementById('tc-dl').addEventListener('click', function () {
+    draw().then(function () {
+      var slug = (nick.value.trim() || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30);
+      cv.toBlob(function (b) {
+        var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = C.file + (slug ? '-' + slug : '') + '-' + style() + '.png';
+        document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      }, 'image/png');
+    });
+  });
+  draw();
+})();
+</script>

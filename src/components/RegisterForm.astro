@@ -1,4 +1,5 @@
 ---
+import FormNotice from './FormNotice.astro';
 import { formStrings } from '../i18n/pages';
 import { SITE } from '../config/site';
 import { fmtDate } from '../i18n/utils';
@@ -83,11 +84,11 @@ const soon = f.soon.replace('{date}', fmtDate(SITE.registrationsOpen, lang, { da
   </fieldset>
 
   <fieldset><legend>{f.h3.consents}</legend>
-    <label class="chk"><input type="checkbox" name="consentRules" required /> <span>{f.rules} (<a href={`/${lang}/rules/`} target="_blank" rel="noopener">{f.rulesLink}</a>)</span></label>
-    <label class="chk"><input type="checkbox" name="consentPrivacy" required /> <span>{f.privacy} (<a href={`/${lang}/privacy/`} target="_blank" rel="noopener">{f.privacyLink}</a>)</span></label>
-    <label class="chk"><input type="checkbox" name="consentImage" required /> <span>{f.image}</span></label>
+    <!-- Une seule case obligatoire, règlement et confidentialité (dossier RGPD, action 22) : la diffusion des matchs relève du règlement -->
+    <label class="chk"><input type="checkbox" name="consentRules" required /> <span>{f.rules} (<a href={`/${lang}/rules/`} target="_blank" rel="noopener">{f.rulesLink}</a>). {f.privacy} (<a href={`/${lang}/privacy/`} target="_blank" rel="noopener">{f.privacyLink}</a>).</span></label>
     <label class="chk"><input type="checkbox" name="newsletter" value="yes" /> <span>{f.newsletter}</span></label>
   </fieldset>
+  <FormNotice lang={lang} text={f.notice} />
 
   <p class="error" id="msg" role="alert" hidden></p>
   <button class="btn" type="submit" id="go">{f.submit}</button>
@@ -152,12 +153,13 @@ const soon = f.soon.replace('{date}', fmtDate(SITE.registrationsOpen, lang, { da
       brawlStars: bsOn ? { mode: bsMode, teamName: bsMode === 'team' ? $('teamName').value.trim() : null, teammates: mates } : null,
       mixedCup: false, weekend: form.querySelector('input[name=weekend]:checked').value,
       ageBracket: age, parentEmail: age !== '18+' ? $('parentEmail').value.trim().toLowerCase() : null,
-      consents: { rules: true, privacy: true, image: true, newsletter: $('newsletter').checked }
+      consents: { rules: true, privacy: true, newsletter: $('newsletter').checked }
     };
     var go = document.getElementById('go'); go.dataset.label = go.dataset.label || go.textContent; go.disabled = true; go.textContent = form.dataset.sending;
     var ep = form.dataset.endpoint;
     // Marque lue par la page de remerciement : la conversion n'est comptée qu'après un vrai envoi (docs/mesure-et-conversions.md)
-    var mark = function () { try { sessionStorage.setItem('s4gs-conv', 'mobileCup'); } catch (e) {} };
+    // s4gs-nick : pseudo prérempli dans la carte de remerciement de la page de confirmation (reste dans l'onglet)
+    var mark = function () { try { sessionStorage.setItem('s4gs-conv', 'mobileCup'); sessionStorage.setItem('s4gs-nick', data.nickname); } catch (e) {} };
     if (!ep) { mark(); setTimeout(function () { location.href = thanks; }, 600); return; }
     // text/plain évite la pré-requête CORS ; le relais autorise l'origine du site, la réponse est donc lisible :
     // un refus (400) ou une surcharge (429) s'affiche au lieu de rediriger vers la page de remerciement

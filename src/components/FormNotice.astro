@@ -1,0 +1,15 @@
+---
+// Mentions d'information sous les formulaires (art. 13 RGPD) : textes du dossier RGPD, action 22 (Killyan, 17 déc. 2026),
+// passés au tutoiement comme le reste des formulaires du site. Toujours suivies de la mention sur la newsletter.
+import { SITE } from '../config/site';
+const { lang, text } = Astro.props as { lang: string; text: string };
+const fr = lang === 'fr';
+const news = fr
+  ? 'Newsletter : ton adresse sert uniquement à t’envoyer les actualités de S4Gs. Tu peux te désinscrire à tout moment avec le lien présent dans chaque envoi.'
+  : 'Newsletter: your address is only used to send you S4Gs news. You can unsubscribe at any time using the link in every email.';
+---
+<div class="small fnotice">
+  <p>{text} {fr ? 'Tes droits et le détail\u00a0:' : 'Your rights and full details:'} <a href={`/${lang}/privacy/`} target="_blank" rel="noopener">s4gs.org/{lang}/privacy</a>. {fr ? 'Contact\u00a0:' : 'Contact:'} <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p>
+  <p>{news}</p>
+</div>
+<style>.fnotice{margin:4px 0 16px;opacity:.9}.fnotice p{margin:0 0 6px}</style>

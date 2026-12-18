@@ -20,9 +20,12 @@ const fr = {
   under13: 'Moins de 13 ans', a1315: '13 à 15 ans', a1617: '16 à 17 ans', a18: '18 ans et plus',
   parentEmail: 'E-mail d’un parent ou tuteur légal', parentHelp: 'Nous lui demanderons son accord avant ta participation.',
   idea: 'Une idée d’animation ou de défi pour ton stream ? (facultatif)',
-  privacy: 'J’accepte la politique de confidentialité', privacyLink: 'lire',
+  privacy: 'J’ai pris connaissance de la politique de confidentialité', privacyLink: 'lire',
   image: 'J’accepte que mes streams pendant l’événement soient relayés par S4Gs',
-  newsletter: 'Je veux recevoir la newsletter de S4Gs (facultatif)',
+  // Image et voix : seulement pour l’événement sur place, facultatif (dossier RGPD, action 22)
+  photo: 'J’accepte que mon image et ma voix apparaissent dans les lives, rediffusions et publications de S4Gs (facultatif). Je peux retirer cet accord à tout moment en écrivant à contact@s4gs.org.',
+  newsletter: 'Je souhaite recevoir la newsletter de S4Gs (facultatif). Je peux me désinscrire à tout moment.',
+  notice: 'Streamers 4 Good Squads ASBL utilise ces informations pour gérer ton inscription au Streamathon 2027, organiser ta venue et te contacter. Elles sont conservées 6 mois après la fin de l’événement, et tes allergies, si tu les indiques, 30 jours. De 13 à 17 ans, l’inscription n’est validée qu’après l’accord d’un parent.',
   submit: 'Je m’inscris', sending: 'Envoi…',
   done: 'Merci, ton inscription est enregistrée ! Rendez-vous du 30 avril au 2 mai 2027. Nous te recontactons dès que les lieux sont confirmés.',
   dc: {
@@ -70,9 +73,11 @@ const en: typeof fr = {
   under13: 'Under 13', a1315: '13 to 15', a1617: '16 to 17', a18: '18 and over',
   parentEmail: 'Email of a parent or legal guardian', parentHelp: 'We will ask for their consent before you take part.',
   idea: 'An idea for a challenge or segment on your stream? (optional)',
-  privacy: 'I accept the privacy policy', privacyLink: 'read',
+  privacy: 'I have read the privacy policy', privacyLink: 'read',
   image: 'I agree that S4Gs may share my streams during the event',
-  newsletter: 'I want to receive the S4Gs newsletter (optional)',
+  photo: 'I agree that my image and voice may appear in S4Gs live streams, replays and posts (optional). I can withdraw this consent at any time by writing to contact@s4gs.org.',
+  newsletter: 'I would like to receive the S4Gs newsletter (optional). I can unsubscribe at any time.',
+  notice: 'Streamers 4 Good Squads ASBL uses this information to manage your registration for the Streamathon 2027, organise your attendance and contact you. It is kept for 6 months after the event ends, and your allergies, if you provide them, for 30 days. Between 13 and 17, your registration is only confirmed once a parent agrees.',
   submit: 'Register', sending: 'Sending…',
   done: 'Thank you, your registration is saved! See you from 30 April to 2 May 2027. We will get back to you as soon as the venues are confirmed.',
   dc: {

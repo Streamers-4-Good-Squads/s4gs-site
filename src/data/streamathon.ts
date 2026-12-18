@@ -169,7 +169,7 @@ export const STREAMATHON = {
       mode: 'onsite',
       showIf: { id: 'allergy', value: 'yes' },
       label: { fr: 'Ton accord pour tes allergies', en: 'Your consent for your allergies' },
-      options: [{ value: 'yes', label: { fr: 'J’accepte que l’équipe S4Gs utilise ces informations sur ma santé uniquement pour préparer mes repas sur place. Elles sont effacées 30 jours après l’événement.', en: 'I agree that the S4Gs team uses this health information only to prepare my meals on site. It is deleted 30 days after the event.' } }],
+      options: [{ value: 'yes', label: { fr: 'J’accepte que S4Gs utilise les informations sur mes allergies uniquement pour adapter les repas pendant l’événement. Elles seront effacées 30 jours après.', en: 'I agree that S4Gs may use information about my allergies only to adapt meals during the event. It will be deleted 30 days afterwards.' } }],
       help: { fr: 'Sans cet accord, ne remplis pas la question sur les allergies : tu pourras en parler directement à l’équipe.', en: 'Without this consent, leave the allergy question blank: you can talk to the team directly.' },
     },
     {
@@ -189,7 +189,7 @@ export const STREAMATHON = {
       venues: ['BE'],
       mode: 'onsite',
       label: { fr: 'Contact d’urgence : nom et lien avec toi', en: 'Emergency contact: name and relationship' },
-      help: { fr: 'Une personne que l’équipe peut joindre pendant l’événement, par exemple « Marie Dupont, mère ».', en: 'Someone the team can reach during the event, for example “Mary Smith, mother”.' },
+      help: { fr: 'Une personne que l’équipe peut joindre pendant l’événement, par exemple « Marie Dupont, mère ». Préviens-la : nous n’utiliserons son numéro qu’en cas d’urgence pendant l’événement, puis il sera supprimé avec ton inscription.', en: 'Someone the team can reach during the event, for example “Mary Smith, mother”. Please let this person know you are listing them: we will only use their number in an emergency during the event, and it will be deleted along with your registration.' },
     },
     {
       id: 'emergencyPhone',
