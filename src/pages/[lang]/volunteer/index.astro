@@ -7,6 +7,7 @@ import { READY_CODES } from '../../../i18n/locales';
 import { volunteerPage } from '../../../i18n/pages/volunteer';
 import { ui } from '../../../i18n/ui';
 import { SITE } from '../../../config/site';
+import FormNotice from '../../../components/FormNotice.astro';
 export function getStaticPaths() { return READY_CODES.map((lang) => ({ params: { lang } })); }
 const { lang } = Astro.params as { lang: string };
 const p = volunteerPage(lang); const f = p.form; const t = ui(lang);
@@ -58,6 +59,7 @@ const head = { title: p.title, description: p.description, kick: p.kick, h1: p.h
         <label class="chk"><input type="checkbox" name="consentPrivacy" required /> <span>{f.privacy} (<a href={`/${lang}/privacy/`} target="_blank" rel="noopener">{f.privacyLink}</a>)</span></label>
         <label class="chk"><input type="checkbox" name="newsletter" value="yes" /> <span>{f.newsletter}</span></label>
       </fieldset>
+      <FormNotice lang={lang} text={f.notice} />
       <p class="error" id="bv-msg" role="alert" hidden></p>
       <button class="btn" type="submit" id="bv-go">{f.submit}</button>
     </form>

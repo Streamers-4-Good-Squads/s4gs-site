@@ -25,7 +25,8 @@ const fr = {
     languages: 'Langues que tu parles (facultatif)', availability: 'Tes disponibilités (facultatif)', availabilityHelp: 'Par exemple : les week-ends de janvier, en soirée.',
     message: 'Ton expérience ou un mot pour l’équipe (facultatif)',
     privacy: 'J’accepte que S4Gs utilise ces informations pour étudier ma candidature et me recontacter', privacyLink: 'confidentialité',
-    newsletter: 'Je veux recevoir la newsletter de S4Gs (facultatif)',
+    newsletter: 'Je souhaite recevoir la newsletter de S4Gs (facultatif). Je peux me désinscrire à tout moment.',
+    notice: 'Streamers 4 Good Squads ASBL utilise ces informations pour examiner ta candidature et organiser le bénévolat. Elles sont conservées un an après ta candidature. Les candidatures sont ouvertes dès 16 ans.',
     submit: 'Envoyer ma candidature', sending: 'Envoi…',
     done: 'Merci, ta candidature est envoyée ! Tu vas recevoir un e-mail de confirmation, et l’équipe te recontacte.',
     err: {
@@ -60,7 +61,8 @@ const en: typeof fr = {
     languages: 'Languages you speak (optional)', availability: 'Your availability (optional)', availabilityHelp: 'For example: January weekends, in the evening.',
     message: 'Your experience or a word for the team (optional)',
     privacy: 'I agree that S4Gs uses this information to review my application and contact me', privacyLink: 'privacy',
-    newsletter: 'I want to receive the S4Gs newsletter (optional)',
+    newsletter: 'I would like to receive the S4Gs newsletter (optional). I can unsubscribe at any time.',
+    notice: 'Streamers 4 Good Squads ASBL uses this information to review your application and organise volunteering. It is kept for one year after you apply. Applications are open from age 16.',
     submit: 'Send my application', sending: 'Sending…',
     done: 'Thank you, your application has been sent! You will receive a confirmation email, and the team will get back to you.',
     err: {

@@ -29,10 +29,10 @@ Document destiné à l'équipe qui développe le CRM de S4GS. Le site (statique,
 | weekend | texte | q1 (16-17 janvier), q2 (23-24 janvier) ou either. |
 | ageBracket | texte | 13-15, 16-17 ou 18+. Les moins de 13 ans ne sont jamais envoyés. |
 | parentEmail | texte ou null | Obligatoire si ageBracket vaut 13-15 ou 16-17, sinon null. |
-| consents | objet | { rules: true, privacy: true, image: true, newsletter: vrai ou faux }. |
+| consents | objet | { rules: true, privacy: true, newsletter: vrai ou faux } depuis le 18 déc. 2026 (dossier RGPD, action 22 : une seule case obligatoire, règlement et confidentialité ; la diffusion des matchs relève du règlement). Les inscriptions antérieures ont aussi `image: true`. |
 
 ## 3. Contrôles côté CRM (ne pas se fier au site)
-- Refuser si rules, privacy ou image ne valent pas true, si l'e-mail ou le tag est mal formé, si ageBracket est autre chose que 13-15, 16-17 ou 18+, si parentEmail manque pour une personne mineure, si parentEmail est identique à email, si country n'est pas un pays des trois zones (Russie et Biélorussie exclues), ou si une division manque pour un jeu choisi.
+- Refuser si rules ou privacy ne valent pas true, si l'e-mail ou le tag est mal formé, si ageBracket est autre chose que 13-15, 16-17 ou 18+, si parentEmail manque pour une personne mineure, si parentEmail est identique à email, si country n'est pas un pays des trois zones (Russie et Biélorussie exclues), ou si une division manque pour un jeu choisi.
 - Un même e-mail et un même jeu ne créent qu'une inscription : doublon = mise à jour ou rejet silencieux, jamais deux lignes.
 - Limiter le débit par adresse IP, et rejeter les envois dont la taille dépasse quelques Ko.
 - Enregistrer la preuve des consentements : texte accepté (règlement et code de conduite, confidentialité, image), date, version de la page.
@@ -54,10 +54,12 @@ La page envoie un second type de message, à une adresse distincte (`consentEndp
   "version": 1, "type": "parental-consent", "decision": "accepted",
   "token": "jeton-du-lien", "pageLang": "fr", "submittedAt": "2026-12-17T09:12:00.000Z",
   "parentName": "Nom Prénom", "relation": "parent", "contactEmail": "parent@exemple.be",
-  "consents": { "participation": true, "data": true, "image": true, "prizes": true, "fundraising": true }
+  "consents": { "participation": true, "data": true, "broadcast": true, "image": false, "prizes": true, "fundraising": true }
 }
 ```
 - `decision` vaut `accepted`, `refused` ou `withdrawn`. Pour `refused` et `withdrawn`, seuls `token`, `decision`, `pageLang` et `submittedAt` sont envoyés.
+- Depuis le 18 déc. 2026 (dossier RGPD, action 22) : `broadcast` = diffusion des matchs ou relais des streams (obligatoire) ; `image` = choix du parent, participation avec (`true`) ou sans (`false`) diffusion de l'image de l'enfant ; `prizes` seulement pour la Mobile Cup. Les anciennes pages envoyaient `image: true` sans `broadcast`, toujours acceptées.
+- Un refus efface les données comme un retrait (seuls l'identifiant et le statut restent) : le CRM supprime alors l'inscription.
 - `relation` vaut `parent` ou `guardian`.
 - Le CRM doit vérifier que le jeton existe et n'est pas déjà utilisé, puis : `accepted` met le statut sur « Accord reçu » et envoie la confirmation ; `refused` met « Non autorisé » ; `withdrawn` retire la personne du tournoi et déclenche la suppression de ses données.
 - Relances au parent à J+3 et J+7 après l'inscription, puis 48 heures avant le premier check-in.
@@ -75,9 +77,10 @@ Troisième type de message, envoyé à `streamathonEndpoint` (`src/config/site.t
   "ageBracket": "18+", "parentEmail": null,
   "answers": { "room": "calm", "gear": "all", "retainer": ["accepted"] },
   "idea": "Texte libre",
-  "consents": { "privacy": true, "image": true, "newsletter": false }
+  "consents": { "privacy": true, "streams": true, "image": false, "newsletter": false }
 }
 ```
+`streams` = relais des streams (obligatoire) ; `image` = image et voix sur place (facultatif) : `true` ou `false` pour l'événement sur place, `null` en ligne (dossier RGPD, action 22, 18 déc. 2026). Les anciennes pages envoyaient `image: true` sans `streams`, toujours acceptées (enregistré alors `streams: true, image: null`).
 - `participation` vaut `onsite` ou `online`. `venue` donne l'événement sur place choisi (`BE` ou `PH`, clés de `onSite` dans `src/data/streamathon.ts`), `null` en ligne. Le choix est libre, quel que soit le pays de résidence (`country`).
 - `answers` : réponses aux questions qui dépendent du pays et du mode de participation, sous l'identifiant (`id`) de chaque question de `src/data/streamathon.ts`. Les questions et les pays peuvent changer : le CRM doit accepter des clés inconnues et les stocker telles quelles (texte, ou liste pour les cases à cocher), sans colonne fixe par question. Clés actuelles (14 déc. 2026) : Belgique sur place `days` (liste : `fri`, `sat`, `sun`), `arrival` (texte), `transport` (`car`, `public`, `dropoff`, `other`), `room`, `loan` (liste : `pc-tower`, `screen`), `diet` (`all`, `vegetarian`, `no-pork`), `allergy` (`no`, `yes`), `allergyDetails` (texte, seulement si `allergy` = `yes`), `tshirt` (`xs` à `3xl`), `emergencyName`, `emergencyPhone`, `phone` (facultatif), `needs` ; Philippines sur place `gear`, `retainer`, `mealsPH` (liste facultative : `sat-lunch`, `sun-lunch`, `sat-snack`, `sun-snack`), `needs`. Pour tout le monde : `discord` (obligatoire), `streamLang` (liste : `fr`, `nl`, `en`, `other`), `firstTime` (`yes`, `no`), `collab` (`yes`, `maybe`, `no`), `shared` (`no`, `yes`) et `sharedDetails` (texte, si `shared` = `yes`), tous facultatifs sauf Discord, et `links` (facultatif) : liste d'autres liens, au format `"Instagram : https://..."` (YouTube, Instagram, TikTok ou Facebook, 5 au maximum).
 - `ageBracket` vaut 13-15, 16-17 ou 18+ (moins de 13 ans bloqué par le site). `parentEmail` obligatoire de 13 à 17 ans, différent de `email` : même circuit d'accord parental que pour la Mobile Cup (section 5). Hypothèses encore à valider.

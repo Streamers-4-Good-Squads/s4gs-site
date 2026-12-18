@@ -184,6 +184,8 @@ function checkLayout(c) {
 const MC = 'mobile-cup-2027', ST = 'streamathon-2027', BV = 'volunteer-2027';
 const PREFIX = { [MC]: 'MC27-', [ST]: 'ST27-', [BV]: 'BV27-' };
 const DISCORD_ST_EU = 'https://discord.gg/GsvTKSM3GW';
+// Événement S4Gs Mobile Cup 2027 sur Streamlabs Charity (SITE.fundraisingUrl du site)
+const FUNDRAISING_URL = 'https://streamlabscharity.com/streamers-4-good-squads/event/s4gs-mobile-cup-2027';
 const ZONES = {
   europe: 'AD AL AT BA BE BG CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM UA'.split(' '),
   americas: 'US CA MX AR BB BO BR BS BZ CL CO CR DO EC GT GY HN JM NI PA PE PR PY SR SV TT UY VE'.split(' '),
@@ -243,13 +245,15 @@ function checkCup(d) {
   }
   if (!['q1', 'q2', 'either'].includes(d.weekend)) bad('Week-end invalide');
   const c = d.consents || {};
-  if (c.rules !== true || c.privacy !== true || c.image !== true) bad('Consentements manquants');
+  // Depuis le 18 déc. 2026 (dossier RGPD, action 22) : une seule case obligatoire, règlement et confidentialité ;
+  // la diffusion des matchs relève du règlement. « image » n'est plus demandé (gardé s'il est envoyé par une ancienne page).
+  if (c.rules !== true || c.privacy !== true) bad('Consentements manquants');
   const out = {
     version: 1, type: 'player-registration', event: MC, submittedAt: str(d.submittedAt, 10, 40) ? d.submittedAt : nowIso(), receivedAt: nowIso(),
     pageLang: str(d.pageLang, 2, 5) ? d.pageLang : 'en', emailLang: str(d.emailLang, 2, 5) ? d.emailLang : 'en', source: source(d.source),
     nickname: clean(d.nickname), tag, discord: clean(d.discord), email, country: d.country, zone: d.zone, games, divisions, brawlStars,
     mixedCup: d.mixedCup === true, weekend: d.weekend, ageBracket: d.ageBracket, parentEmail: null,
-    consents: { rules: true, privacy: true, image: true, newsletter: c.newsletter === true },
+    consents: { rules: true, privacy: true, ...(c.image === true ? { image: true } : {}), newsletter: c.newsletter === true },
   };
   out.minor = age({ ...d, email });
   if (out.minor) out.parentEmail = d.parentEmail.trim().toLowerCase();
@@ -277,13 +281,17 @@ function checkStreamathon(d) {
     else if (Array.isArray(v)) answers[k] = v.filter((x) => str(x, 1, 200)).map(clean).slice(0, 20);
   }
   const c = d.consents || {};
-  if (c.privacy !== true || c.image !== true) bad('Consentements manquants');
+  // streams : relais des streams, obligatoire (anciennes pages : image = true) ; image : image et voix sur place, facultatif,
+  // true ou false pour l'événement sur place, null en ligne (dossier RGPD, action 22)
+  const streams = c.streams === true || (c.streams === undefined && c.image === true);
+  if (c.privacy !== true || !streams) bad('Consentements manquants');
+  const photo = c.streams === true && d.participation === 'onsite' && typeof c.image === 'boolean' ? c.image : null;
   const out = {
     version: 1, type: 'streamer-registration', event: ST, submittedAt: str(d.submittedAt, 10, 40) ? d.submittedAt : nowIso(), receivedAt: nowIso(),
     pageLang: str(d.pageLang, 2, 5) ? d.pageLang : 'en', emailLang: str(d.emailLang, 2, 5) ? d.emailLang : 'en', source: source(d.source),
     nickname: clean(d.nickname), email, country: d.country, platforms, channel: String(d.channel).trim(), participation: d.participation, venue, slots,
     ageBracket: d.ageBracket, parentEmail: null, answers, idea: str(d.idea, 0, 1500) ? clean(d.idea) : '',
-    consents: { privacy: true, image: true, newsletter: c.newsletter === true },
+    consents: { privacy: true, streams: true, image: photo, newsletter: c.newsletter === true },
   };
   out.minor = age({ ...d, email });
   if (out.minor) out.parentEmail = d.parentEmail.trim().toLowerCase();
@@ -380,7 +388,8 @@ async function mailSafe(env, id, to, mail) {
 const h = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 function layout(lang, title, parts, env) {
   const fr = lang === 'fr', site = (env.SITE_URL || 'https://s4gs.org').replace(/\/$/, '');
-  const p = parts.filter(Boolean).map((x) => '<p style="margin:0 0 14px">' + x + '</p>').join('');
+  // Une partie qui commence par « <div » est un bloc déjà mis en forme (kit page de dons), le reste devient un paragraphe
+  const p = parts.filter(Boolean).map((x) => (x.startsWith('<div') ? x : '<p style="margin:0 0 14px">' + x + '</p>')).join('');
   return `<div style="font:15px/1.55 Arial,sans-serif;color:#1B1038;max-width:600px;margin:auto"><h1 style="font-size:20px;color:#5C2D91">${h(title)}</h1>${p}` +
     `<p style="margin:24px 0 0;color:#555">${fr ? 'L’équipe S4Gs' : 'The S4Gs team'} | <a href="mailto:${h(env.MAIL_REPLY_TO || env.MAIL_FROM)}">${h(env.MAIL_REPLY_TO || env.MAIL_FROM)}</a> | <a href="${site}/${lang}/">s4gs.org</a></p>` +
     `<p style="font-size:12px;color:#777">Streamers 4 Good Squads ASBL, ${fr ? 'association belge' : 'Belgian non-profit'}, BE1036.153.802.</p></div>`;
@@ -400,6 +409,54 @@ function summary(d, lang) {
   const W = { q1: fr ? '16-17 janvier' : 'January 16-17', q2: fr ? '23-24 janvier' : 'January 23-24', either: fr ? 'les deux week-ends possibles' : 'either weekend' };
   return (fr ? 'Jeux : ' : 'Games: ') + d.games.map((g) => G[g]).join(', ') + '<br>' + (fr ? 'Zone : ' : 'Zone: ') + Z[d.zone] + '<br>' + (fr ? 'Qualifications : ' : 'Qualifiers: ') + W[d.weekend] +
     (d.brawlStars && d.brawlStars.mode === 'team' ? '<br>' + (fr ? 'Équipe Brawl Stars : ' : 'Brawl Stars team: ') + h(d.brawlStars.teamName) : '');
+}
+// Kit page de dons de la Mobile Cup (version de l'équipe du 18 déc. 2026), intégré au corps de l'e-mail de confirmation
+// des 18 ans et plus hors Ukraine (Allan, 18 déc. 2026). Le pseudo de l'inscription est déjà mis dans les textes à copier.
+function fundraiserKit(env, d, lang) {
+  const fr = lang === 'fr', site = (env.SITE_URL || 'https://s4gs.org').replace(/\/$/, ''), nick = h(d.nickname);
+  const discord = env.DISCORD_URL || 'https://discord.gg/ry5AaASSy4';
+  const P = (x) => '<p style="margin:0 0 10px">' + x + '</p>';
+  const H = (n, x) => '<h3 style="font-size:16px;color:#5C2D91;margin:18px 0 8px"><span style="display:inline-block;min-width:22px;padding:1px 6px;margin-right:8px;background:#5C2D91;color:#fff;text-align:center;border-radius:4px">' + n + '</span>' + x + '</h3>';
+  const COPY = (x) => '<div style="background:#EFE7FC;border-left:4px solid #A47CF5;padding:10px 12px;margin:0 0 10px">' + x + '</div>';
+  const event = FUNDRAISING_URL + (fr ? '?l=fr-FR' : ''), banner = `${site}/img/mobile-cup/banniere-mobile-cup-2027.png`, page = `${site}/${lang}/mobile-cup/`;
+  const T = fr ? {
+    h: 'Kit page de dons : crée ta page en 6 étapes, en 5 minutes environ',
+    intro: 'Créer une page de dons est facultatif : elle permet de recueillir davantage de dons pour les missions humanitaires de S4Gs. Tes proches qui souhaitent nous soutenir peuvent aussi créer leur page avec ce kit, même sans participer au tournoi.',
+    before: 'Avant de commencer', list: ['Il te faut un compte <b>Streamlabs Charity</b> (streamlabscharity.com). Ce n’est pas Streamlabs OBS, le logiciel de diffusion.', 'L’inscription est gratuite, par exemple avec ton compte Twitch, YouTube ou TikTok. Pas besoin d’avoir une chaîne de streaming pour recueillir des dons.', '<b>Connecte-toi d’abord à Streamlabs Charity</b>, avant de cliquer sur Fundraise.', 'Il faut avoir au moins 16 ans. Si tu as moins de 18 ans, il te faut l’autorisation d’un parent ou d’un tuteur légal.', 'Télécharge la bannière de la S4Gs Mobile Cup (1920x1080, sans texte) : ' + link(banner, 'télécharger la bannière') + '.'],
+    s1: 'Ouvre la page de l’événement', t1: 'Ouvre la page de l’événement S4Gs Mobile Cup 2027 sur Streamlabs Charity : ' + link(event, 'S4Gs Mobile Cup 2027') + ', et clique sur <b>Fundraise</b>. Si la plateforme te demande de choisir un événement (« Choose an Event »), sélectionne <b>S4Gs Mobile Cup 2027</b>.', t1b: 'Un formulaire s’ouvre avec 5 onglets : Information, Dates, Goal, Rewards et Summary. C’est normal : il crée ta propre page, rattachée au tournoi.',
+    s2: 'Information', name: 'Campaign Name (nom de la campagne)', nameTxt: `${nick} pour la S4Gs Mobile Cup 2027`, nameHelp: 'Garde <b>exactement le pseudo de ton inscription au tournoi</b> : c’est ainsi que S4Gs relie ta page au classement de la Mobile Cup.',
+    desc: 'Description', descTxt: 'Je participe à la S4Gs Mobile Cup 2027, un tournoi gratuit en ligne de Clash Royale et Brawl Stars, et je recueille des dons pour les enfants qui en ont le plus besoin : les enfants des rues et les jeunes mères isolées et mineures aux Philippines, ainsi que les enfants victimes de violences dans le monde.<br><br>Chaque don augmente ma cagnotte pour les missions humanitaires de S4Gs.<br><br>Merci de me soutenir et de soutenir ces enfants !<br><br>Plus d’informations : s4gs.org/fr/mobile-cup/', img: '<b>Image de bannière</b> : ajoute la bannière de la S4Gs Mobile Cup que tu as téléchargée.',
+    s3: 'Dates', t3: 'Début : aujourd’hui (le jour où tu crées ta page)<br>Fin : 31 janvier 2027',
+    s4: 'Goal (objectif)', t4: 'Choisis un objectif atteignable. Tu pourras l’augmenter plus tard si tu l’atteins vite.',
+    s5: 'Summary (récapitulatif)', t5: 'Vérifie ta page. Ton adresse de dons (<b>Donation URL</b>) est créée automatiquement à partir de ton nom d’utilisateur (par exemple streamlabscharity.com/@tonpseudo/s4gs-mobile-cup-2027), elle t’est donc propre : copie-la, tu en auras besoin à l’étape 6.', t5b: 'Sélectionne ensuite <b>Publish this campaign now</b> et clique sur <b>Create Campaign</b>. Tu pourras modifier ta page à tout moment après sa publication.',
+    s6: 'Partage ta page', t6: 'Envoie ton lien à tes proches et à ta communauté, et publie-le sur Discord et sur tes réseaux. Si tu diffuses tes matchs, ajoute-le dans ton chat et dans la description de ton stream. Message prêt à envoyer, remplace la partie surlignée par ton lien :',
+    msg: 'Je participe à la S4Gs Mobile Cup 2027, un tournoi gratuit de Clash Royale et Brawl Stars. Je joue aussi pour une bonne cause : aider des enfants des rues et de jeunes mères isolées et mineures aux Philippines, ainsi que des enfants victimes de violences dans le monde. Même 2 €, ça compte, et ça augmente ma cagnotte : ', yours: 'ton lien',
+    lost: '<b>Tu as perdu ton lien ?</b> Connecte-toi à Streamlabs Charity et ouvre ton tableau de bord. Ta campagne figure dans la liste des campagnes, avec la mention « Part of S4Gs Mobile Cup 2027 » : clique sur son nom pour ouvrir ta page et copier le lien.',
+    card: '<b>Facultatif</b> : tu peux adresser une carte de remerciement pour chaque don. Ta carte, avec ton pseudo déjà ajouté : ' + link(page + '#carte=' + encodeURIComponent(d.nickname), 'créer ma carte de remerciement') + '.',
+    help: '<b>Besoin d’aide ?</b> Pose ta question dans le salon <b>#fundraiser-help</b> du Discord S4Gs (' + link(discord, 'rejoindre le Discord') + ') : un membre de l’équipe te répondra.',
+  } : {
+    h: 'Fundraiser kit: create your page in 6 steps, in about 5 minutes',
+    intro: 'Creating a fundraiser page is optional: it lets you raise more donations for S4Gs humanitarian missions. Friends and family who want to support us can also create their own page with this kit, even if they don’t play in the tournament.',
+    before: 'Before you start', list: ['You need a <b>Streamlabs Charity</b> account (streamlabscharity.com). This is not Streamlabs OBS, the streaming software.', 'You can sign up for free, for example with your Twitch, YouTube or TikTok account. You don’t need a streaming channel to fundraise.', '<b>Log in to Streamlabs Charity first</b>, before you click Fundraise.', 'You must be at least 16. If you are under 18, you need permission from a parent or legal guardian.', 'Download the S4Gs Mobile Cup banner (1920x1080, no text): ' + link(banner, 'download the banner') + '.'],
+    s1: 'Open the event page', t1: 'Open the S4Gs Mobile Cup 2027 event page on Streamlabs Charity: ' + link(event, 'S4Gs Mobile Cup 2027') + ', and click <b>Fundraise</b>. If you are asked to choose an event (“Choose an Event”), select <b>S4Gs Mobile Cup 2027</b>.', t1b: 'A form opens with 5 tabs: Information, Dates, Goal, Rewards and Summary. This is normal: it creates your own page, linked to the tournament.',
+    s2: 'Information', name: 'Campaign Name', nameTxt: `${nick} for the S4Gs Mobile Cup 2027`, nameHelp: 'Keep <b>exactly the same nickname as in your tournament registration</b>: this is how S4Gs links your page to the Mobile Cup ranking.',
+    desc: 'Description', descTxt: 'I’m playing in the S4Gs Mobile Cup 2027, a free online Clash Royale and Brawl Stars tournament, and I’m raising money for children who need it most: street children and young single mothers who are minors in the Philippines, and children who are victims of abuse around the world.<br><br>Every donation grows my fundraiser for S4Gs humanitarian missions.<br><br>Thank you for supporting me and these children!<br><br>More info: s4gs.org/en/mobile-cup/', img: '<b>Banner image</b>: upload the S4Gs Mobile Cup banner you downloaded.',
+    s3: 'Dates', t3: 'Start: today (the day you create your page)<br>End: 31 January 2027',
+    s4: 'Goal', t4: 'Choose a goal you can reach. You can raise it later if you hit it early.',
+    s5: 'Summary', t5: 'Check your page. Your <b>Donation URL</b> is created automatically from your username (for example streamlabscharity.com/@yournickname/s4gs-mobile-cup-2027), so it is unique to you: copy it, you will need it in step 6.', t5b: 'Then select <b>Publish this campaign now</b> and click <b>Create Campaign</b>. You can edit your page at any time after publishing.',
+    s6: 'Share your page', t6: 'Send your link to your friends, family and viewers, and post it on Discord and your social media. If you stream your matches, add it to your chat and stream description. Ready-to-send message, replace the highlighted part with your link:',
+    msg: 'I’m playing in the S4Gs Mobile Cup 2027, a free Clash Royale and Brawl Stars tournament. I’m also playing for a good cause: helping street children and young single mothers who are minors in the Philippines, and children who are victims of abuse around the world. Even €2 counts, and it grows my fundraiser: ', yours: 'your link',
+    lost: '<b>Lost your link?</b> Log in to Streamlabs Charity and open your dashboard. Your campaign appears in the list of campaigns, marked “Part of S4Gs Mobile Cup 2027”: click its name to open your page and copy the link.',
+    card: '<b>Optional</b>: you can send a thank-you card for every donation. Your card, with your nickname already added: ' + link(page + '#carte=' + encodeURIComponent(d.nickname), 'create my thank-you card') + '.',
+    help: '<b>Need help?</b> Ask in the <b>#fundraiser-help</b> channel on the S4Gs Discord (' + link(discord, 'join the Discord') + '): someone from the team will answer you.',
+  };
+  return '<div style="border-top:2px solid #5C2D91;margin:22px 0 14px;padding-top:6px">' +
+    '<h2 style="font-size:18px;color:#5C2D91;margin:10px 0">' + T.h + '</h2>' + P(T.intro) +
+    '<div style="background:#E3F6EC;border-left:4px solid #2E7A56;padding:10px 12px;margin:0 0 10px"><b>' + T.before + '</b><ul style="margin:6px 0 0;padding-left:20px">' + T.list.map((x) => '<li style="margin:0 0 4px">' + x + '</li>').join('') + '</ul></div>' +
+    H(1, T.s1) + P(T.t1) + P(T.t1b) +
+    H(2, T.s2) + P('<b>' + T.name + '</b>') + COPY(T.nameTxt) + P(T.nameHelp) + P('<b>' + T.desc + '</b>') + COPY(T.descTxt) + P(T.img) +
+    H(3, T.s3) + P(T.t3) + H(4, T.s4) + P(T.t4) + H(5, T.s5) + P(T.t5) + P(T.t5b) +
+    H(6, T.s6) + P(T.t6) + COPY(T.msg + '<span style="background:#FFF59D">' + T.yours + '</span>') + P(T.lost) + P(T.card) + P(T.help) + '</div>';
 }
 function mailPlayer(env, d, kind) {
   const lang = langOf(d.emailLang), fr = lang === 'fr', site = (env.SITE_URL || 'https://s4gs.org').replace(/\/$/, ''), ev = evName(d.event, lang);
@@ -424,6 +481,9 @@ function mailPlayer(env, d, kind) {
   if (d.minor) parts.push(fr ? 'Tu as moins de 18 ans : nous avons envoyé une demande d’accord à la personne responsable de toi. Sans son accord avant le check-in, tu ne pourras pas participer.' : 'You are under 18: we have sent a consent request to your parent or guardian. Without their consent before check-in, you cannot take part.');
   // Ukraine (décision d'Éric, 3 déc. 2026) : aucune demande de don ni compétition de collecte
   else if (d.country !== 'UA') parts.push(MISSION[lang] + ' ' + (fr ? 'Si tu le souhaites, tu peux soutenir la mission : ' : 'If you wish, you can support the mission: ') + link(`${site}/${lang}/donate/`) + (fr ? '. Un don ne donne aucun avantage dans la compétition.' : '. A donation gives no advantage in the competition.'));
+  if (d.event === MC && !d.minor && d.country !== 'UA') parts.push(fundraiserKit(env, d, lang));
+  // Ligne du dossier RGPD (action 22) en bas de l'e-mail de confirmation
+  parts.push(fr ? 'Tes données sont utilisées uniquement pour organiser l’événement et supprimées 6 mois après. Détail et tes droits : ' + link(`${site}/fr/privacy/`, 's4gs.org/fr/privacy') : 'Your data is only used to organise the event and is deleted 6 months afterwards. Details and your rights: ' + link(`${site}/en/privacy/`, 's4gs.org/en/privacy'));
   if (d.event === MC) parts.push('<small style="color:#777">' + SUPERCELL[lang] + '</small>');
   const what = fr ? 'Inscription' : 'Registration';
   return { subject: fr ? `${what} enregistrée : ${ev}` : `${what} confirmed: ${ev}`, html: layout(lang, ev, parts, env) };
@@ -431,23 +491,42 @@ function mailPlayer(env, d, kind) {
 function mailParent(env, d, token, reminder) {
   const lang = langOf(d.emailLang), fr = lang === 'fr', site = (env.SITE_URL || 'https://s4gs.org').replace(/\/$/, ''), ev = evName(d.event, lang);
   const u = `${site}/${lang}/parents/?t=${encodeURIComponent(token)}` + (d.event === ST ? '&e=streamathon' : '');
-  const what = d.event === MC ? (fr ? 'un tournoi mobile gratuit et en ligne (Clash Royale, Brawl Stars)' : 'a free online mobile tournament (Clash Royale, Brawl Stars)') : (fr ? 'un marathon de stream solidaire du 30 avril au 2 mai 2027' : 'a fundraising stream marathon from 30 April to 2 May 2027');
-  return { subject: (reminder ? (fr ? 'Rappel : ' : 'Reminder: ') : '') + (fr ? `Accord parental demandé : ${ev}` : `Parental consent requested: ${ev}`), html: layout(lang, ev, [
+  // Texte du dossier RGPD (action 22, Killyan, 17 déc. 2026) : données reçues, usage, durée, et accord à l'image séparé
+  // de l'accord à la participation (choisi sur la page de réponse)
+  const nick = h(d.nickname), au = d.event === MC ? (fr ? 'à la' : '') : (fr ? 'au' : ''), A = d.answers || {};
+  const when = d.event === MC ? (fr ? 'du 16 au 31 janvier 2027, en ligne' : '16 to 31 January 2027, online')
+    : (fr ? 'du 30 avril au 2 mai 2027, ' + (d.participation === 'onsite' ? 'sur place' : 'en ligne') : '30 April to 2 May 2027, ' + (d.participation === 'onsite' ? 'on site' : 'online'));
+  const ages = d.ageBracket === '13-15' ? (fr ? '13 et 15' : '13 and 15') : (fr ? '16 et 17' : '16 and 17');
+  const allergy = A.allergy === 'yes' && A.allergyDetails, emergency = !!A.emergencyName;
+  const li = (x) => '<li style="margin:0 0 6px">' + x + '</li>';
+  return { subject: (reminder ? (fr ? 'Rappel : ' : 'Reminder: ') : '') + (fr ? `Votre accord pour l’inscription de ${d.nickname} ${au} ${ev}` : `Your consent for ${d.nickname}’s registration for the ${ev}`), html: layout(lang, ev, [
     fr ? 'Bonjour,' : 'Hello,',
-    fr ? `${h(d.nickname)} demande à participer ${d.event === MC ? 'à la' : 'au'} ${ev}, ${what}, organisé par Streamers 4 Good Squads ASBL, association belge. Votre adresse a été indiquée comme celle d’un parent ou de la personne responsable légale.` : `${h(d.nickname)} has asked to take part in the ${ev}, ${what}, run by Streamers 4 Good Squads ASBL, a Belgian non-profit. Your address was given as that of a parent or legal guardian.`,
-    fr ? 'Pour une personne de 13 à 17 ans, votre accord est nécessaire avant le check-in. Donner ou refuser votre accord : ' : 'For a person aged 13 to 17, your consent is required before check-in. Give or refuse consent: ',
-    link(u, fr ? 'Répondre à la demande' : 'Answer the request'),
-    fr ? 'Vous pourrez retirer votre accord à tout moment : ' + link(u + '&withdraw=1', 'retirer l’accord') + '. Si vous ne connaissez pas cette personne, ignorez cet e-mail : aucune participation n’est validée sans accord.' : 'You can withdraw your consent at any time: ' + link(u + '&withdraw=1', 'withdraw consent') + '. If you do not know this person, ignore this email: no participation is confirmed without consent.',
+    fr ? `${nick} vient de s’inscrire ${au} ${ev} (${when}), ${d.event === MC ? 'organisée' : 'organisé'} par Streamers 4 Good Squads ASBL, association belge, et a indiqué avoir entre ${ages} ans. Comme cette personne a moins de 18 ans, sa participation n’est validée qu’avec l’accord d’un parent ou d’un responsable légal, avant le check-in.`
+      : `${nick} has just registered for the ${ev} (${when}), run by Streamers 4 Good Squads ASBL, a Belgian non-profit, and stated they are aged between ${ages}. As they are under 18, their participation is only confirmed with the consent of a parent or legal guardian, before check-in.`,
+    (fr ? '<b>Ce que nous avons reçu</b> : pseudo, adresse e-mail, pays, langue, tranche d’âge et informations de participation' : '<b>What we received</b>: username, email address, country, language, age range and participation details') +
+      (allergy ? (fr ? ' ; allergies ou régime alimentaire' : '; allergies or diet') : '') + (emergency ? (fr ? ' ; contact d’urgence' : '; emergency contact') : '') + '.',
+    (fr ? `<b>Ce que nous en faisons</b> : organiser l’événement et contacter ${nick} à ce sujet. Seule l’équipe de S4Gs y a accès. Les données ne sont jamais vendues et sont supprimées 6 mois après l’événement` : `<b>What we do with it</b>: organise the event and contact ${nick} about it. Only the S4Gs team can access it. This data is never sold and is deleted 6 months after the event`) +
+      (allergy ? (fr ? ', les allergies 30 jours après' : ', allergies 30 days after') : '') + '.',
+    (fr ? '<b>Votre réponse</b>, sur cette page : ' : '<b>Your answer</b>, on this page: ') + link(u, fr ? 'Répondre à la demande' : 'Answer the request') +
+      '<ul style="margin:8px 0 0;padding-left:20px">' + (fr ? li(`<b>J’accepte la participation, avec diffusion de son image</b> : ${nick} pourra apparaître dans nos lives, rediffusions et publications.`) + li('<b>J’accepte la participation, sans diffusion de son image</b> : l’équipe veillera à ne pas le ou la filmer.') + li('<b>Je refuse</b> : l’inscription et les données sont supprimées.')
+        : li(`<b>I agree to their participation, including use of their image</b>: ${nick} may appear in our live streams, replays and posts.`) + li('<b>I agree to their participation, without use of their image</b>: our team will make sure not to film them.') + li('<b>I do not agree</b>: the registration and data are deleted.')) + '</ul>',
+    fr ? `Vous pouvez retirer votre accord à tout moment avec ce lien : ${link(u + '&withdraw=1', 'retirer l’accord')}. L’inscription et les données de ${nick} seront alors supprimées. Si vous ne connaissez pas cette inscription, il suffit d’ignorer cet e-mail : sans accord, elle n’est pas validée et sera supprimée.`
+      : `You can withdraw your consent at any time with this link: ${link(u + '&withdraw=1', 'withdraw consent')}. ${nick}’s registration and data will then be deleted. If you do not recognise this registration, simply ignore this email: without consent, it is not confirmed and will be deleted.`,
+    fr ? `Pour en savoir plus : ${link(`${site}/fr/privacy/`, 's4gs.org/fr/privacy')}. Pour toute question, écrivez à ${link('mailto:contact@s4gs.org', 'contact@s4gs.org')} ; notre référente protection des données, Sandrine, vous répondra.`
+      : `More information: ${link(`${site}/en/privacy/`, 's4gs.org/en/privacy')}. For any question, write to ${link('mailto:contact@s4gs.org', 'contact@s4gs.org')}; our data protection contact, Sandrine, will reply.`,
+    // Lien de don envoyé au parent (jamais à la personne mineure), sauf résidence en Ukraine (décision d'Éric, 3 déc. 2026)
     d.country === 'UA' ? '' : MISSION[lang] + ' ' + (fr ? 'Soutenir la mission (facultatif, sans aucun avantage dans la compétition) : ' : 'Support the mission (optional, no advantage in the competition): ') + link(`${site}/${lang}/donate/`),
     d.event === MC ? '<small style="color:#777">' + SUPERCELL[lang] + '</small>' : '',
   ], env) };
 }
-function mailParentConfirm(env, d) {
+function mailParentConfirm(env, d, image) {
   const lang = langOf(d.emailLang), fr = lang === 'fr', ev = evName(d.event, lang);
   return { subject: fr ? `Accord enregistré : ${ev}` : `Consent recorded: ${ev}`, html: layout(lang, ev, [
     fr ? 'Bonjour,' : 'Hello,',
     fr ? `Votre accord pour la participation de ${h(d.nickname)} ${d.event === MC ? 'à la' : 'au'} ${ev} est enregistré. Merci.` : `Your consent for ${h(d.nickname)} to take part in the ${ev} has been recorded. Thank you.`,
-    fr ? 'Vous pouvez le retirer à tout moment depuis le lien reçu dans le premier e-mail, ou en écrivant à l’équipe.' : 'You can withdraw it at any time from the link in the first email, or by writing to the team.',
+    image === false ? (fr ? 'Vous avez choisi la participation sans diffusion de son image : l’équipe veillera à ne pas le ou la filmer.' : 'You chose participation without use of their image: our team will make sure not to film them.')
+      : image === true ? (fr ? 'Vous avez choisi la participation avec diffusion de son image : il ou elle pourra apparaître dans nos lives, rediffusions et publications.' : 'You chose participation including use of their image: they may appear in our live streams, replays and posts.') : '',
+    fr ? 'Vous pouvez retirer votre accord à tout moment depuis le lien reçu dans le premier e-mail, ou en écrivant à l’équipe.' : 'You can withdraw it at any time from the link in the first email, or by writing to the team.',
   ], env) };
 }
 
@@ -510,15 +589,22 @@ async function relay(req, env, url, json) {
     const d = JSON.parse(row.data), t = nowIso();
     if (c.decision === 'accepted') {
       const k = c.consents || {};
-      if (!['participation', 'data', 'image', 'prizes', 'fundraising'].every((x) => k[x] === true) || !str(c.parentName, 2, 100) || !['parent', 'guardian'].includes(c.relation) || !EMAIL.test(c.contactEmail || '')) bad('Accord incomplet');
+      // broadcast : diffusion des matchs ou relais des streams (anciennes pages : image = true) ; image : choix du parent,
+      // avec ou sans diffusion de l'image de l'enfant (dossier RGPD, action 22). prizes : Mobile Cup seulement.
+      const need = d.event === MC ? ['participation', 'data', 'prizes', 'fundraising'] : ['participation', 'data', 'fundraising'];
+      if (!need.every((x) => k[x] === true) || !(k.broadcast === true || (k.broadcast === undefined && k.image === true)) || typeof k.image !== 'boolean'
+        || !str(c.parentName, 2, 100) || !['parent', 'guardian'].includes(c.relation) || !EMAIL.test(c.contactEmail || '')) bad('Accord incomplet');
       if (row.status === 'withdrawn') bad('Inscription retirée');
-      const proof = { decision: 'accepted', parentName: clean(c.parentName), relation: c.relation, contactEmail: c.contactEmail.trim().toLowerCase(), consents: k, pageLang: c.pageLang, submittedAt: c.submittedAt, receivedAt: t };
+      const cs = { participation: true, data: true, broadcast: true, image: k.image, fundraising: true, ...(d.event === MC ? { prizes: true } : {}) };
+      const proof = { decision: 'accepted', parentName: clean(c.parentName), relation: c.relation, contactEmail: c.contactEmail.trim().toLowerCase(), consents: cs, pageLang: c.pageLang, submittedAt: c.submittedAt, receivedAt: t };
       await env.DB.prepare("UPDATE registrations SET status = 'consent-received', consent = ?, updated_at = ? WHERE id = ?").bind(JSON.stringify(proof), t, row.id).run();
-      await mailSafe(env, row.id, proof.contactEmail, mailParentConfirm(env, d));
+      await mailSafe(env, row.id, proof.contactEmail, mailParentConfirm(env, d, cs.image));
       await mailSafe(env, row.id, d.email, mailPlayer(env, d, 'accepted'));
     } else if (c.decision === 'refused') {
-      await env.DB.prepare("UPDATE registrations SET status = 'refused', consent = ?, updated_at = ? WHERE id = ?").bind(JSON.stringify({ decision: 'refused', receivedAt: t }), t, row.id).run();
+      // Refus : la personne est prévenue, puis ses données sont effacées comme pour un retrait (dossier RGPD, action 22)
       await mailSafe(env, row.id, d.email, mailPlayer(env, d, 'refused'));
+      await env.DB.prepare("UPDATE registrations SET status = 'refused', email = id, parent_email = NULL, token = NULL, data = ?, consent = ?, updated_at = ? WHERE id = ?")
+        .bind(JSON.stringify({ event: d.event, refused: true }), JSON.stringify({ decision: 'refused', receivedAt: t }), t, row.id).run();
     } else {
       // Retrait : la personne est retirée et ses données sont effacées (seuls l'identifiant et le statut restent, pour le CRM)
       await env.DB.prepare("UPDATE registrations SET status = 'withdrawn', email = id, parent_email = NULL, token = NULL, data = ?, consent = ?, updated_at = ? WHERE id = ?")

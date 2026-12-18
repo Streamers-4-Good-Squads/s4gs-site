@@ -4,6 +4,7 @@ import { READY_CODES } from '../../../i18n/locales';
 import { thanksPage } from '../../../i18n/pages';
 import { SITE } from '../../../config/site';
 import { extraPage } from '../../../i18n/pages/extra';
+import ThankCard from '../../../components/ThankCard.astro';
 export function getStaticPaths() { return READY_CODES.map((lang) => ({ params: { lang } })); }
 const { lang } = Astro.params as { lang: string };
 const c = thanksPage(lang);
@@ -26,6 +27,8 @@ const nw = { target: '_blank', rel: 'noopener' };
   <!-- 18 ans et plus : la fenêtre de don s'ouvre par-dessus la page, un bouton permet de la rouvrir -->
   <section id="adult-cta" hidden><div class="wrap" style="text-align:center">
     <button class="btn y" type="button" id="reopen">{c.donate.reopen}</button>
+    <!-- Carte de remerciement avec le pseudo de l'inscription (Allan, 18 déc. 2026) : 18 ans et plus, hors Ukraine -->
+    <div style="text-align:left"><ThankCard lang={lang} /></div>
   </div></section>
 
   <dialog class="don" id="don" aria-labelledby="don-h">
