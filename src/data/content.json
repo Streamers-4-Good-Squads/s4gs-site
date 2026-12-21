@@ -49,8 +49,8 @@
         "en": "Registration for the S4Gs Mobile Cup 2027 is open"
       },
       "p": {
-        "fr": "Le tournoi mobile gratuit et en ligne de S4Gs, sur Clash Royale et Brawl Stars, accueille ses premières joueuses et ses premiers joueurs, dès 13 ans, en Europe, dans les Amériques et en Asie-Pacifique. Mini-coupe les 27 et 28 décembre, qualifications en janvier, finales les 30 et 31 janvier 2027. Chaque continent collecte aussi des dons pour les enfants que soutient S4Gs.",
-        "en": "S4Gs’ free online mobile tournament, on Clash Royale and Brawl Stars, welcomes its first players, aged 13 and over, in Europe, the Americas and Asia-Pacific. Mini cup on 27 and 28 December, qualifiers in January, finals on 30 and 31 January 2027. Each continent also raises donations for the children S4Gs supports."
+        "fr": "Le tournoi mobile gratuit et en ligne de S4Gs, sur Clash Royale et Brawl Stars, accueille ses premières joueuses et ses premiers joueurs, dès 13 ans, en Europe, dans les Amériques et en Asie-Pacifique. Mini-coupe les 27 et 28 décembre, qualifications en mars, finales les 20 et 21 mars 2027. Chaque continent collecte aussi des dons pour les enfants que soutient S4Gs.",
+        "en": "S4Gs’ free online mobile tournament, on Clash Royale and Brawl Stars, welcomes its first players, aged 13 and over, in Europe, the Americas and Asia-Pacific. Mini cup on 27 and 28 December, qualifiers in March, finals on 20 and 21 March 2027. Each continent also raises donations for the children S4Gs supports."
       }
     }
   ],
@@ -181,7 +181,7 @@
   "events": [
     {
       "iso": "2026-12-27",
-      "end": "2027-01-31",
+      "end": "2027-03-21",
       "label": {
         "fr": "",
         "en": ""
@@ -195,24 +195,6 @@
         "en": "Free online mobile tournament: Clash Royale and Brawl Stars."
       },
       "link": "mobile-cup",
-      "past": false
-    },
-    {
-      "iso": "",
-      "end": "",
-      "label": {
-        "fr": "Mars 2027",
-        "en": "March 2027"
-      },
-      "t": {
-        "fr": "S4Gs Football Cup 2027",
-        "en": "S4Gs Football Cup 2027"
-      },
-      "p": {
-        "fr": "Tournoi de football mobile gratuit en ligne.",
-        "en": "Free online mobile football tournament."
-      },
-      "link": "",
       "past": false
     },
     {
@@ -231,6 +213,24 @@
         "en": "In Belgium, the Philippines and online. Venues to be confirmed."
       },
       "link": "streamathon",
+      "past": false
+    },
+    {
+      "iso": "",
+      "end": "",
+      "label": {
+        "fr": "Mai 2027",
+        "en": "May 2027"
+      },
+      "t": {
+        "fr": "S4Gs Football Cup 2027",
+        "en": "S4Gs Football Cup 2027"
+      },
+      "p": {
+        "fr": "Tournoi de football mobile gratuit en ligne.",
+        "en": "Free online mobile football tournament."
+      },
+      "link": "",
       "past": false
     },
     {

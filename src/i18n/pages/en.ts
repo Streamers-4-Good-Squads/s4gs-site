@@ -1,7 +1,7 @@
 import type { CupPage, ThanksPage } from './types';
 export const cupEn: CupPage = {
   title: 'S4Gs Mobile Cup 2027: free Clash Royale and Brawl Stars tournament',
-  description: 'A free online tournament for Clash Royale and Brawl Stars, 16 to 31 January 2027, supporting street children and underage young mothers. Register now.',
+  description: 'A free online tournament for Clash Royale and Brawl Stars, 6 to 21 March 2027, supporting street children and underage young mothers. Register now.',
   hero: { kicker: 'Streamers 4 Good Squads presents', h1: 'S4Gs Mobile Cup 2027', lead: 'Clash Royale and Brawl Stars, three time zones, one goal: playing together for children.', free: 'Free to enter', count: { open: 'Registration opens in', q1: 'First qualifiers in', finals: 'Finals in' } },
   dates: { h2: 'Key dates', items: { open: 'Registrations and Discord open', mini: 'Mini cup to practise', q1: 'First qualifier weekend', q2: 'Second qualifier weekend', finals: 'Finals' } },
   games: { h2: 'Two games, one tournament', intro: 'Each game has a single bracket in every zone, with no skill divisions. You can sign up for both.', crText: '1v1 real-time duels: Swiss rounds then a knockout bracket.', bsText: '3v3 matches. Sign up with your trio, or solo: we find you a team on Discord.', mixed: 'All brackets are mixed: open to everyone.' },

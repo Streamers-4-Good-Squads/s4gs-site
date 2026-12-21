@@ -1,0 +1,25 @@
+---
+// « Play for good. Get noticed. » + « Why join us in 2027 » : bloc commun aux pages d'événements.
+import { EVENTS_INTRO } from '../i18n/pages/events-intro';
+import { partner } from '../data/partner-logos';
+const { lang, alt = false } = Astro.props as { lang: string; alt?: boolean };
+const t = lang === 'fr' ? EVENTS_INTRO.fr : EVENTS_INTRO.en;
+const tier = partner('Tier One');
+const hues = ['y', 'b', 'g'];
+const nt = lang === 'fr' ? ' (nouvel onglet)' : ' (new tab)';
+---
+<section class:list={['evi', { alt }]}><div class="wrap">
+  <div class="kick"><span>{t.kick} <a href={tier.url} target="_blank" rel="noopener" aria-label={'Tier One' + nt}>Tier One</a></span></div>
+  <h2 class="evi-t">{t.h2}</h2>
+  <p class="small evi-w">{t.where}</p>
+  <h3 class="evi-h">{t.h3}</h3>
+  <p class="lead">{t.lead}</p>
+  <div class="grid3">{t.points.map((p, i) => <article class="card"><div class="ic" style={`background:var(--${hues[i]})`}>{i + 1}</div><h3>{p.h}</h3><p>{p.t}</p></article>)}</div>
+</div></section>
+<style>
+  .evi-t{font-size:clamp(28px,5cqi,52px);line-height:1.05;margin:.2em 0 .25em}
+  .evi-w{opacity:.75;margin:0 0 28px}
+  .evi-h{margin:0 0 6px}
+  .evi .lead{margin:0 0 22px;max-width:62ch}
+  .evi .kick a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+</style>

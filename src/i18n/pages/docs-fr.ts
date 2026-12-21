@@ -54,17 +54,17 @@ cookies: {
     { h2: 'Si cela change', paras: ['Si nous ajoutons un jour une mesure d’audience, elle ne fonctionnera qu’avec votre accord, demandé par un bandeau, et cette page sera mise à jour.'] },
   ] },
 'football-cup': {
-  title: 'Mobile Football Cup 2027 | S4Gs', description: 'Le tournoi de football mobile de S4Gs, en mars 2027.', noindex: true,
-  h1: 'Mobile Football Cup 2027', lead: 'Version de travail : cette page sera publiée après la clôture du tournoi de janvier.',
+  title: 'Mobile Football Cup 2027 | S4Gs', description: 'Le tournoi de football mobile de S4Gs, en mai 2027.', noindex: true,
+  h1: 'Mobile Football Cup 2027', lead: 'Version de travail : cette page sera publiée après la clôture de la S4Gs Mobile Cup, fin mars 2027.',
   blocks: [
-    { h2: 'Les dates', table: { head: ['Étape', 'Dates'], rows: [['Qualifications, premier week-end', '6 et 7 mars 2027'], ['Qualifications, second week-end', '13 et 14 mars 2027'], ['Finales', '20 et 21 mars 2027']] } },
-    { h2: 'Le jeu', paras: ['EA SPORTS FC Mobile ou eFootball : le jeu retenu sera celui qui permet d’organiser des matchs privés entre deux personnes désignées et dont l’éditeur autorise les tournois communautaires. Inscriptions à partir du 15 février 2027.'] },
+    { h2: 'Les dates', table: { head: ['Étape', 'Dates'], rows: [['Qualifications et finales', 'Mai 2027, dates exactes à confirmer']] } },
+    { h2: 'Le jeu', paras: ['EA SPORTS FC Mobile ou eFootball : le jeu retenu sera celui qui permet d’organiser des matchs privés entre deux personnes désignées et dont l’éditeur autorise les tournois communautaires. Date d’ouverture des inscriptions à venir.'] },
     { h2: 'Comment on joue', paras: ['Match amical en 1 contre 1 entre deux personnes désignées, en divisions Open et Découverte, avec des réglages fixes (durée, difficulté, équipes autorisées). Ils seront publiés dans le règlement après le test du jeu retenu.'] },
-    { h2: 'Trois zones, comme en janvier', paras: ['Mêmes créneaux qu’en janvier, à l’heure de Bruxelles : Europe de 15 h à 18 h, Amériques de 18 h à 21 h, Asie-Pacifique de 9 h à 12 h. Ils seront confirmés avec le règlement. Inscription gratuite, dons facultatifs au profit de la mission de S4Gs.'] },
+    { h2: 'Trois zones, comme pour la Mobile Cup', paras: ['Mêmes créneaux que pour la S4Gs Mobile Cup, à l’heure de Bruxelles : Europe de 15 h à 18 h, Amériques de 18 h à 21 h, Asie-Pacifique de 9 h à 12 h. Ils seront confirmés avec le règlement. Inscription gratuite, dons facultatifs au profit de la mission de S4Gs.'] },
   ] },
 rules: {
   title: 'Règlement | S4Gs Mobile Cup 2027', description: 'Règlement de la S4Gs Mobile Cup 2027 : inscription, déroulé des matchs, scores, déconnexions, litiges et sanctions.',
-  h1: 'Règlement', lead: 'Version de travail, à valider avant l’ouverture des inscriptions. Elle s’applique aux tournois Clash Royale et Brawl Stars de janvier 2027.', cta: 'register',
+  h1: 'Règlement', lead: 'Version de travail, à valider avant l’ouverture des inscriptions. Elle s’applique aux tournois Clash Royale et Brawl Stars de mars 2027.', cta: 'register',
   blocks: [
     { h2: 'Participer', items: ['La participation est gratuite, sans achat. Un don est proposé mais ne donne aucun avantage dans la compétition.', 'Âge minimum : 13 ans. De 13 à 17 ans, l’accord d’un parent ou tuteur légal est obligatoire avant le check-in.', 'Il faut résider dans un pays de l’une des trois zones (Europe, Amériques, Asie-Pacifique) où le jeu est officiellement disponible. La Russie et la Biélorussie sont exclues.', 'La zone est déterminée par le pays de résidence. Il n’y a jamais de match entre deux zones.', 'Un compte de jeu par personne : le prêt de compte est interdit.', 'Matchs sur téléphone ou tablette uniquement : émulateurs et logiciels tiers interdits.', 'Les matchs peuvent être diffusés : l’inscription vaut accord sur le droit à l’image pour ces diffusions.'] },
     { h2: 'Tableaux', items: ['Un seul tableau par jeu et par zone, ouvert à toutes et à tous, sans division de niveau.', 'Tous les tableaux sont mixtes, sans tableau séparé par genre.', 'Deux week-ends de qualifications par jeu : chaque personne choisit le sien ou joue les deux, les meilleurs résultats forment le top 16.'] },
@@ -85,7 +85,7 @@ faq: {
     { q: 'Est-ce vraiment gratuit ?', a: 'Oui, l’inscription est gratuite. Un don de 5 € est simplement suggéré, jamais obligatoire.' },
     { q: 'Quel âge faut-il avoir ?', a: 'Au moins 13 ans. Entre 13 et 17 ans, l’accord d’un parent ou tuteur légal est demandé par e-mail.' },
     { q: 'Comment se déroule un match ?', a: 'Tu fais ton check-in, tu retrouves ton adversaire sur Discord, vous jouez, puis vous déclarez le score avec une capture d’écran. Le détail est dans le règlement.' },
-    { q: 'À quelle heure jouer ?', a: 'Les matchs sont regroupés par zone : Europe de 15 h à 18 h, Amériques de 18 h à 21 h, Asie-Pacifique de 9 h à 12 h, heure de Bruxelles. Les finales du 30 et 31 janvier se jouent de 14 h à 19 h pour l’Europe.' },
+    { q: 'À quelle heure jouer ?', a: 'Les matchs sont regroupés par zone : Europe de 15 h à 18 h, Amériques de 18 h à 21 h, Asie-Pacifique de 9 h à 12 h, heure de Bruxelles. Les finales des 20 et 21 mars se jouent de 14 h à 19 h pour l’Europe.' },
     { q: 'Dans quelle zone vais-je jouer ?', a: 'Celle de ton pays de résidence. Il n’y a jamais de match entre deux zones, donc la latence ne peut pas être invoquée pour contester une partie jouée dans ta zone.' },
     { q: 'Je n’ai pas d’équipe pour Brawl Stars, je peux jouer ?', a: 'Oui. Inscris-toi en solo : les personnes seules sont regroupées en trios sur Discord.' },
     { q: 'Dois-je jouer les deux week-ends de qualifications ?', a: 'Non. Choisis le week-end qui te convient, ou joue les deux : tes meilleurs résultats comptent pour le top 16.' },

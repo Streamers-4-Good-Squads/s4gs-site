@@ -26,7 +26,7 @@ Document destiné à l'équipe qui développe le CRM de S4GS. Le site (statique,
 | divisions | objet | { "clash-royale": open ou null, "brawl-stars": open ou null }. Depuis le 16 déc. 2026, un seul tableau par jeu : toujours « open » pour un jeu choisi, null sinon (« discovery » reste accepté pour les anciennes inscriptions). |
 | brawlStars | objet ou null | { mode: solo ou team, teamName: texte (3 à 25 caractères) ou null, teammates: liste de 2 identifiants de joueur ou null }. teamName et teammates sont remplis seulement si mode vaut team. null si Brawl Stars n'est pas choisi. |
 | mixedCup | booléen | Toujours `false` depuis le 16 déc. 2026 : tournoi unique et mixte, plus de coupe mixte ou féminine séparée. Champ gardé pour la compatibilité du relais et du CRM. |
-| weekend | texte | q1 (16-17 janvier), q2 (23-24 janvier) ou either. |
+| weekend | texte | q1 (6-7 mars), q2 (13-14 mars ; janvier pour les inscriptions reçues avant le 21 déc. 2026) ou either. |
 | ageBracket | texte | 13-15, 16-17 ou 18+. Les moins de 13 ans ne sont jamais envoyés. |
 | parentEmail | texte ou null | Obligatoire si ageBracket vaut 13-15 ou 16-17, sinon null. |
 | consents | objet | { rules: true, privacy: true, newsletter: vrai ou faux } depuis le 18 déc. 2026 (dossier RGPD, action 22 : une seule case obligatoire, règlement et confidentialité ; la diffusion des matchs relève du règlement). Les inscriptions antérieures ont aussi `image: true`. |
