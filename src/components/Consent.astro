@@ -107,6 +107,8 @@ const cfg = { ga4: A.ga4, ads: A.ads, conv: A.conversions };
       var l = e.target.closest && e.target.closest('a[href]'); if (!l) return;
       var h = l.href, m = /buy\.stripe\.com/.test(h) ? 'card' : /paypal\.com\/donate/.test(h) ? 'paypal' : /streamlabscharity\.com\/streamers-4-good-squads\/?(\?|$)/.test(h) ? 'streamlabs' : '';
       if (m) window.s4gsTrack('donate_click', { method: m, page: location.pathname }, 'donateClick');
+      // Liens marqués data-track (ex. contact partenaire sur /become-partner/) : événement GA4 et conversion data-conv
+      else if (l.dataset.track) window.s4gsTrack(l.dataset.track, { page: location.pathname }, l.dataset.conv);
     });
   </script>
 )}

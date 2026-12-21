@@ -15,6 +15,7 @@ Préparé le 14 décembre 2026 à partir du document d'Éric « Paramétrage des
 | `sign_up` `{event: 'streamathon-2027', venue}` | `/fr/streamathon/merci/`, juste après l'inscription | `streamathon` |
 | `sign_up` `{event: 'volunteer-2027'}` | `/fr/volunteer/`, après l'envoi de la candidature | `volunteer` |
 | `donate_click` `{method: streamlabs, card, paypal}` | tout clic vers un moyen de don, partout sur le site | `donateClick` |
+| `partner_contact` `{page}` | clic sur « écrire » (e-mail) de la page Devenir partenaire (lien `data-track`) | `partnerContact` (libellé à créer, vide = GA4 seul) |
 
 Les conversions d'inscription ne sont comptées qu'après un vrai envoi (marque `s4gs-conv` posée par le formulaire en `sessionStorage`) : ni une visite directe de la page de remerciement ni un rechargement ne comptent. Les dons eux-mêmes se font sur Streamlabs, Stripe et PayPal : seul le clic est mesurable depuis le site.
 

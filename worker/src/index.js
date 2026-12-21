@@ -268,8 +268,8 @@ function checkStreamathon(d) {
   if (!platforms.length) bad('Plateforme manquante');
   if (!/^https:\/\/\S{4,300}$/.test(String(d.channel || '').trim())) bad('Lien de chaîne invalide');
   if (!['onsite', 'online'].includes(d.participation)) bad('Participation invalide');
-  // Événement sur place choisi (Allan, 11 déc. 2026) : Belgique ou Philippines
-  const VENUES = { BE: 1, PH: 1 };
+  // Événement sur place choisi (Allan, 11 déc. 2026) : Belgique, France (21 déc.) ou Philippines
+  const VENUES = { BE: 1, FR: 1, PH: 1 };
   if (d.participation === 'onsite' && !VENUES[d.venue]) bad('Événement invalide');
   const venue = d.participation === 'onsite' ? d.venue : null;
   const slots = Array.isArray(d.slots) ? d.slots.filter((s) => str(s, 1, 60)).map(clean).slice(0, 12) : [];
@@ -403,7 +403,7 @@ const SUPERCELL = { fr: 'La S4Gs Mobile Cup n’est ni organisée, ni soutenue, 
 function evName(ev, lang) { return ev === MC ? 'S4Gs Mobile Cup 2027' : (lang === 'fr' ? 'Streamathon 2027' : 'Streamathon 2027'); }
 function summary(d, lang) {
   const fr = lang === 'fr';
-  if (d.event === ST) return (fr ? 'Participation : ' : 'Participation: ') + (d.participation === 'onsite' ? (fr ? 'sur place' : 'on site') + (d.venue === 'BE' ? (fr ? ', Belgique' : ', Belgium') : d.venue === 'PH' ? ', Philippines' : '') : (fr ? 'en ligne' : 'online')) + '<br>' + (fr ? 'Chaîne : ' : 'Channel: ') + h(d.channel);
+  if (d.event === ST) return (fr ? 'Participation : ' : 'Participation: ') + (d.participation === 'onsite' ? (fr ? 'sur place' : 'on site') + (d.venue === 'BE' ? (fr ? ', Belgique' : ', Belgium') : d.venue === 'FR' ? ', France' : d.venue === 'PH' ? ', Philippines' : '') : (fr ? 'en ligne' : 'online')) + '<br>' + (fr ? 'Chaîne : ' : 'Channel: ') + h(d.channel);
   const G = { 'clash-royale': 'Clash Royale', 'brawl-stars': 'Brawl Stars' };
   const Z = { europe: fr ? 'Europe (15 h-18 h, heure de Bruxelles)' : 'Europe (3-6 pm Brussels time)', americas: fr ? 'Amériques (18 h-21 h, heure de Bruxelles)' : 'Americas (6-9 pm Brussels time)', oceania: fr ? 'Asie-Pacifique (9 h-12 h, heure de Bruxelles)' : 'Asia-Pacific (9 am-12 pm Brussels time)' };
   const W = { q1: fr ? '6-7 mars' : 'March 6-7', q2: fr ? '13-14 mars' : 'March 13-14', either: fr ? 'les deux week-ends possibles' : 'either weekend' };

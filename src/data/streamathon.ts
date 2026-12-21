@@ -35,8 +35,10 @@ export const STREAMATHON = {
   id: 'streamathon-2027',
 
   // Événements sur place de l'édition 2027 (Allan, 11 déc. 2026) : Belgique et Philippines, lieux à confirmer.
+  // France ajoutée le 21 déc. 2026 (Allan, lisez-moi Google Ads v2) : mêmes questions que la Belgique.
   onSite: {
     BE: { fr: 'Belgique, lieu à confirmer', en: 'Belgium, venue to be confirmed' },
+    FR: { fr: 'France, lieu à confirmer', en: 'France, venue to be confirmed' },
     PH: { fr: 'Philippines, lieu à confirmer', en: 'Philippines, venue to be confirmed' },
   } as Record<string, L>,
 
@@ -47,7 +49,7 @@ export const STREAMATHON = {
       id: 'days',
       type: 'checkbox',
       required: true,
-      venues: ['BE'],
+      venues: ['BE', 'FR'],
       mode: 'onsite',
       label: { fr: 'Quels jours seras-tu présente ou présent ?', en: 'Which days will you be there?' },
       options: [
@@ -60,7 +62,7 @@ export const STREAMATHON = {
       id: 'arrival',
       type: 'text',
       required: true,
-      venues: ['BE'],
+      venues: ['BE', 'FR'],
       mode: 'onsite',
       label: { fr: 'Heures d’arrivée et de départ prévues', en: 'Planned arrival and departure times' },
       help: { fr: 'Même approximatives, par exemple « samedi 10 h - dimanche 18 h ». Tu pourras les préciser plus tard.', en: 'Even rough ones, for example “Saturday 10 am - Sunday 6 pm”. You can update them later.' },
@@ -69,7 +71,7 @@ export const STREAMATHON = {
       id: 'transport',
       type: 'radio',
       required: true,
-      venues: ['BE'],
+      venues: ['BE', 'FR'],
       mode: 'onsite',
       label: { fr: 'Comment viendras-tu ?', en: 'How will you get there?' },
       options: [
@@ -83,7 +85,7 @@ export const STREAMATHON = {
       id: 'room',
       type: 'radio',
       required: true,
-      venues: ['BE'],
+      venues: ['BE', 'FR'],
       mode: 'onsite',
       label: { fr: 'Dans quelle salle préfères-tu streamer ?', en: 'Which room would you rather stream in?' },
       help: { fr: 'Les deux salles fonctionnent en parallèle pendant tout le week-end.', en: 'Both rooms run side by side all weekend.' },
@@ -111,7 +113,7 @@ export const STREAMATHON = {
       // Belgique : prêt d'une tour de PC et d'un écran au maximum, rien d'autre (Allan, 14 déc. 2026)
       id: 'loan',
       type: 'checkbox',
-      venues: ['BE'],
+      venues: ['BE', 'FR'],
       mode: 'onsite',
       label: { fr: 'Matériel à emprunter sur place (facultatif)', en: 'Gear to borrow on site (optional)' },
       help: {
@@ -128,7 +130,7 @@ export const STREAMATHON = {
       id: 'diet',
       type: 'radio',
       required: true,
-      venues: ['BE'],
+      venues: ['BE', 'FR'],
       mode: 'onsite',
       label: { fr: 'Repas : quel est ton régime alimentaire ?', en: 'Meals: what is your diet?' },
       help: { fr: 'Les repas sont offerts aux streamers pendant l’événement. Nous ne pouvons pas proposer de repas vegan.', en: 'Meals are provided to streamers during the event. We cannot offer vegan meals.' },
@@ -143,7 +145,7 @@ export const STREAMATHON = {
       // dossier RGPD de Killyan, 16 déc. 2026). Données effacées 30 jours après l'événement.
       id: 'allergy',
       type: 'radio',
-      venues: ['BE'],
+      venues: ['BE', 'FR'],
       mode: 'onsite',
       label: { fr: 'As-tu des allergies ou intolérances alimentaires ? (facultatif)', en: 'Do you have any food allergies or intolerances? (optional)' },
       options: [
@@ -155,7 +157,7 @@ export const STREAMATHON = {
       id: 'allergyDetails',
       type: 'text',
       required: true,
-      venues: ['BE'],
+      venues: ['BE', 'FR'],
       mode: 'onsite',
       showIf: { id: 'allergy', value: 'yes' },
       label: { fr: 'Lesquelles ?', en: 'Which ones?' },
@@ -165,7 +167,7 @@ export const STREAMATHON = {
       id: 'allergyConsent',
       type: 'checkbox',
       required: true,
-      venues: ['BE'],
+      venues: ['BE', 'FR'],
       mode: 'onsite',
       showIf: { id: 'allergy', value: 'yes' },
       label: { fr: 'Ton accord pour tes allergies', en: 'Your consent for your allergies' },
@@ -176,7 +178,7 @@ export const STREAMATHON = {
       id: 'tshirt',
       type: 'radio',
       required: true,
-      venues: ['BE'],
+      venues: ['BE', 'FR'],
       mode: 'onsite',
       label: { fr: 'Taille de t-shirt', en: 'T-shirt size' },
       options: ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'].map((t) => ({ value: t.toLowerCase(), label: { fr: t, en: t } })),
@@ -186,7 +188,7 @@ export const STREAMATHON = {
       id: 'emergencyName',
       type: 'text',
       required: true,
-      venues: ['BE'],
+      venues: ['BE', 'FR'],
       mode: 'onsite',
       label: { fr: 'Contact d’urgence : nom et lien avec toi', en: 'Emergency contact: name and relationship' },
       help: { fr: 'Une personne que l’équipe peut joindre pendant l’événement, par exemple « Marie Dupont, mère ». Préviens-la : nous n’utiliserons son numéro qu’en cas d’urgence pendant l’événement, puis il sera supprimé avec ton inscription.', en: 'Someone the team can reach during the event, for example “Mary Smith, mother”. Please let this person know you are listing them: we will only use their number in an emergency during the event, and it will be deleted along with your registration.' },
@@ -196,7 +198,7 @@ export const STREAMATHON = {
       type: 'text',
       tel: true,
       required: true,
-      venues: ['BE'],
+      venues: ['BE', 'FR'],
       mode: 'onsite',
       label: { fr: 'Contact d’urgence : téléphone', en: 'Emergency contact: phone' },
     },
@@ -204,7 +206,7 @@ export const STREAMATHON = {
       id: 'phone',
       type: 'text',
       tel: true,
-      venues: ['BE'],
+      venues: ['BE', 'FR'],
       mode: 'onsite',
       label: { fr: 'Ton numéro de téléphone (facultatif)', en: 'Your phone number (optional)' },
       help: { fr: 'Pour te joindre le jour même.', en: 'So we can reach you on the day.' },
