@@ -1,6 +1,7 @@
 ---
 import ThankCard from '../../../components/ThankCard.astro';
 import Base from '../../../layouts/Base.astro';
+import EventsIntro from '../../../components/EventsIntro.astro';
 import DonateBlock from '../../../components/DonateBlock.astro';
 import { READY_CODES } from '../../../i18n/locales';
 import { cupPage } from '../../../i18n/pages';
@@ -17,20 +18,21 @@ const zoneLabels = Object.fromEntries(EVENT.zones.map((z) => [z.id, `${c.zones.n
 // Une couleur par type d'étape : ouverture (jaune), entraînement (bleu), qualifications (vert, les deux week-ends), finales (violet)
 const DATE_HUE: Record<string, string> = { open: 'y', mini: 'b', q1: 'g', q2: 'g', finals: 'acc' };
 ---
-<Base lang={lang} slug="mobile-cup" title={c.title} description={c.description} jsonld={[{ '@context': 'https://schema.org', '@type': 'Event', name: 'S4Gs Mobile Cup 2027', description: c.description, startDate: '2027-01-16', endDate: '2027-01-31', eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode', location: { '@type': 'VirtualLocation', url: `${SITE.url}/${lang}/mobile-cup/` }, isAccessibleForFree: true, inLanguage: lang, organizer: { '@type': 'NGO', name: 'Streamers 4 Good Squads ASBL', url: SITE.url }, image: `${SITE.url}/img/og.png` }]}>
+<Base lang={lang} slug="mobile-cup" title={c.title} description={c.description} jsonld={[{ '@context': 'https://schema.org', '@type': 'Event', name: 'S4Gs Mobile Cup 2027', description: c.description, startDate: '2027-03-06', endDate: '2027-03-21', eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode', location: { '@type': 'VirtualLocation', url: `${SITE.url}/${lang}/mobile-cup/` }, isAccessibleForFree: true, inLanguage: lang, organizer: { '@type': 'NGO', name: 'Streamers 4 Good Squads ASBL', url: SITE.url }, image: `${SITE.url}/img/og.png` }]}>
   <section class="hero"><div class="wrap">
     <img class="mascot" src="/img/stream-e.webp" alt="" width="120" height="216" />
     <div class="kick">{c.hero.kicker}</div>
     <h1>{c.hero.h1}</h1><p class="lead">{c.hero.lead}</p>
     <span class="pillb">{c.hero.free}</span>
-    <div><Countdown lang={lang} end="2027-02-01T00:00:00+01:00" steps={[
+    <div><Countdown lang={lang} end="2027-03-22T00:00:00+01:00" steps={[
       { at: '2026-12-11T00:00:00+01:00', label: c.hero.count.open },
-      { at: '2027-01-16T15:00:00+01:00', label: c.hero.count.q1 },
-      { at: '2027-01-30T14:00:00+01:00', label: c.hero.count.finals },
+      { at: '2027-03-06T15:00:00+01:00', label: c.hero.count.q1 },
+      { at: '2027-03-20T14:00:00+01:00', label: c.hero.count.finals },
     ]} /></div>
     <div class="cta"><a class="btn" href="#inscription">{t.register}</a><a class="btn ghost" href={`/${lang}/donate/`}>{t.donate}</a></div>
   </div></section>
 
+  <EventsIntro lang={lang} />
   <section class="alt"><div class="wrap">
     <h2>{c.dates.h2}</h2>
     <ul class="tl">

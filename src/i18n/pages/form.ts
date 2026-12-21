@@ -5,7 +5,7 @@ export const formFr: FormStrings = {
   country: 'Pays', choose: 'Choisir', zone: 'Zone de jeu', zoneHelp: 'Choisie d’après ton pays, modifiable. Horaires en heure de Bruxelles.', language: 'Langue des e-mails',
   games: 'Jeux',
   bsMode: 'Brawl Stars : comment joues-tu ?', solo: 'En solo (une équipe te sera proposée sur Discord)', team: 'En équipe de trois', teamName: 'Nom de l’équipe', teammates: 'Identifiants de joueur de tes deux coéquipières ou coéquipiers', teammatesHelp: 'Chaque membre de l’équipe remplit aussi ce formulaire.',
-  weekend: 'Week-end de qualifications', q1: '16 et 17 janvier', q2: '23 et 24 janvier', either: 'Les deux me conviennent',
+  weekend: 'Week-end de qualifications', q1: '6 et 7 mars', q2: '13 et 14 mars', either: 'Les deux me conviennent',
   age: 'Tranche d’âge', under13: 'Moins de 13 ans', a1315: '13 à 15 ans', a1617: '16 à 17 ans', a18: '18 ans ou plus', parentEmail: 'Adresse e-mail d’un parent ou tuteur légal', parentHelp: 'Nous lui écrirons pour demander son accord. Sans accord avant le check-in, la participation n’est pas possible.',
   rules: 'J’ai lu et j’accepte le règlement de l’événement, code de conduite compris', privacy: 'J’ai pris connaissance de la politique de confidentialité', image: '', newsletter: 'Je souhaite recevoir la newsletter de S4Gs (facultatif). Je peux me désinscrire à tout moment.',
   // Mention sous le formulaire (dossier RGPD, action 22)
@@ -20,7 +20,7 @@ export const formEn: FormStrings = {
   country: 'Country', choose: 'Choose', zone: 'Play zone', zoneHelp: 'Picked from your country, you can change it. Times are Brussels time.', language: 'Email language',
   games: 'Games',
   bsMode: 'Brawl Stars: how do you play?', solo: 'Solo (we will find you a team on Discord)', team: 'With a team of three', teamName: 'Team name', teammates: 'Player tags of your two teammates', teammatesHelp: 'Each team member also fills in this form.',
-  weekend: 'Qualifier weekend', q1: '16 and 17 January', q2: '23 and 24 January', either: 'Both suit me',
+  weekend: 'Qualifier weekend', q1: '6 and 7 March', q2: '13 and 14 March', either: 'Both suit me',
   age: 'Age bracket', under13: 'Under 13', a1315: '13 to 15', a1617: '16 to 17', a18: '18 or older', parentEmail: 'Email of a parent or legal guardian', parentHelp: 'We will write to ask for their consent. Without consent before check-in, taking part is not possible.',
   rules: 'I have read and accept the event rules, including the code of conduct', privacy: 'I have read the privacy policy', image: '', newsletter: 'I would like to receive the S4Gs newsletter (optional). I can unsubscribe at any time.',
   notice: 'Streamers 4 Good Squads ASBL uses this information to manage your registration for the S4Gs Mobile Cup, run the tournament and contact you, including on Discord. It is kept for 6 months after the tournament ends. Between 13 and 17, your registration is only confirmed once a parent agrees.',

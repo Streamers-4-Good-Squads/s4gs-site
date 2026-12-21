@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import EventsIntro from '../../../components/EventsIntro.astro';
 import DonateBlock from '../../../components/DonateBlock.astro';
 import { READY_CODES } from '../../../i18n/locales';
 import { DOC_SLUGS, docPage, cupPage } from '../../../i18n/pages';
@@ -87,6 +88,7 @@ const m = doc === 'mission' ? missions(lang) : null;
       d.addEventListener('click', function (e) { if (e.target === d) close(); });
     });
   </script>}
+  {doc === 'football-cup' && <EventsIntro lang={lang} />}
   {d.cta === 'donate' && <section><div class="wrap"><DonateBlock d={c.donate} /></div></section>}
   {d.cta === 'register' && <section><div class="wrap"><div class="box"><a class="btn" href={path(lang, 'mobile-cup') + '#inscription'}>{t.register}</a></div></div></section>}
 </Base>

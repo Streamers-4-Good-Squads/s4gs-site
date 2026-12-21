@@ -1,7 +1,7 @@
 import type { CupPage, ThanksPage } from './types';
 export const cupFr: CupPage = {
   title: 'S4Gs Mobile Cup 2027 : tournoi Clash Royale et Brawl Stars gratuit',
-  description: 'Un tournoi en ligne gratuit sur Clash Royale et Brawl Stars, du 16 janvier au 31 janvier 2027, pour soutenir les enfants des rues et les jeunes mères mineures. Inscris-toi.',
+  description: 'Un tournoi en ligne gratuit sur Clash Royale et Brawl Stars, du 6 au 21 mars 2027, pour soutenir les enfants des rues et les jeunes mères mineures. Inscris-toi.',
   hero: { kicker: 'Streamers 4 Good Squads présente', h1: 'S4Gs Mobile Cup 2027', lead: 'Clash Royale et Brawl Stars, trois zones horaires, un seul but : jouer ensemble pour les enfants.', free: 'Participation gratuite', count: { open: 'Ouverture des inscriptions dans', q1: 'Premières qualifications dans', finals: 'Finales dans' } },
   dates: { h2: 'Les dates à retenir', items: { open: 'Ouverture des inscriptions et du Discord', mini: 'Mini-coupe pour s’entraîner', q1: 'Premier week-end de qualifications', q2: 'Second week-end de qualifications', finals: 'Finales' } },
   games: { h2: 'Deux jeux, un seul tournoi', intro: 'Chaque jeu a un tableau unique dans chaque zone, sans division de niveau. Tu peux t’inscrire aux deux.', crText: 'Duels en 1 contre 1, en temps réel : rondes suisses puis tableau à élimination directe.', bsText: 'Matchs en 3 contre 3. Inscris-toi avec ton trio, ou en solo : on te trouve une équipe sur Discord.', mixed: 'Tous les tableaux sont mixtes : ouverts à toutes et à tous.' },

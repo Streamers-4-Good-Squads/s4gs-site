@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import EventsIntro from '../../../components/EventsIntro.astro';
 import PageHead from '../../../components/PageHead.astro';
 import Videos from '../../../components/Videos.astro';
 import EventPartners from '../../../components/EventPartners.astro';
@@ -20,6 +21,7 @@ const t = ui(lang); const p = s2026Page(lang);
   </div></section>
   <Videos lang={lang} slug="streamathon-2026" />
   <EventPartners lang={lang} slug="streamathon-2026" />
+  <EventsIntro lang={lang} />
   <section class="alt"><div class="wrap"><div class="box">
     <h2>{p.next.h2}</h2><p>{p.next.text}</p>
     <a class="btn" href={path(lang, 'streamathon')}>{p.next.cta}</a>

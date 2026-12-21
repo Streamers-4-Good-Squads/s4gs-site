@@ -196,7 +196,7 @@ const ALL_COUNTRIES = [].concat(ZONES.europe, ZONES.americas, ZONES.oceania);
 const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,180}\.[a-z]{2,24}$/i;
 const TAG = /^#[0-9A-Z]{3,15}$/;
 const MAX_BODY = 8 * 1024;
-const FIRST_CHECKIN = { [MC]: '2027-01-16', [ST]: '2027-04-01' };
+const FIRST_CHECKIN = { [MC]: '2027-03-06', [ST]: '2027-04-01' };
 const STATUS_CRM = { validated: 'Confirmée', 'pending-consent': 'En attente d’accord parental', 'consent-received': 'Accord parental reçu', refused: 'Non autorisée', withdrawn: 'Annulée' };
 
 const str = (x, min, max) => typeof x === 'string' && x.trim().length >= min && x.trim().length <= max;
@@ -406,7 +406,7 @@ function summary(d, lang) {
   if (d.event === ST) return (fr ? 'Participation : ' : 'Participation: ') + (d.participation === 'onsite' ? (fr ? 'sur place' : 'on site') + (d.venue === 'BE' ? (fr ? ', Belgique' : ', Belgium') : d.venue === 'PH' ? ', Philippines' : '') : (fr ? 'en ligne' : 'online')) + '<br>' + (fr ? 'Chaîne : ' : 'Channel: ') + h(d.channel);
   const G = { 'clash-royale': 'Clash Royale', 'brawl-stars': 'Brawl Stars' };
   const Z = { europe: fr ? 'Europe (15 h-18 h, heure de Bruxelles)' : 'Europe (3-6 pm Brussels time)', americas: fr ? 'Amériques (18 h-21 h, heure de Bruxelles)' : 'Americas (6-9 pm Brussels time)', oceania: fr ? 'Asie-Pacifique (9 h-12 h, heure de Bruxelles)' : 'Asia-Pacific (9 am-12 pm Brussels time)' };
-  const W = { q1: fr ? '16-17 janvier' : 'January 16-17', q2: fr ? '23-24 janvier' : 'January 23-24', either: fr ? 'les deux week-ends possibles' : 'either weekend' };
+  const W = { q1: fr ? '6-7 mars' : 'March 6-7', q2: fr ? '13-14 mars' : 'March 13-14', either: fr ? 'les deux week-ends possibles' : 'either weekend' };
   return (fr ? 'Jeux : ' : 'Games: ') + d.games.map((g) => G[g]).join(', ') + '<br>' + (fr ? 'Zone : ' : 'Zone: ') + Z[d.zone] + '<br>' + (fr ? 'Qualifications : ' : 'Qualifiers: ') + W[d.weekend] +
     (d.brawlStars && d.brawlStars.mode === 'team' ? '<br>' + (fr ? 'Équipe Brawl Stars : ' : 'Brawl Stars team: ') + h(d.brawlStars.teamName) : '');
 }
@@ -426,7 +426,7 @@ function fundraiserKit(env, d, lang) {
     s1: 'Ouvre la page de l’événement', t1: 'Ouvre la page de l’événement S4Gs Mobile Cup 2027 sur Streamlabs Charity : ' + link(event, 'S4Gs Mobile Cup 2027') + ', et clique sur <b>Fundraise</b>. Si la plateforme te demande de choisir un événement (« Choose an Event »), sélectionne <b>S4Gs Mobile Cup 2027</b>.', t1b: 'Un formulaire s’ouvre avec 5 onglets : Information, Dates, Goal, Rewards et Summary. C’est normal : il crée ta propre page, rattachée au tournoi.',
     s2: 'Information', name: 'Campaign Name (nom de la campagne)', nameTxt: `${nick} pour la S4Gs Mobile Cup 2027`, nameHelp: 'Garde <b>exactement le pseudo de ton inscription au tournoi</b> : c’est ainsi que S4Gs relie ta page au classement de la Mobile Cup.',
     desc: 'Description', descTxt: 'Je participe à la S4Gs Mobile Cup 2027, un tournoi gratuit en ligne de Clash Royale et Brawl Stars, et je recueille des dons pour les enfants qui en ont le plus besoin : les enfants des rues et les jeunes mères isolées et mineures aux Philippines, ainsi que les enfants victimes de violences dans le monde.<br><br>Chaque don augmente ma cagnotte pour les missions humanitaires de S4Gs.<br><br>Merci de me soutenir et de soutenir ces enfants !<br><br>Plus d’informations : s4gs.org/fr/mobile-cup/', img: '<b>Image de bannière</b> : ajoute la bannière de la S4Gs Mobile Cup que tu as téléchargée.',
-    s3: 'Dates', t3: 'Début : aujourd’hui (le jour où tu crées ta page)<br>Fin : 31 janvier 2027',
+    s3: 'Dates', t3: 'Début : aujourd’hui (le jour où tu crées ta page)<br>Fin : 21 mars 2027',
     s4: 'Goal (objectif)', t4: 'Choisis un objectif atteignable. Tu pourras l’augmenter plus tard si tu l’atteins vite.',
     s5: 'Summary (récapitulatif)', t5: 'Vérifie ta page. Ton adresse de dons (<b>Donation URL</b>) est créée automatiquement à partir de ton nom d’utilisateur (par exemple streamlabscharity.com/@tonpseudo/s4gs-mobile-cup-2027), elle t’est donc propre : copie-la, tu en auras besoin à l’étape 6.', t5b: 'Sélectionne ensuite <b>Publish this campaign now</b> et clique sur <b>Create Campaign</b>. Tu pourras modifier ta page à tout moment après sa publication.',
     s6: 'Partage ta page', t6: 'Envoie ton lien à tes proches et à ta communauté, et publie-le sur Discord et sur tes réseaux. Si tu diffuses tes matchs, ajoute-le dans ton chat et dans la description de ton stream. Message prêt à envoyer, remplace la partie surlignée par ton lien :',
@@ -441,7 +441,7 @@ function fundraiserKit(env, d, lang) {
     s1: 'Open the event page', t1: 'Open the S4Gs Mobile Cup 2027 event page on Streamlabs Charity: ' + link(event, 'S4Gs Mobile Cup 2027') + ', and click <b>Fundraise</b>. If you are asked to choose an event (“Choose an Event”), select <b>S4Gs Mobile Cup 2027</b>.', t1b: 'A form opens with 5 tabs: Information, Dates, Goal, Rewards and Summary. This is normal: it creates your own page, linked to the tournament.',
     s2: 'Information', name: 'Campaign Name', nameTxt: `${nick} for the S4Gs Mobile Cup 2027`, nameHelp: 'Keep <b>exactly the same nickname as in your tournament registration</b>: this is how S4Gs links your page to the Mobile Cup ranking.',
     desc: 'Description', descTxt: 'I’m playing in the S4Gs Mobile Cup 2027, a free online Clash Royale and Brawl Stars tournament, and I’m raising money for children who need it most: street children and young single mothers who are minors in the Philippines, and children who are victims of abuse around the world.<br><br>Every donation grows my fundraiser for S4Gs humanitarian missions.<br><br>Thank you for supporting me and these children!<br><br>More info: s4gs.org/en/mobile-cup/', img: '<b>Banner image</b>: upload the S4Gs Mobile Cup banner you downloaded.',
-    s3: 'Dates', t3: 'Start: today (the day you create your page)<br>End: 31 January 2027',
+    s3: 'Dates', t3: 'Start: today (the day you create your page)<br>End: 21 March 2027',
     s4: 'Goal', t4: 'Choose a goal you can reach. You can raise it later if you hit it early.',
     s5: 'Summary', t5: 'Check your page. Your <b>Donation URL</b> is created automatically from your username (for example streamlabscharity.com/@yournickname/s4gs-mobile-cup-2027), so it is unique to you: copy it, you will need it in step 6.', t5b: 'Then select <b>Publish this campaign now</b> and click <b>Create Campaign</b>. You can edit your page at any time after publishing.',
     s6: 'Share your page', t6: 'Send your link to your friends, family and viewers, and post it on Discord and your social media. If you stream your matches, add it to your chat and stream description. Ready-to-send message, replace the highlighted part with your link:',
@@ -494,7 +494,7 @@ function mailParent(env, d, token, reminder) {
   // Texte du dossier RGPD (action 22, Killyan, 17 déc. 2026) : données reçues, usage, durée, et accord à l'image séparé
   // de l'accord à la participation (choisi sur la page de réponse)
   const nick = h(d.nickname), au = d.event === MC ? (fr ? 'à la' : '') : (fr ? 'au' : ''), A = d.answers || {};
-  const when = d.event === MC ? (fr ? 'du 16 au 31 janvier 2027, en ligne' : '16 to 31 January 2027, online')
+  const when = d.event === MC ? (fr ? 'du 6 au 21 mars 2027, en ligne' : '6 to 21 March 2027, online')
     : (fr ? 'du 30 avril au 2 mai 2027, ' + (d.participation === 'onsite' ? 'sur place' : 'en ligne') : '30 April to 2 May 2027, ' + (d.participation === 'onsite' ? 'on site' : 'online'));
   const ages = d.ageBracket === '13-15' ? (fr ? '13 et 15' : '13 and 15') : (fr ? '16 et 17' : '16 and 17');
   const allergy = A.allergy === 'yes' && A.allergyDetails, emergency = !!A.emergencyName;
