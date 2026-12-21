@@ -45,6 +45,7 @@ export const SITE = {
       streamathon: 'ifdpCNT1pcwdEIzIjo5E', // « Inscription Streamathon » (principale)
       volunteer: 'vscgCNf1pcwdEIzIjo5E', // « Candidature bénévole » (principale)
       donateClick: 'cDmSCNr1pcwdEIzIjo5E', // « Clic vers un don » (secondaire)
+      partnerContact: '', // « Contact partenaire » (bouton e-mail de /become-partner/) : libellé à créer dans Google Ads
     },
   },
   // Ouverture des inscriptions (heure de Bruxelles)

@@ -16,5 +16,5 @@ const hues = ['y', 'b', 'g'];
     <div class="grid3">{p.packs.map((x, i) => <article class="card"><div class="ic" style={`background:var(--${hues[i]})`}>{i + 1}</div><h3>{x.h3}</h3><p>{x.text}</p></article>)}</div>
     <p class="offer-note">{p.note}</p>
   </div></section>
-  <section><div class="wrap"><div class="box"><h2>{p.more.h2}</h2><p>{p.more.text}</p><a class="btn" href={`mailto:${SITE.contactEmail}?subject=${encodeURIComponent(p.more.subject)}`}>{p.more.cta}</a></div></div></section>
+  <section><div class="wrap"><div class="box"><h2>{p.more.h2}</h2><p>{p.more.text}</p><a class="btn" data-track="partner_contact" data-conv="partnerContact" href={`mailto:${SITE.contactEmail}?subject=${encodeURIComponent(p.more.subject)}`}>{p.more.cta}</a></div></div></section>
 </Base>
