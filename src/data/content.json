@@ -49,8 +49,8 @@
         "en": "Registration for the S4Gs Mobile Cup 2027 is open"
       },
       "p": {
-        "fr": "Le tournoi mobile gratuit et en ligne de S4Gs, sur Clash Royale et Brawl Stars, accueille ses premières joueuses et ses premiers joueurs, dès 13 ans, en Europe, dans les Amériques et en Asie-Pacifique. Mini-coupe les 27 et 28 décembre, qualifications en mars, finales les 20 et 21 mars 2027. Chaque continent collecte aussi des dons pour les enfants que soutient S4Gs.",
-        "en": "S4Gs’ free online mobile tournament, on Clash Royale and Brawl Stars, welcomes its first players, aged 13 and over, in Europe, the Americas and Asia-Pacific. Mini cup on 27 and 28 December, qualifiers in March, finals on 20 and 21 March 2027. Each continent also raises donations for the children S4Gs supports."
+        "fr": "Le tournoi mobile gratuit et en ligne de S4Gs, sur Clash Royale et Brawl Stars, accueille ses premières joueuses et ses premiers joueurs, dès 13 ans, en Europe, dans les Amériques et en Asie-Pacifique. Qualifications les 6-7 et 13-14 mars, finales les 20 et 21 mars 2027. Chaque continent collecte aussi des dons pour les enfants que soutient S4Gs.",
+        "en": "S4Gs’ free online mobile tournament, on Clash Royale and Brawl Stars, welcomes its first players, aged 13 and over, in Europe, the Americas and Asia-Pacific. Qualifiers on 6-7 and 13-14 March, finals on 20 and 21 March 2027. Each continent also raises donations for the children S4Gs supports."
       }
     }
   ],
@@ -180,7 +180,7 @@
   ],
   "events": [
     {
-      "iso": "2026-12-27",
+      "iso": "2027-03-06",
       "end": "2027-03-21",
       "label": {
         "fr": "",
