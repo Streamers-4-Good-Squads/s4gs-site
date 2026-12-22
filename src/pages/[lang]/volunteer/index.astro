@@ -24,7 +24,8 @@ const head = { title: p.title, description: p.description, kick: p.kick, h1: p.h
   </section>
   <section class="alt" id="candidature"><div class="wrap prose">
     <h2>{f.h2}</h2>
-    <p id="bv-soon" hidden={live}>{f.soon} <a href={`mailto:${SITE.contactEmail}?subject=${encodeURIComponent(f.soonSubject)}`}>{SITE.contactEmail}</a>.</p>
+    {/* Message « arrive très bientôt » écrit dans la page seulement sans relais (sinon lu par Google et les outils d'audit, 22 déc. 2026) */}
+    {!live && <p id="bv-soon">{f.soon} <a href={`mailto:${SITE.contactEmail}?subject=${encodeURIComponent(f.soonSubject)}`}>{SITE.contactEmail}</a>.</p>}
     <form id="bv" class="form" novalidate hidden={!live} data-endpoint={SITE.volunteerEndpoint} data-lang={lang} data-sending={f.sending} data-err={JSON.stringify(f.err)}>
       {!live && <p class="banner">{f.testBanner}</p>}
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -70,7 +71,7 @@ const head = { title: p.title, description: p.description, kick: p.kick, h1: p.h
   (function () {
     var form = document.getElementById('bv'); if (!form) return;
     // Équipe : ?test=1 affiche le formulaire avant le branchement du relais (mode test, rien n'est envoyé)
-    if (form.hidden && /[?&]test=1\b/.test(location.search)) { form.hidden = false; document.getElementById('bv-soon').hidden = true; }
+    if (form.hidden && /[?&]test=1\b/.test(location.search)) { form.hidden = false; var so = document.getElementById('bv-soon'); if (so) so.hidden = true; }
     var L = form.dataset.lang, E = JSON.parse(form.dataset.err), started = Date.now();
     var $ = function (n) { return form.elements[n]; };
     var codes = 'AD AE AL AM AR AT AU AZ BA BE BG BO BR CA CH CL CO CR CY CZ DE DK DO DZ EC EE EG ES FI FJ FR GB GE GR GT HN HR HU ID IE IL IN IS IT JP KR KZ LI LT LU LV MA MD ME MK MT MX MY NC NI NL NO NZ PA PE PF PG PH PL PR PT PY RO RS SE SG SI SK SV TH TN TR UA US UY VE VN ZA'.split(' ');
