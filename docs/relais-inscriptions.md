@@ -70,6 +70,12 @@ Valeurs en place : application `S4Gs relais e-mails`, ID d'application `375915b0
 - E-mails : confirmation à la personne, copie à l'équipe sur `MAIL_REPLY_TO` (contact@s4gs.org). Les candidatures apparaissent dans l'onglet « Inscriptions » de l'espace équipe ; l'import du CRM les ignore (événement inconnu du CRM).
 - **Branché le 14 déc. 2026** (Worker redéployé par Allan, candidature de test `test@example.com` acceptée). Procédure d'origine : recopier `worker/src/index.js` dans Cloudflare (Edit code, Deploy), faire un envoi de test depuis `/fr/volunteer/?test=1` après avoir renseigné l'adresse, puis renseigner `volunteerEndpoint` (`https://s4gs-admin.s4gsquads.workers.dev/volunteer`) dans `src/config/site.ts`. Avant cela, la page invite à écrire à contact@s4gs.org et n'est pas indexée.
 
+## Demandes de partenariat (route `/partner`, 23 déc. 2026)
+- Page `/fr/become-partner/` et `/en/become-partner/` (recommandation d'Éric : compter des demandes réellement envoyées). Contrôles : nom, organisation, e-mail, pays, au moins une formule (`supporter`, `matching`, `prizes`, `custom`, `unsure`), message, consentement de confidentialité ; facultatifs : fonction, téléphone, événements (`mobile-cup`, `streamathon`, `season`).
+- Même table D1 (`event = 'partner-2027'`, numéro `PA27-…`, statut `validated`), même limite de débit. Aucun changement de schéma. Conservation proposée : trois ans après le dernier échange (à valider).
+- E-mails : confirmation à la personne (vouvoiement), copie à l'équipe sur `MAIL_REPLY_TO` (contact@s4gs.org) avec le message complet. Onglet « Inscriptions » de l'espace équipe ; l'import du CRM les ignore.
+- **Mise en route** : recopier `worker/src/index.js` dans Cloudflare (Edit code, Deploy), test réel (envoi refusé volontairement, puis une vraie demande de test), puis renseigner `partnerEndpoint` (`https://s4gs-admin.s4gsquads.workers.dev/partner`) dans `src/config/site.ts`. Avant cela, seul le bouton e-mail est affiché (formulaire visible avec `?test=1`, rien n'est envoyé).
+
 ## 6. Pas encore fait
 - Rappels aux joueuses et joueurs avant chaque week-end (J-7, J-1, H-1) : à ajouter quand la plateforme de tournoi et les horaires de check-in seront connus.
 - Rapprochement automatique des équipes Brawl Stars (trois inscriptions qui se citent) : visible pour l'instant dans le CRM via le nom d'équipe.

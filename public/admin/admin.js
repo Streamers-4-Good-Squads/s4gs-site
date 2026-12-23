@@ -113,7 +113,7 @@
     api('/registrations').then(function (j) {
       regs = j; var by = {};
       j.items.forEach(function (x) { var k = x.event + '|' + x.status; by[k] = (by[k] || 0) + 1; });
-      var ev = { 'mobile-cup-2027': 'Mobile Cup 2027', 'streamathon-2027': 'Streamathon 2027', 'volunteer-2027': 'Bénévoles' };
+      var ev = { 'mobile-cup-2027': 'Mobile Cup 2027', 'streamathon-2027': 'Streamathon 2027', 'volunteer-2027': 'Bénévoles', 'partner-2027': 'Partenaires' };
       var counts = Object.keys(by).sort().map(function (k) { var p = k.split('|'); return '<li>' + esc(ev[p[0]] || p[0]) + ' : ' + esc(ST_FR[p[1]] || p[1]) + ' <strong>' + by[k] + '</strong></li>'; }).join('');
       var errs = j.items.filter(function (x) { return x.mailError; }).length;
       var rows = j.items.slice().reverse().slice(0, 200).map(function (x) {
