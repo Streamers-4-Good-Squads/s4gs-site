@@ -100,18 +100,18 @@ faq: {
 },
 'cookies-tracking': {
   title: 'Cookies | Streamers 4 Good Squads', description: 'Cookies on the Streamers 4 Good Squads website: audience and ad measurement, only with your consent.', noindex: true,
-  h1: 'Cookies', lead: 'Last updated: 14 December 2026. The website only sets measurement cookies with your consent, asked through a banner on your first visit.',
+  h1: 'Cookies', lead: 'Last updated: 23 December 2026. The website only sets measurement cookies with your consent, asked through a banner on your first visit.',
   blocks: [
     { h2: 'What the website keeps in your browser', items: ['Your light or dark theme choice.', 'The last language chosen, to bring you back to it on your next visit.', 'Your cookie choice, for six months: you are then asked again.', 'These settings stay on your device (browser local storage): they are never sent to us.'] },
     { h2: 'Audience and ad measurement, with your consent', paras: ['We run Google ads to make our events known. To know whether they are useful, with your consent we measure:'], items: ['Google Analytics 4 (audience measurement): page views and journeys on the website, as overall figures. Cookies _ga and _ga_…, kept for 13 months at most.', 'Google Ads (ad measurement): whether a registration, an application or a click towards a way to donate follows one of our ads. Cookie _gcl_au, kept for 90 days.', 'No personalised advertising is enabled and no data is sold. Google Ireland Limited and Google LLC process this data, partly in the United States, under the EU-US Data Privacy Framework.'] },
-    { h2: 'Your choice', items: ['The banner offers "Accept", "Refuse" and "Settings" (one choice per tool). Refusing has no effect on how you can use the website.', 'Without your consent, nothing is loaded from Google.', 'You can change your mind at any time with the "Cookies" link at the bottom of every page.'] },
+    { h2: 'Your choice', items: ['The banner offers "Accept", "Refuse" and "Settings" (one choice per tool). Refusing has no effect on how you can use the website.', 'Without your consent, the Google tag loads in restricted mode (advanced consent mode): no cookie is set or read, and only anonymous signals without any identifier are sent to Google (page view, registration, click towards a donation). Google uses them to estimate the number of visits and conversions without identifying you.', 'You can change your mind at any time with the "Cookies" link at the bottom of every page.'] },
     { h2: 'YouTube videos', paras: ['Videos are only loaded from YouTube (in youtube-nocookie.com mode) when you click "Play video". Before that click, no data is sent to YouTube. After it, YouTube’s own rules apply.'] },
     { h2: 'External services', paras: ['Donations happen on the Streamlabs Charity, Stripe and PayPal pages, and conversations on Discord. These services have their own rules, including for cookies: read their policies before using them.'] },
   ] },
 '_privacy-tracking': {
   title: '', description: '', h1: '', lead: '',
   blocks: [
-    { h2: 'Where the data goes', items: ['Google (Google Analytics and Google Ads): audience and ad measurement, only if you accept it in the cookie banner.'] },
-    { h2: 'Cookies', paras: ['Only with your consent, the website uses Google Analytics and Google Ads to measure visits and how well its ads work. Details and how to change your mind are on the Cookies page.'] },
+    { h2: 'Where the data goes', items: ['Google (Google Analytics and Google Ads): audience and ad measurement, with cookies only if you accept them in the cookie banner; without consent, anonymous signals with no cookie or identifier.'] },
+    { h2: 'Cookies', paras: ['The website uses Google Analytics and Google Ads to measure visits and how well its ads work. Cookies are only set with your consent; without it, only anonymous signals are sent. Details and how to change your mind are on the Cookies page.'] },
   ] },
 };

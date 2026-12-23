@@ -1,11 +1,11 @@
 ---
-// Bandeau cookies et balise Google (Consent Mode v2, mode de base).
+// Bandeau cookies et balise Google (Consent Mode v2, mode avancé depuis le 23 déc. 2026, demande d'Éric).
 // Rien n'est affiché ni chargé tant que SITE.analytics.ga4 et SITE.analytics.ads sont vides.
-// Avec un identifiant : tout est refusé par défaut, la balise Google n'est chargée qu'après « Accepter » (ou un choix
-// équivalent dans les réglages), « Refuser » est aussi simple qu'« Accepter », le choix est gardé six mois dans le navigateur
+// Avec un identifiant : la balise Google est chargée sur chaque page, tout est refusé par défaut (aucun cookie, signaux
+// anonymes seulement) et passe en « accordé » après « Accepter » (ou un choix équivalent dans les réglages),
+// « Refuser » est aussi simple qu'« Accepter », le choix est gardé six mois dans le navigateur
 // (localStorage s4gs-consent) et le lien « Cookies » du pied de page rouvre les réglages.
 // window.s4gsTrack(nom, paramètres, conversion) : événement GA4 et, si son libellé est renseigné, conversion Google Ads.
-// Sans accord, les événements sont gardés en attente et envoyés seulement si la personne accepte sur la même page.
 // Procédure et liste des événements : docs/mesure-et-conversions.md
 import { SITE } from '../config/site';
 import { ui } from '../i18n/ui';
@@ -20,7 +20,7 @@ const cfg = { ga4: A.ga4, ads: A.ads, conv: A.conversions };
 {part === 'head' && (on ? (
   <script is:inline define:vars={{ cfg }}>
     (function () {
-      var C = cfg, K = 's4gs-consent', loaded = {}, st = null, pend = [];
+      var C = cfg, K = 's4gs-consent', st = null;
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
       window.gtag = gtag;
@@ -28,33 +28,33 @@ const cfg = { ga4: A.ga4, ads: A.ads, conv: A.conversions };
       try { st = JSON.parse(localStorage.getItem(K) || 'null'); } catch (e) {}
       // Choix redemandé après six mois
       if (!st || st.v !== 1 || !(Date.now() - st.t < 182 * 864e5)) st = null;
-      function load() {
-        if (loaded.js) return; loaded.js = 1;
-        var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + (C.ga4 || C.ads);
-        document.head.appendChild(s); gtag('js', new Date());
-      }
-      function send(e) {
-        if (st.a || st.ad) gtag('event', e[0], e[1] || {});
-        var lab = e[2] && C.conv[e[2]];
-        if (lab && st.ad && C.ads) gtag('event', 'conversion', { send_to: C.ads + '/' + lab });
-      }
+      // Mode de consentement avancé (demande d'Éric, 23 déc. 2026) : la balise est chargée sur toutes les pages dès l'ouverture,
+      // tout est refusé par défaut (aucun cookie, signaux anonymes seulement) et passe en « accordé » quand le visiteur accepte.
+      gtag('set', 'ads_data_redaction', true);
       // Adresse envoyée à Google sans les paramètres personnels : jeton d'accord parental (t), retrait, pseudo soutenu (joueur, player), âge (a)
       function safe(u) { try { var x = new URL(u, location.href); ['t', 'withdraw', 'joueur', 'player', 'a'].forEach(function (k) { x.searchParams.delete(k); }); return x.href; } catch (e) { return ''; } }
       var LOC = { page_location: safe(location.href), page_referrer: document.referrer ? safe(document.referrer) : '' };
       function apply() {
         // Publicité personnalisée (remarketing) toujours refusée : seule la mesure des conversions est demandée
         gtag('consent', 'update', { analytics_storage: st.a ? 'granted' : 'denied', ad_storage: st.ad ? 'granted' : 'denied', ad_user_data: st.ad ? 'granted' : 'denied', ad_personalization: 'denied' });
-        if (st.a && C.ga4 && !loaded.ga4) { load(); loaded.ga4 = 1; gtag('config', C.ga4, { cookie_expires: 33696000, page_location: LOC.page_location, page_referrer: LOC.page_referrer }); } // 13 mois au plus (page Cookies)
-        if (st.ad && C.ads && !loaded.ads) { load(); loaded.ads = 1; gtag('config', C.ads, LOC); }
-        if (st.a || st.ad) { pend.forEach(send); pend = []; }
+        gtag('set', 'ads_data_redaction', !st.ad);
       }
-      window.s4gsTrack = function (name, params, conv) { var e = [name, params, conv]; if (st && (st.a || st.ad)) send(e); else if (!st) pend.push(e); };
+      if (st) apply();
+      var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + (C.ga4 || C.ads);
+      document.head.appendChild(s); gtag('js', new Date());
+      if (C.ga4) gtag('config', C.ga4, { cookie_expires: 33696000, page_location: LOC.page_location, page_referrer: LOC.page_referrer }); // 13 mois au plus (page Cookies)
+      if (C.ads) gtag('config', C.ads, LOC);
+      // Événements et conversions toujours transmis à la balise : elle applique elle-même le consentement (sans accord, signal anonyme sans cookie)
+      window.s4gsTrack = function (name, params, conv) {
+        gtag('event', name, params || {});
+        var lab = conv && C.conv[conv];
+        if (lab && C.ads) gtag('event', 'conversion', { send_to: C.ads + '/' + lab });
+      };
       window.s4gsConsent = {
         get: function () { return st; },
         set: function (a, ad) { st = { v: 1, t: Date.now(), a: !!a, ad: !!ad }; try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {} apply(); },
         need: function () { return !st; }, ga4: !!C.ga4, ads: !!C.ads,
       };
-      if (st) apply();
     })();
   </script>
 ) : (

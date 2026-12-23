@@ -102,18 +102,18 @@ faq: {
 // Texte à valider par Éric avant d'activer la mesure.
 'cookies-tracking': {
   title: 'Cookies | Streamers 4 Good Squads', description: 'Les cookies du site de Streamers 4 Good Squads : mesure d’audience et des annonces, seulement avec votre accord.', noindex: true,
-  h1: 'Cookies', lead: 'Dernière mise à jour : 14 décembre 2026. Le site ne dépose des cookies de mesure qu’avec votre accord, demandé par un bandeau à votre première visite.',
+  h1: 'Cookies', lead: 'Dernière mise à jour : 23 décembre 2026. Le site ne dépose des cookies de mesure qu’avec votre accord, demandé par un bandeau à votre première visite.',
   blocks: [
     { h2: 'Ce que le site garde dans votre navigateur', items: ['Votre choix de thème clair ou sombre.', 'La dernière langue choisie, pour vous ramener dans cette langue à votre prochaine visite.', 'Votre choix sur les cookies, pendant six mois : il vous est ensuite redemandé.', 'Ces réglages restent sur votre appareil (stockage local du navigateur) : ils ne nous sont jamais envoyés.'] },
     { h2: 'Mesure d’audience et des annonces, avec votre accord', paras: ['Nous diffusons des annonces Google pour faire connaître nos événements. Pour savoir si elles sont utiles, nous mesurons avec votre accord :'], items: ['Google Analytics 4 (mesure d’audience) : pages vues et parcours sur le site, en chiffres globaux. Cookies _ga et _ga_…, gardés 13 mois au plus.', 'Google Ads (mesure des annonces) : savoir si une inscription, une candidature ou un clic vers un moyen de don fait suite à l’une de nos annonces. Cookie _gcl_au, gardé 90 jours.', 'Aucune publicité personnalisée n’est activée et aucune donnée n’est vendue. Google Ireland Limited et Google LLC traitent ces données, en partie aux États-Unis, dans le cadre du Data Privacy Framework UE - États-Unis.'] },
-    { h2: 'Votre choix', items: ['Le bandeau propose « Accepter », « Refuser » et « Réglages » (un choix par outil). Refuser n’a aucune conséquence sur l’utilisation du site.', 'Sans votre accord, rien n’est chargé depuis Google.', 'Vous pouvez changer d’avis à tout moment avec le lien « Cookies » en bas de chaque page.'] },
+    { h2: 'Votre choix', items: ['Le bandeau propose « Accepter », « Refuser » et « Réglages » (un choix par outil). Refuser n’a aucune conséquence sur l’utilisation du site.', 'Sans votre accord, la balise Google est chargée en mode restreint (mode de consentement avancé) : aucun cookie n’est déposé ni lu, et seuls des signaux anonymes, sans identifiant, sont envoyés à Google (page vue, inscription, clic vers un don). Google s’en sert pour estimer le nombre de visites et de conversions sans vous identifier.', 'Vous pouvez changer d’avis à tout moment avec le lien « Cookies » en bas de chaque page.'] },
     { h2: 'Vidéos YouTube', paras: ['Les vidéos du site ne sont chargées depuis YouTube (en mode youtube-nocookie.com) que lorsque vous cliquez sur « Lire la vidéo ». Avant ce clic, aucune donnée n’est envoyée à YouTube. Après, YouTube applique ses propres règles.'] },
     { h2: 'Services extérieurs', paras: ['Les dons se font sur les pages de Streamlabs Charity, Stripe et PayPal, et les échanges sur Discord. Ces services ont leurs propres règles, y compris pour les cookies : consultez leurs politiques avant de les utiliser.'] },
   ] },
 '_privacy-tracking': {
   title: '', description: '', h1: '', lead: '',
   blocks: [
-    { h2: 'Où vont ces données', items: ['Google (Google Analytics et Google Ads) : mesure d’audience et des annonces, seulement si vous l’acceptez dans le bandeau cookies.'] },
-    { h2: 'Cookies', paras: ['Avec votre accord seulement, le site utilise Google Analytics et Google Ads pour mesurer sa fréquentation et l’efficacité de ses annonces. Le détail et le moyen de changer d’avis sont sur la page Cookies.'] },
+    { h2: 'Où vont ces données', items: ['Google (Google Analytics et Google Ads) : mesure d’audience et des annonces, avec cookies seulement si vous l’acceptez dans le bandeau cookies ; sans accord, signaux anonymes sans cookie ni identifiant.'] },
+    { h2: 'Cookies', paras: ['Le site utilise Google Analytics et Google Ads pour mesurer sa fréquentation et l’efficacité de ses annonces. Les cookies ne sont déposés qu’avec votre accord ; sans accord, seuls des signaux anonymes sont envoyés. Le détail et le moyen de changer d’avis sont sur la page Cookies.'] },
   ] },
 };

@@ -34,8 +34,8 @@ export const SITE = {
   // Branchée le 14 déc. 2026 après un test réel du relais.
   volunteerEndpoint: 'https://s4gs-admin.s4gsquads.workers.dev/volunteer',
   // Mesure d'audience et conversions Google (annonces Google Ad Grants). Tant que ga4 et ads sont vides, rien n'est chargé
-  // et aucun bandeau cookies n'apparaît. Avec un identifiant, le bandeau demande l'accord (Consent Mode v2, mode de base :
-  // la balise Google n'est chargée qu'après « Accepter »). Détails : docs/mesure-et-conversions.md
+  // et aucun bandeau cookies n'apparaît. Avec un identifiant, le bandeau demande l'accord (Consent Mode v2, mode avancé depuis le 23 déc. 2026 :
+  // balise Google chargée partout, refusé par défaut, aucun cookie avant « Accepter »). Détails : docs/mesure-et-conversions.md
   analytics: {
     ga4: 'G-2FW8HH9VGZ', // identifiant de mesure GA4 (propriété « www.s4gs.org », reçu le 14 déc. 2026)
     ads: 'AW-18283209740', // balise Google Ads (compte S4Gs, créée le 14 déc. 2026)
