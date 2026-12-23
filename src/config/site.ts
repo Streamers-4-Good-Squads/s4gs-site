@@ -35,7 +35,7 @@ export const SITE = {
   volunteerEndpoint: 'https://s4gs-admin.s4gsquads.workers.dev/volunteer',
   // Demandes de partenariat (route /partner du relais, page /become-partner/). Vide = bouton e-mail seul ; le formulaire
   // s'affiche alors avec ?test=1 (mode test, rien n'est envoyé). À renseigner seulement après un test réel du relais.
-  partnerEndpoint: '',
+  partnerEndpoint: 'https://s4gs-admin.s4gsquads.workers.dev/partner',
   // Mesure d'audience et conversions Google (annonces Google Ad Grants). Tant que ga4 et ads sont vides, rien n'est chargé
   // et aucun bandeau cookies n'apparaît. Avec un identifiant, le bandeau demande l'accord (Consent Mode v2, mode avancé depuis le 23 déc. 2026 :
   // balise Google chargée partout, refusé par défaut, aucun cookie avant « Accepter »). Détails : docs/mesure-et-conversions.md
