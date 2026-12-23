@@ -33,6 +33,9 @@ export const SITE = {
   // Adresse qui reçoit les candidatures de bénévoles (route /volunteer du relais). Vide = mode test, rien n'est envoyé.
   // Branchée le 14 déc. 2026 après un test réel du relais.
   volunteerEndpoint: 'https://s4gs-admin.s4gsquads.workers.dev/volunteer',
+  // Demandes de partenariat (route /partner du relais, page /become-partner/). Vide = bouton e-mail seul ; le formulaire
+  // s'affiche alors avec ?test=1 (mode test, rien n'est envoyé). À renseigner seulement après un test réel du relais.
+  partnerEndpoint: '',
   // Mesure d'audience et conversions Google (annonces Google Ad Grants). Tant que ga4 et ads sont vides, rien n'est chargé
   // et aucun bandeau cookies n'apparaît. Avec un identifiant, le bandeau demande l'accord (Consent Mode v2, mode avancé depuis le 23 déc. 2026 :
   // balise Google chargée partout, refusé par défaut, aucun cookie avant « Accepter »). Détails : docs/mesure-et-conversions.md
@@ -45,7 +48,7 @@ export const SITE = {
       streamathon: 'ifdpCNT1pcwdEIzIjo5E', // « Inscription Streamathon » (principale)
       volunteer: 'vscgCNf1pcwdEIzIjo5E', // « Candidature bénévole » (principale)
       donateClick: 'cDmSCNr1pcwdEIzIjo5E', // « Clic vers un don » (secondaire)
-      partnerContact: '', // « Contact partenaire » (bouton e-mail de /become-partner/) : libellé à créer dans Google Ads
+      partnerContact: '', // « Contact partenaire » (formulaire de /become-partner/, ou bouton e-mail tant que le formulaire n'est pas branché) : libellé à créer dans Google Ads (principale, catégorie Contact)
     },
   },
   // Ouverture des inscriptions (heure de Bruxelles)

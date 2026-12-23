@@ -171,6 +171,7 @@ function checkLayout(c) {
 //   POST /register     inscription Mobile Cup (docs/specification-crm-inscriptions.md, sections 2 et 3)
 //   POST /streamathon  inscription Streamathon (section 6)
 //   POST /volunteer    candidature de bénévole (section 7)
+//   POST /partner      demande de partenariat (page /become-partner/, 23 déc. 2026)
 //   POST /consent      accord parental (section 5)
 //   GET  /count        nombre d'inscriptions Mobile Cup { count }
 // Route réservée à l'équipe (connexion Microsoft @s4gs.org) :
@@ -181,8 +182,8 @@ function checkLayout(c) {
 // (contact@s4gs.org) ; SITE_URL = adresse du site.
 // Sans réglage e-mail, les inscriptions sont quand même enregistrées et l'échec est noté (mail_error).
 // =====================================================================
-const MC = 'mobile-cup-2027', ST = 'streamathon-2027', BV = 'volunteer-2027';
-const PREFIX = { [MC]: 'MC27-', [ST]: 'ST27-', [BV]: 'BV27-' };
+const MC = 'mobile-cup-2027', ST = 'streamathon-2027', BV = 'volunteer-2027', PA = 'partner-2027';
+const PREFIX = { [MC]: 'MC27-', [ST]: 'ST27-', [BV]: 'BV27-', [PA]: 'PA27-' };
 const DISCORD_ST_EU = 'https://discord.gg/GsvTKSM3GW';
 // Événement S4Gs Mobile Cup 2027 sur Streamlabs Charity (SITE.fundraisingUrl du site)
 const FUNDRAISING_URL = 'https://streamlabscharity.com/streamers-4-good-squads/event/s4gs-mobile-cup-2027';
@@ -319,6 +320,29 @@ function checkVolunteer(d) {
     nickname: clean(d.nickname), email, country: d.country, discord: txt(d.discord, 40), ageBracket: d.ageBracket, minor: false, parentEmail: null,
     roles, events, languages: txt(d.languages, 200), availability: txt(d.availability, 1000), message: txt(d.message, 1500),
     consents: { privacy: true, newsletter: c.newsletter === true },
+  };
+}
+
+// Demande de partenariat (page /become-partner/, recommandation d'Éric, 23 déc. 2026) : entreprises, vouvoiement, pas d'âge
+const PA_PACKS = ['supporter', 'matching', 'prizes', 'custom', 'unsure'];
+const PA_EVENTS = ['mobile-cup', 'streamathon', 'season'];
+function checkPartner(d) {
+  if (!d || d.version !== 1 || d.type !== 'partner-request') bad('Version inconnue');
+  const email = String(d.email || '').trim().toLowerCase();
+  if (!EMAIL.test(email)) bad('E-mail invalide');
+  if (!str(d.name, 2, 100) || !str(d.org, 1, 120) || !/^[A-Z]{2}$/.test(d.country || '')) bad('Nom, organisation ou pays invalide');
+  const packs = Array.isArray(d.packs) ? [...new Set(d.packs)].filter((r) => PA_PACKS.includes(r)) : [];
+  if (!packs.length) bad('Formule manquante');
+  const events = Array.isArray(d.events) ? [...new Set(d.events)].filter((r) => PA_EVENTS.includes(r)) : [];
+  if (!str(d.message, 1, 3000)) bad('Message manquant');
+  const txt = (x, n) => (str(x, 0, n) ? clean(x) : '');
+  if (!d.consents || d.consents.privacy !== true) bad('Consentement manquant');
+  return {
+    version: 1, type: 'partner-request', event: PA, submittedAt: str(d.submittedAt, 10, 40) ? d.submittedAt : nowIso(), receivedAt: nowIso(),
+    pageLang: str(d.pageLang, 2, 5) ? d.pageLang : 'en', emailLang: langOf(d.pageLang), source: source(d.source),
+    nickname: clean(d.name), name: clean(d.name), org: clean(d.org), jobTitle: txt(d.jobTitle, 100), email, phone: txt(d.phone, 40), country: d.country,
+    minor: false, parentEmail: null, packs, events, message: String(d.message).trim().replace(/[\u0000-\u0008\u000b-\u001f<>]/g, ''),
+    consents: { privacy: true },
   };
 }
 
@@ -554,6 +578,32 @@ function mailVolunteerTeam(env, d, id) {
   ], env) };
 }
 
+const PA_LABELS = {
+  fr: { supporter: 'Supporter', matching: 'Matching Partner', prizes: 'Partenaire lots', custom: 'Sur mesure', unsure: 'Pas encore décidé', 'mobile-cup': 'S4Gs Mobile Cup 2027', streamathon: 'Streamathon 2027', season: 'Toute la saison 2027' },
+  en: { supporter: 'Supporter', matching: 'Matching Partner', prizes: 'Prize Partner', custom: 'Tailored partnership', unsure: 'Not sure yet', 'mobile-cup': 'S4Gs Mobile Cup 2027', streamathon: 'Streamathon 2027', season: 'The whole 2027 season' },
+};
+function mailPartner(env, d) {
+  const lang = langOf(d.emailLang), fr = lang === 'fr', L = PA_LABELS[lang];
+  return { subject: fr ? 'Demande de partenariat reçue : S4Gs' : 'Partnership request received: S4Gs', html: layout(lang, fr ? 'Merci pour votre message' : 'Thank you for your message', [
+    fr ? `Bonjour ${h(d.name)},` : `Hello ${h(d.name)},`,
+    fr ? 'Nous avons bien reçu votre demande de partenariat. L’équipe vous répond rapidement par e-mail.' : 'We have received your partnership request. The team will reply to you shortly by email.',
+    (fr ? 'Ce qui vous intéresse : ' : 'What interests you: ') + d.packs.map((r) => h(L[r])).join(', '),
+    fr ? 'Les sponsors financent l’organisation, les dons vont aux enfants.' : 'Sponsors fund the organization, donations go to the children.',
+    MISSION[lang],
+    '<small style="color:#777">' + (fr ? 'Vos données servent uniquement à répondre à cette demande et à son suivi. Elles sont conservées trois ans après le dernier échange.' : 'Your data is only used to answer this request and follow it up. It is kept for three years after the last exchange.') + '</small>',
+  ], env) };
+}
+function mailPartnerTeam(env, d, id) {
+  const L = PA_LABELS.fr, row = (k, v) => (v ? `<b>${k}</b> : ${h(v)}<br>` : '');
+  const src = Object.entries(d.source || {}).map(([k, v]) => k + '=' + v).join(', ');
+  return { subject: `Nouvelle demande de partenariat : ${d.org} (${id})`, html: layout('fr', 'Demande de partenariat', [
+    row('Nom', d.name) + row('Organisation', d.org) + row('Fonction', d.jobTitle) + row('E-mail', d.email) + row('Téléphone', d.phone) + row('Pays', d.country) +
+    row('Intérêt', d.packs.map((r) => L[r]).join(', ')) + row('Événements', d.events.map((r) => L[r]).join(', ')) + row('Langue', d.emailLang) + row('Origine', src),
+    '<b>Message</b> :<br>' + h(d.message).replace(/\n/g, '<br>'),
+    'Pour répondre, écrire à ' + link('mailto:' + d.email, d.email) + '. Liste complète : onglet « Inscriptions » de l’espace équipe.',
+  ], env) };
+}
+
 // ---------- Routes publiques ----------
 async function relay(req, env, url, json) {
   if (!env.DB) return json({ error: 'Base D1 non reliée (liaison DB)' }, 500);
@@ -578,6 +628,15 @@ async function relay(req, env, url, json) {
     await mailSafe(env, r.id, d.email, mailVolunteer(env, d));
     // Copie à l'équipe (adresse de réponse, contact@s4gs.org) : les candidatures n'entrent pas dans l'import automatique du CRM
     if (env.MAIL_REPLY_TO) await mailSafe(env, r.id, env.MAIL_REPLY_TO, mailVolunteerTeam(env, d, r.id));
+    return json({ ok: true });
+  }
+  if (path === '/partner') {
+    await rateLimit(req, env);
+    const d = checkPartner(await readBody(req));
+    const r = await saveRegistration(env, d);
+    await mailSafe(env, r.id, d.email, mailPartner(env, d));
+    // Copie à l'équipe (contact@s4gs.org) : les demandes de partenariat n'entrent pas dans l'import automatique du CRM
+    if (env.MAIL_REPLY_TO) await mailSafe(env, r.id, env.MAIL_REPLY_TO, mailPartnerTeam(env, d, r.id));
     return json({ ok: true });
   }
   if (path === '/consent') {
@@ -670,7 +729,7 @@ export default {
     if (!okOrigin) return json({ error: 'Origine non autorisée' }, 403);
     const url = new URL(req.url);
     // Relais d'inscriptions : routes publiques, sans connexion (origine du site obligatoire)
-    if (['/register', '/streamathon', '/volunteer', '/consent', '/count'].includes(url.pathname)) {
+    if (['/register', '/streamathon', '/volunteer', '/partner', '/consent', '/count'].includes(url.pathname)) {
       try { const r = await relay(req, env, url, json); if (r) return r; return json({ error: 'Introuvable' }, 404); }
       catch (e) { return json({ error: e.message || 'Erreur' }, e.code || 500); }
     }

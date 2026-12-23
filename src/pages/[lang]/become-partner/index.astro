@@ -7,8 +7,13 @@ import { ui } from '../../../i18n/ui';
 import { SITE } from '../../../config/site';
 export function getStaticPaths() { return READY_CODES.map((lang) => ({ params: { lang } })); }
 const { lang } = Astro.params as { lang: string };
-const t = ui(lang); const p = offerPage(lang);
+const t = ui(lang); const p = offerPage(lang); const f = p.form;
 const hues = ['y', 'b', 'g'];
+// Formulaire de contact (recommandation d'Éric, 23 déc. 2026). Tant que SITE.partnerEndpoint est vide, seul le bouton e-mail
+// est affiché (conversion « Contact partenaire » sur le clic) ; le formulaire s'affiche avec ?test=1 (mode test, rien n'est envoyé).
+// Branché : la conversion est comptée à l'envoi réussi du formulaire, le lien e-mail ne compte plus qu'un événement GA4.
+const live = !!SITE.partnerEndpoint;
+const mail = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(p.more.subject)}`;
 ---
 <Base lang={lang} slug="become-partner" title={p.head.title} description={p.head.description}>
   <PageHead lang={lang} head={p.head} crumb={t.nav.partners} />
@@ -16,5 +21,87 @@ const hues = ['y', 'b', 'g'];
     <div class="grid3">{p.packs.map((x, i) => <article class="card"><div class="ic" style={`background:var(--${hues[i]})`}>{i + 1}</div><h3>{x.h3}</h3><p>{x.text}</p></article>)}</div>
     <p class="offer-note">{p.note}</p>
   </div></section>
-  <section><div class="wrap"><div class="box"><h2>{p.more.h2}</h2><p>{p.more.text}</p><a class="btn" data-track="partner_contact" data-conv="partnerContact" href={`mailto:${SITE.contactEmail}?subject=${encodeURIComponent(p.more.subject)}`}>{p.more.cta}</a></div></div></section>
+  <section><div class="wrap"><div class="box"><h2>{p.more.h2}</h2><p>{p.more.text}</p>
+    {live
+      ? <a class="btn" href="#contact-partenaire">{f.h2}</a>
+      : <a class="btn" id="pa-mail" data-track="partner_contact" data-conv="partnerContact" href={mail}>{p.more.cta}</a>}
+  </div></div></section>
+  <section class="alt" id="contact-partenaire" hidden={!live}><div class="wrap prose">
+    <h2>{f.h2}</h2>
+    <p>{f.lead}</p>
+    <form id="pa" class="form" novalidate data-endpoint={SITE.partnerEndpoint} data-lang={lang} data-sending={f.sending} data-err={JSON.stringify(f.err)}>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <div class="row">
+        <label>{f.name}<input name="name" required maxlength="100" autocomplete="name" /></label>
+        <label>{f.org}<input name="org" required maxlength="120" autocomplete="organization" /></label>
+      </div>
+      <div class="row">
+        <label>{f.role}<input name="jobTitle" maxlength="100" autocomplete="organization-title" /></label>
+        <label>{f.country}<select name="country" required><option value="">{f.choose}</option></select></label>
+      </div>
+      <div class="row">
+        <label>{f.email}<input type="email" name="email" required maxlength="200" autocomplete="email" /></label>
+        <label>{f.phone}<input type="tel" name="phone" maxlength="40" autocomplete="tel" /></label>
+      </div>
+      <div class="opts"><span class="lab">{f.pack}</span>
+        {f.packList.map(([v, n]) => <label class="chk"><input type="checkbox" name="packs" value={v} /> <span>{n}</span></label>)}
+      </div>
+      <div class="opts"><span class="lab">{f.events}</span>
+        {f.eventList.map(([v, n]) => <label class="chk"><input type="checkbox" name="events" value={v} /> <span>{n}</span></label>)}
+      </div>
+      <label>{f.message}<textarea name="message" rows="5" required maxlength="3000"></textarea></label>
+      <label class="chk"><input type="checkbox" name="consentPrivacy" required /> <span>{f.privacy} (<a href={`/${lang}/privacy/`} target="_blank" rel="noopener">{f.privacyLink}</a>)</span></label>
+      <p class="small">{f.notice} {f.rights} <a href={`/${lang}/privacy/`} target="_blank" rel="noopener">s4gs.org/{lang}/privacy</a>. {f.contact} <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p>
+      <p class="error" id="pa-msg" role="alert" hidden></p>
+      <button class="btn" type="submit" id="pa-go">{f.submit}</button>
+      <p class="small">{f.or} <a data-track="partner_contact" href={mail}>{SITE.contactEmail}</a></p>
+    </form>
+    <p class="ok" id="pa-ok" role="status" hidden>{f.done}</p>
+  </div></section>
+
+  <script is:inline>
+  (function () {
+    var form = document.getElementById('pa'); if (!form) return;
+    var sec = document.getElementById('contact-partenaire');
+    // Équipe : ?test=1 affiche le formulaire avant le branchement du relais (mode test, rien n'est envoyé)
+    if (sec.hidden && /[?&]test=1\b/.test(location.search)) sec.hidden = false;
+    if (sec.hidden) return;
+    var L = form.dataset.lang, E = JSON.parse(form.dataset.err), started = Date.now();
+    var $ = function (n) { return form.elements[n]; };
+    var codes = 'AD AE AL AR AT AU BA BE BG BR CA CH CL CN CO CY CZ DE DK EE ES FI FR GB GR HK HR HU ID IE IN IS IT JP KR LI LT LU LV MA MC ME MK MT MX MY NL NO NZ PH PL PT RO RS SA SE SG SI SK TH TN TR TW UA US VN ZA'.split(' ');
+    var dn; try { dn = new Intl.DisplayNames([L], { type: 'region' }); } catch (e) {}
+    codes.map(function (c) { return [c, dn ? dn.of(c) : c]; }).sort(function (a, b) { return a[1].localeCompare(b[1], L); })
+      .forEach(function (x) { var o = document.createElement('option'); o.value = x[0]; o.textContent = x[1]; $('country').appendChild(o); });
+    var all = function (n) { return [].map.call(form.querySelectorAll('input[name=' + n + ']:checked'), function (i) { return i.value; }); };
+    function show(t) { var m = document.getElementById('pa-msg'); m.textContent = t; m.hidden = !t; if (t) m.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    function ok(bot) {
+      form.hidden = true; var d = document.getElementById('pa-ok'); d.hidden = false; d.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      if (!bot) window.s4gsTrack('generate_lead', { event: 'partner-2027' }, 'partnerContact');
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); show('');
+      if (!form.reportValidity()) return;
+      var packs = all('packs'); if (!packs.length) return show(E.pack);
+      if ($('website').value || Date.now() - started < 4000) return ok(true);
+      var q = new URLSearchParams(location.search), src = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'gclid', 'ref'].forEach(function (k) { if (q.get(k)) src[k] = q.get(k); });
+      var data = {
+        version: 1, type: 'partner-request', submittedAt: new Date().toISOString(), pageLang: L, source: src,
+        name: $('name').value.trim(), org: $('org').value.trim(), jobTitle: $('jobTitle').value.trim(), email: $('email').value.trim().toLowerCase(),
+        phone: $('phone').value.trim(), country: $('country').value, packs: packs, events: all('events'), message: $('message').value.trim(),
+        consents: { privacy: true }
+      };
+      var ep = form.dataset.endpoint, go = document.getElementById('pa-go');
+      if (!ep) { console.info('Partenariat (mode test)', data); return ok(); }
+      var label = go.textContent; go.disabled = true; go.textContent = form.dataset.sending;
+      var fail = function (t) { go.disabled = false; go.textContent = label; show(t); };
+      fetch(ep, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(data) })
+        .then(function (r) {
+          if (r.ok) return ok();
+          return r.json().catch(function () { return {}; }).then(function (j) { fail(r.status === 429 ? E.busy : r.status >= 500 ? E.network : E.refused.replace('{msg}', j.error || r.status)); });
+        })
+        .catch(function () { fail(E.network); });
+    });
+  })();
+  </script>
 </Base>
