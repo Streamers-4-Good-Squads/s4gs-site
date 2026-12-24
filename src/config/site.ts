@@ -48,7 +48,7 @@ export const SITE = {
       streamathon: 'ifdpCNT1pcwdEIzIjo5E', // « Inscription Streamathon » (principale)
       volunteer: 'vscgCNf1pcwdEIzIjo5E', // « Candidature bénévole » (principale)
       donateClick: 'cDmSCNr1pcwdEIzIjo5E', // « Clic vers un don » (secondaire)
-      partnerContact: '', // « Contact partenaire » (formulaire de /become-partner/, ou bouton e-mail tant que le formulaire n'est pas branché) : libellé à créer dans Google Ads (principale, catégorie Contact)
+      partnerContact: 'w8mVCKq-pNMdEIzIjo5E', // « Contact partenaire » (créée par Éric le 23 déc. 2026) (formulaire de /become-partner/, ou bouton e-mail tant que le formulaire n'est pas branché) : libellé à créer dans Google Ads (principale, catégorie Contact)
     },
   },
   // Ouverture des inscriptions (heure de Bruxelles)
