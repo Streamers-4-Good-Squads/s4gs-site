@@ -1,6 +1,6 @@
 # Collecte de la Mobile Cup hors Streamlabs (zone Amériques, États-Unis)
 
-Streamlabs Charity refuse les donateurs basés aux États-Unis. Pour que la compétition de collecte et la Coupe des continents restent justes, les dons par **carte (Stripe)** et **PayPal** faits depuis la page Faire un don comptent aussi.
+Streamlabs Charity refuse les donateurs basés aux États-Unis. Pour que la compétition de collecte et le classement des continents de la Mobile Cup restent justes, les dons par **carte (Stripe)** et **PayPal** faits depuis la page Faire un don comptent aussi.
 
 ## Côté site
 - Page `/fr/donate/` (et `/en/donate/`) : case « Tu soutiens une joueuse ou un joueur de la Mobile Cup ? ».
