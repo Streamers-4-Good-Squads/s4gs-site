@@ -430,7 +430,7 @@ function summary(d, lang) {
   if (d.event === ST) return (fr ? 'Participation : ' : 'Participation: ') + (d.participation === 'onsite' ? (fr ? 'sur place' : 'on site') + (d.venue === 'BE' ? (fr ? ', Belgique' : ', Belgium') : d.venue === 'FR' ? ', France' : d.venue === 'PH' ? ', Philippines' : '') : (fr ? 'en ligne' : 'online')) + '<br>' + (fr ? 'Chaîne : ' : 'Channel: ') + h(d.channel);
   const G = { 'clash-royale': 'Clash Royale', 'brawl-stars': 'Brawl Stars' };
   const Z = { europe: fr ? 'Europe (15 h-18 h, heure de Bruxelles)' : 'Europe (3-6 pm Brussels time)', americas: fr ? 'Amériques (18 h-21 h, heure de Bruxelles)' : 'Americas (6-9 pm Brussels time)', oceania: fr ? 'Asie-Pacifique (9 h-12 h, heure de Bruxelles)' : 'Asia-Pacific (9 am-12 pm Brussels time)' };
-  const W = { q1: fr ? '6-7 mars' : 'March 6-7', q2: fr ? '13-14 mars' : 'March 13-14', either: fr ? 'les deux week-ends possibles' : 'either weekend' };
+  const W = { q1: fr ? '6-7 mars' : '6-7 March', q2: fr ? '13-14 mars' : '13-14 March', either: fr ? 'les deux week-ends possibles' : 'either weekend' };
   return (fr ? 'Jeux : ' : 'Games: ') + d.games.map((g) => G[g]).join(', ') + '<br>' + (fr ? 'Zone : ' : 'Zone: ') + Z[d.zone] + '<br>' + (fr ? 'Qualifications : ' : 'Qualifiers: ') + W[d.weekend] +
     (d.brawlStars && d.brawlStars.mode === 'team' ? '<br>' + (fr ? 'Équipe Brawl Stars : ' : 'Brawl Stars team: ') + h(d.brawlStars.teamName) : '');
 }
